@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.content.Context
 import kotlinx.serialization.json.Json
@@ -108,7 +108,7 @@ class WalletStore private constructor(context: Context) {
                     } else put(k, "")
                 }
             }
-            family.plenty.bin.PlentyBin.put(app, BIN, item.name, kindName(app, item), kept.toString())
+            org.plentysoftware.bin.PlentyBin.put(app, BIN, item.name, kindName(app, item), kept.toString())
         } catch (_: Exception) {
         }
         synchronized(this) {
@@ -133,7 +133,7 @@ class WalletStore private constructor(context: Context) {
     }
 
     fun tidyBin() {
-        val wanted = family.plenty.bin.PlentyBin.all(app).filter { it.kind == BIN }.flatMap {
+        val wanted = org.plentysoftware.bin.PlentyBin.all(app).filter { it.kind == BIN }.flatMap {
             try {
                 val o = json.parseToJsonElement(it.data) as JsonObject
                 listOf("frontFile", "backFile", "passFile").mapNotNull { k -> (o[k] as? kotlinx.serialization.json.JsonPrimitive)?.content }

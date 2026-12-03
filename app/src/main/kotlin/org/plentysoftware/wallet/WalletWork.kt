@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.app.NotificationChannel
 import android.app.NotificationManager

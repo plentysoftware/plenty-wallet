@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.content.Intent
 import android.content.res.ColorStateList
@@ -19,9 +19,9 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyTopBar
-import family.plenty.ui.PlentyUi
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.PlentyUi
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -69,7 +69,7 @@ class MainActivity : WalletBaseActivity() {
         PlentyUi.placeFab(fab, null)
         setContentView(root)
         store.onChange(changed)
-        family.plenty.welcome.PlentyWelcome.maybeShow(this)
+        org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
         if (intent?.getBooleanExtra(EXTRA_ADD, false) == true) addSheet()
     }
 
@@ -87,7 +87,7 @@ class MainActivity : WalletBaseActivity() {
         paintFab()
         draw()
         WalletSync.maybeSync(this)
-        family.plenty.connect.ConnectSync.schedule(this)
+        org.plentysoftware.connect.ConnectSync.schedule(this)
         ensureBackgroundThread { Shortcuts.update(this) }
     }
 
@@ -176,7 +176,7 @@ class MainActivity : WalletBaseActivity() {
         })
         list.addView(head)
         if (prefs.look == "list" || query.isNotBlank()) rest.forEach { list.addView(row(it), lp(top = dp(8))) } else stack(rest)
-        family.plenty.bin.PlentyBin.tellIfPending(this)
+        org.plentysoftware.bin.PlentyBin.tellIfPending(this)
     }
 
     private fun empty() {
@@ -373,7 +373,7 @@ class MainActivity : WalletBaseActivity() {
             }
             runOnUiThread {
                 if (found.isEmpty()) {
-                    family.plenty.ui.PlentyDialogs.show(this, getString(R.string.w_no_barcode_title), getString(R.string.w_no_barcode_text),
+                    org.plentysoftware.ui.PlentyDialogs.show(this, getString(R.string.w_no_barcode_title), getString(R.string.w_no_barcode_text),
                         getString(R.string.w_add_type), { EditActivity.startNew(this) }, getString(android.R.string.cancel))
                 } else {
                     EditActivity.startNew(this, number = found[0].text, format = found[0].format)

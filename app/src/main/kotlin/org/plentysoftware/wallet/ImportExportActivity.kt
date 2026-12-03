@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.os.Bundle
 import android.text.InputType
@@ -11,9 +11,9 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyTopBar
-import family.plenty.ui.showPlenty
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -83,7 +83,7 @@ class ImportExportActivity : WalletBaseActivity() {
                 words.addView(text(getString(info), 0.8f, muted))
                 addView(words, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 addView(text(getString(if (out) R.string.w_in_and_out else R.string.w_in_only), 0.78f, if (out) softInk else muted, bold = out).apply {
-                    background = family.plenty.ui.PlentyUi.rounded(this@ImportExportActivity, if (out) soft else PlentyTheme.mix(card, ink, 0.06f), 10)
+                    background = org.plentysoftware.ui.PlentyUi.rounded(this@ImportExportActivity, if (out) soft else PlentyTheme.mix(card, ink, 0.06f), 10)
                     setPadding(dp(9), dp(5), dp(9), dp(5))
                 })
             })

@@ -14,7 +14,7 @@ base {
 }
 
 android {
-    namespace = "family.plenty.wallet"
+    namespace = "org.plentysoftware.wallet"
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 
     defaultConfig {

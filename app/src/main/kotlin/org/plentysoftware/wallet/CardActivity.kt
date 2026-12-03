@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.content.Context
 import android.content.Intent
@@ -23,10 +23,10 @@ import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.appcompat.app.AlertDialog
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyDialogs
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -149,7 +149,7 @@ class CardActivity : WalletBaseActivity() {
         bar.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_arrow_left_vector, getString(org.fossify.commons.R.string.back), fg) { finish() })
         bar.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
         bar.addView(PlentyUi.iconButton(this, if (i.starred) R.drawable.w_ic_star else R.drawable.w_ic_star_outline,
-            getString(if (i.starred) R.string.w_unstar else R.string.w_star), fg) { store.put(i.copy(starred = !i.starred)); family.plenty.connect.ConnectSync.soon(this) })
+            getString(if (i.starred) R.string.w_unstar else R.string.w_star), fg) { store.put(i.copy(starred = !i.starred)); org.plentysoftware.connect.ConnectSync.soon(this) })
         bar.addView(PlentyUi.iconButton(this, R.drawable.w_ic_edit, getString(R.string.w_edit), fg) { EditActivity.startEdit(this, i.id) })
         bar.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.w_more), fg) { CardMenu.show(this, i) })
         box.addView(bar)
@@ -370,12 +370,12 @@ class CardActivity : WalletBaseActivity() {
     private fun actions(body: LinearLayout, i: WalletItem) {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         row.addView(button(getString(R.string.w_share), R.drawable.w_ic_share, true) { CardMenu.share(this, i) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        val joined = family.plenty.connect.Connect.client(this).isJoined
+        val joined = org.plentysoftware.connect.Connect.client(this).isJoined
         if (i.isMine && !i.isId) {
             row.addView(button(getString(if (i.shared) R.string.w_household_on else R.string.w_household_off), R.drawable.w_ic_people, false) {
                 WalletShare.pick(this, i) { share, local ->
                     store.setPlace(i.id, share, local)
-                    family.plenty.connect.ConnectSync.soon(this)
+                    org.plentysoftware.connect.ConnectSync.soon(this)
                 }
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(10) })
         } else if (pass?.canUpdate == true) {
@@ -398,7 +398,7 @@ class CardActivity : WalletBaseActivity() {
                     PassUpdates.Outcome.SAME -> R.string.w_pass_same
                     PassUpdates.Outcome.CANT -> R.string.w_pass_cant_update
                 })
-                if (r == PassUpdates.Outcome.UPDATED) family.plenty.connect.ConnectSync.soon(this)
+                if (r == PassUpdates.Outcome.UPDATED) org.plentysoftware.connect.ConnectSync.soon(this)
             }
         }
     }
@@ -432,7 +432,7 @@ object CardMenu {
         AlertDialog.Builder(a).setTitle(i.name).setItems(options.map { it.first }.toTypedArray()) { _, n -> options[n].second() }.showPlenty(a)
     }
 
-    private fun sync(a: WalletBaseActivity) = family.plenty.connect.ConnectSync.soon(a)
+    private fun sync(a: WalletBaseActivity) = org.plentysoftware.connect.ConnectSync.soon(a)
 
     fun pickGroup(a: WalletBaseActivity, i: WalletItem) {
         val store = WalletStore.get(a)

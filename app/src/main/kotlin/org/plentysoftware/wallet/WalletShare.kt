@@ -1,10 +1,10 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.app.Activity
 import android.content.Context
-import family.plenty.connect.Connect
-import family.plenty.share.ShareSheet
-import family.plenty.share.Sharing
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.share.ShareSheet
+import org.plentysoftware.share.Sharing
 
 /** Where a card is kept and who it's shared with, in words and with the Share screen every Plenty app uses. */
 object WalletShare {

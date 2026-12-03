@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import com.google.zxing.BarcodeFormat
 import com.google.zxing.BinaryBitmap

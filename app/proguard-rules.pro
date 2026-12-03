@@ -1,1 +1,1 @@
--keep class family.plenty.wallet.** { *; }
+-keep class org.plentysoftware.wallet.** { *; }

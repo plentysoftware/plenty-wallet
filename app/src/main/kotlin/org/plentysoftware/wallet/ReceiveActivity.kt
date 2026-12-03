@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.content.Intent
 import android.net.Uri
@@ -7,8 +7,8 @@ import android.text.InputType
 import android.widget.EditText
 import android.widget.FrameLayout
 import androidx.appcompat.app.AlertDialog
-import family.plenty.ui.PlentyDialogs
-import family.plenty.ui.showPlenty
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 
@@ -82,7 +82,7 @@ class ReceiveActivity : WalletBaseActivity() {
                     val single = incoming.singleOrNull()
                     val before = WalletStore.get(a).all().map { it.id }.toSet()
                     val added = WalletStore.get(a).addAll(incoming)
-                    family.plenty.connect.ConnectSync.soon(a)
+                    org.plentysoftware.connect.ConnectSync.soon(a)
                     a.runOnUiThread {
                         val new = WalletStore.get(a).all().firstOrNull { it.id !in before }
                         when {

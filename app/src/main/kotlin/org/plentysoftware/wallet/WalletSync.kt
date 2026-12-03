@@ -1,10 +1,10 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.content.Context
-import family.plenty.connect.Connect
-import family.plenty.connect.ConnectPull
-import family.plenty.share.PlentyDataSource
-import family.plenty.share.PlentyExport
+import org.plentysoftware.connect.Connect
+import org.plentysoftware.connect.ConnectPull
+import org.plentysoftware.share.PlentyDataSource
+import org.plentysoftware.share.PlentyExport
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.buildJsonObject
@@ -155,12 +155,12 @@ object WalletData : PlentyDataSource {
 class WalletApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
-        family.plenty.share.PlentyData.app = WalletData
-        family.plenty.bin.PlentyBin.restorers[WalletStore.BIN] = { c, e -> WalletStore.get(c).restoreFromBin(e.data) }
+        org.plentysoftware.share.PlentyData.app = WalletData
+        org.plentysoftware.bin.PlentyBin.restorers[WalletStore.BIN] = { c, e -> WalletStore.get(c).restoreFromBin(e.data) }
         ensureBackgroundThread { WalletStore.get(this).tidyBin() }
-        family.plenty.connect.ConnectSync.register(this) { c, force, done -> WalletSync.maybeSync(c, force, done) }
-        family.plenty.connect.Connect.onLeft = { c -> WalletSync.forget(c) }
-        family.plenty.welcome.PlentyWelcome.connectKinds = listOf(WalletSync.WALLET to getString(R.string.w_sync_kind))
+        org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> WalletSync.maybeSync(c, force, done) }
+        org.plentysoftware.connect.Connect.onLeft = { c -> WalletSync.forget(c) }
+        org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(WalletSync.WALLET to getString(R.string.w_sync_kind))
         WalletWork.schedule(this)
     }
 }

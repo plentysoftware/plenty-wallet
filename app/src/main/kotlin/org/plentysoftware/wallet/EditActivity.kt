@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.app.Activity
 import android.app.DatePickerDialog
@@ -24,11 +24,11 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.content.FileProvider
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
-import family.plenty.theme.PlentyTheme
-import family.plenty.ui.PlentyDialogs
-import family.plenty.ui.PlentyTopBar
-import family.plenty.ui.PlentyUi
-import family.plenty.ui.showPlenty
+import org.plentysoftware.theme.PlentyTheme
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.PlentyTopBar
+import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -254,7 +254,7 @@ class EditActivity : WalletBaseActivity() {
         if (!isNew) form.addView(button(getString(R.string.w_delete), R.drawable.w_ic_bin, false) {
             PlentyDialogs.show(this, getString(R.string.w_delete_title, item.name), getString(R.string.w_delete_bin), getString(R.string.w_delete), {
                 store.delete(item.id)
-                family.plenty.connect.ConnectSync.soon(this)
+                org.plentysoftware.connect.ConnectSync.soon(this)
                 setResult(Activity.RESULT_OK)
                 finish()
             }, getString(android.R.string.cancel))
@@ -422,7 +422,7 @@ class EditActivity : WalletBaseActivity() {
             if (old.front != i.front) store.dropFile(old.front)
             if (old.back != i.back) store.dropFile(old.back)
         }
-        family.plenty.connect.ConnectSync.soon(this)
+        org.plentysoftware.connect.ConnectSync.soon(this)
         if (isNew) startActivity(CardActivity.intent(this, i.id))
         setResult(Activity.RESULT_OK)
         finish()

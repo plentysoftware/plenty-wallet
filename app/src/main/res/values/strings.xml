@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_launcher_name">Plenty Wallet</string>
+    <string name="app_home_name">Wallet</string>
     <string name="app_name">Plenty Wallet</string>
     <string name="w_wallet">Wallet</string>
     <string name="w_settings">Settings</string>

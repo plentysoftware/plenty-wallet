@@ -1,4 +1,4 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -86,7 +86,7 @@ object PkPass {
                 if (e.isDirectory) continue
                 // only as much as is left of the limit: one huge file in the zip can't run the phone out of memory first
                 val data = try {
-                    family.plenty.share.PlentyFiles.readLimited(z, limit - total)
+                    org.plentysoftware.share.PlentyFiles.readLimited(z, limit - total)
                 } catch (_: java.io.IOException) {
                     throw NotAPass("too big")
                 }

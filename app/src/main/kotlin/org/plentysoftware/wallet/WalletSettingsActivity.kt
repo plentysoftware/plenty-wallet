@@ -1,17 +1,17 @@
-package family.plenty.wallet
+package org.plentysoftware.wallet
 
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import family.plenty.settings.ConnectPage
-import family.plenty.settings.PlentySettingsScreen
-import family.plenty.settings.SettingsPage
-import family.plenty.settings.SettingsRow
-import family.plenty.settings.SettingsSection
-import family.plenty.settings.SharedPages
-import family.plenty.ui.showPlenty
+import org.plentysoftware.settings.ConnectPage
+import org.plentysoftware.settings.PlentySettingsScreen
+import org.plentysoftware.settings.SettingsPage
+import org.plentysoftware.settings.SettingsRow
+import org.plentysoftware.settings.SettingsSection
+import org.plentysoftware.settings.SharedPages
+import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 
@@ -125,7 +125,7 @@ class WalletSettingsActivity : WalletBaseActivity() {
                     if (n == 0) rename(g) else {
                         prefs.groups = prefs.groups - g
                         store.all().filter { it.group == g && it.isMine }.forEach { store.put(it.copy(group = "")) }
-                        family.plenty.connect.ConnectSync.soon(this)
+                        org.plentysoftware.connect.ConnectSync.soon(this)
                         screen.draw()
                     }
                 }.showPlenty(a)
@@ -145,7 +145,7 @@ class WalletSettingsActivity : WalletBaseActivity() {
                 prefs.groups = prefs.groups.map { if (it == old) g else it }.let { if (g in it) it else it + g }.distinct()
                 val store = WalletStore.get(this)
                 store.all().filter { it.group == old && it.isMine }.forEach { store.put(it.copy(group = g)) }
-                family.plenty.connect.ConnectSync.soon(this)
+                org.plentysoftware.connect.ConnectSync.soon(this)
                 screen.draw()
             }
             .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
@@ -230,6 +230,6 @@ class WalletSettingsActivity : WalletBaseActivity() {
         const val WIDGET = "widget"
         const val DATA = "wallet_data"
         const val ABOUT = "about"
-        private const val REPO = "https://github.com/d-plenty/plenty-wallet"
+        private const val REPO = "https://github.com/plentysoftware/plenty-wallet"
     }
 }
