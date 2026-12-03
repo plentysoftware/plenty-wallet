@@ -36,7 +36,7 @@ class MainActivity : WalletBaseActivity() {
     private val prefs by lazy { WalletPrefs(this) }
     private lateinit var top: PlentyTopBar
     private lateinit var list: LinearLayout
-    private lateinit var fab: View
+    private lateinit var fab: LinearLayout
     private var query = ""
     private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
 
@@ -91,7 +91,7 @@ class MainActivity : WalletBaseActivity() {
         ensureBackgroundThread { Shortcuts.update(this) }
     }
 
-    private fun addButton(): View = LinearLayout(this).apply {
+    private fun addButton(): LinearLayout = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
         setPadding(dp(18), 0, dp(22), 0)
@@ -107,7 +107,7 @@ class MainActivity : WalletBaseActivity() {
         val bg = accent
         val fg = PlentyTheme.onColor(bg)
         fab.background = ripple(bg, 20)
-        ((fab as LinearLayout).getChildAt(0) as ImageView).imageTintList = ColorStateList.valueOf(fg)
+        (fab.getChildAt(0) as ImageView).imageTintList = ColorStateList.valueOf(fg)
         (fab.getChildAt(1) as TextView).setTextColor(fg)
     }
 
