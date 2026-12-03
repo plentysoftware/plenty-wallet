@@ -31,7 +31,7 @@ class WalletCoreTest {
         val samples = mapOf(
             "QR_CODE" to "M1TAYLOR/SAM ECA412 TSVBNE",
             "CODE_128" to "PLENTY-2026-0042",
-            "EAN_13" to "9300601482215",
+            "EAN_13" to "9300601482214",
             "EAN_8" to "96385074",
             "UPC_A" to "036000291452",
             "CODE_39" to "ABC-123",
@@ -58,7 +58,7 @@ class WalletCoreTest {
 
     @Test
     fun guessesTheBarcodeFromTheNumber() {
-        assertEquals("EAN_13", Barcodes.guess("9300601482215"))
+        assertEquals("EAN_13", Barcodes.guess("9300601482214"))
         assertEquals("CODE_128", Barcodes.guess("9300601482216")) // bad check digit: not an EAN
         assertEquals("EAN_8", Barcodes.guess("96385074"))
         assertEquals("UPC_A", Barcodes.guess("036000291452"))
@@ -81,7 +81,7 @@ class WalletCoreTest {
     @Test
     fun badNumbersForAFormatAreRefused() {
         assertFalse(Barcodes.canDraw("ABC", "EAN_13"))
-        assertTrue(Barcodes.canDraw("9300601482215", "EAN_13"))
+        assertTrue(Barcodes.canDraw("9300601482214", "EAN_13"))
         assertNull(Barcodes.encode("123", WalletItem.NO_BARCODE, 100, 100))
     }
 
@@ -159,7 +159,7 @@ class WalletCoreTest {
     @Test
     fun aStoreCardPassActsLikeACard() {
         val json = """{"formatVersion":1,"serialNumber":"1","organizationName":"FreshMart","description":"Rewards","logoText":"FreshMart Rewards",
-            "barcode":{"format":"PKBarcodeFormatCode128","message":"9300601482215"},"storeCard":{"primaryFields":[{"key":"b","label":"Points","value":1240}]}}"""
+            "barcode":{"format":"PKBarcodeFormatCode128","message":"9300601482214"},"storeCard":{"primaryFields":[{"key":"b","label":"Points","value":1240}]}}"""
         val p = PkPass.parse(PkPass.zip(mapOf("pass.json" to json.toByteArray())))
         assertFalse(p.isTicket)
         assertEquals("FreshMart Rewards", p.title)
@@ -204,7 +204,7 @@ class WalletCoreTest {
     // ------------------------------------------------------------------ Catima
 
     private val cards = listOf(
-        Outgoing(WalletItem(name = "FreshMart Rewards", number = "9300601482215", format = "EAN_13", group = "Shopping", note = "Tuesdays, \"double\" points,\nlinked",
+        Outgoing(WalletItem(name = "FreshMart Rewards", number = "9300601482214", format = "EAN_13", group = "Shopping", note = "Tuesdays, \"double\" points,\nlinked",
             balance = "1240", unit = "points", starred = true, colour = 0xFF2F7D4A.toInt(), expiry = 1_800_000_000_000, used = 1_764_000_000_000), front = byteArrayOf(9, 8, 7)),
         Outgoing(WalletItem(name = "Fuel Plus", number = "FP-0042", shown = "0042", format = "CODE_128", group = "Fuel", balance = "12.50", unit = "AUD")),
         Outgoing(WalletItem(name = "Library", number = "", archived = true)),
@@ -214,7 +214,7 @@ class WalletCoreTest {
         assertEquals(3, back.size)
         val a = back[0].item
         assertEquals("FreshMart Rewards", a.name)
-        assertEquals("9300601482215", a.number)
+        assertEquals("9300601482214", a.number)
         assertEquals("EAN_13", a.format)
         assertEquals("Shopping", a.group)
         assertEquals("Tuesdays, \"double\" points,\nlinked", a.note)
@@ -299,7 +299,7 @@ class WalletCoreTest {
 
     @Test
     fun otherAppsSpreadsheetsGuessTheBarcode() {
-        val back = CardCsv.read("Store,Card Number,Notes\nCafe,9300601482215,coffee\nVideo,ABC 1,\n")
+        val back = CardCsv.read("Store,Card Number,Notes\nCafe,9300601482214,coffee\nVideo,ABC 1,\n")
         assertEquals("EAN_13", back[0].item.format)
         assertEquals("coffee", back[0].item.note)
         assertEquals("CODE_128", back[1].item.format)
