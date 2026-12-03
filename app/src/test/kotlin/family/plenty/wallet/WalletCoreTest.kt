@@ -335,7 +335,7 @@ class WalletCoreTest {
 
     @Test
     fun itemsRoundTripThroughJson() {
-        val a = WalletItem(kind = WalletItem.PASS, name = "Home game", number = "X", format = "QR_CODE", whenAt = 123, where = "Bay 112", shared = true, owner = "p2", rev = 7, dirty = false)
+        val a = WalletItem(kind = WalletItem.PASS, name = "Home game", number = "X", format = "QR_CODE", whenAt = 123, where = "Bay 112", share = "household:view", owner = "p2", rev = 7, dirty = false)
         val b = WalletItem.fromJson(a.toJson())
         assertEquals(a, b)
         val server = a.serverData()

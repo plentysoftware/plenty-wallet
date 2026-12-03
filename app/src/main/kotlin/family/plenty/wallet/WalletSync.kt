@@ -72,7 +72,8 @@ object WalletSync {
             if (front != null || back != null || pass != null) store.setHashes(i.id, front, back, pass)
         }
         // 2. the cards
-        store.allRaw().filter { it.dirty }.chunked(200).forEach { batch ->
+        // cards kept on this phone only never go up (one that was up before is taken off the server)
+        store.allRaw().filter { it.dirty && !(it.local && it.rev == 0L) }.chunked(200).forEach { batch ->
             val body = buildJsonObject {
                 put("lastWins", true)
                 put("changes", JsonArray(batch.map { i ->
@@ -81,9 +82,9 @@ object WalletSync {
                         put("id", i.id)
                         put("base", i.rev)
                         // only the owner says who it's shared with
-                        if (i.isMine) put("share", if (i.shared && !i.isId) "household" else "private")
-                        put("deleted", i.deleted)
-                        if (!i.deleted) put("data", i.serverData())
+                        if (i.isMine) put("share", if (i.isId) "private" else i.share)
+                        put("deleted", i.deleted || i.local)
+                        if (!i.deleted && !i.local) put("data", i.serverData())
                     }
                 }))
             }
@@ -92,6 +93,10 @@ object WalletSync {
                 val o = e.jsonObject
                 val i = batch.getOrNull(n) ?: return@forEachIndexed
                 if (o["ok"]?.jsonPrimitive?.booleanOrNull == true) store.markSent(i.id, o["rev"]?.jsonPrimitive?.longOrNull ?: i.rev, i)
+                else if (!i.isMine) {
+                    store.refused(i.id)
+                    ConnectPull(context, client, "wallet").reset()
+                }
             }
         }
         // 3. from your other phones and the household
@@ -99,7 +104,7 @@ object WalletSync {
         ConnectPull(context, client, "wallet").pull(listOf(WALLET)) { changes ->
             changes.forEach { ch ->
                 val owner = if (me == null || ch.owner == me) "" else ch.owner
-                store.fromServer(ch.id, ch.rev, ch.deleted, owner, ch.data)
+                store.fromServer(ch.id, ch.rev, ch.deleted, owner, ch.data, ch.share)
             }
         }
         // 4. the photos and passes the cards here don't have yet (they're small)
