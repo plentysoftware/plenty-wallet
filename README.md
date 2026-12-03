@@ -44,7 +44,7 @@ Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one p
 - **Passes**: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.
 - **ID cards**: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, and never shared.
 - **Move in, move out**: Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.
-- **Plenty Connect**: Your cards on your household server, and a switch to share a card with the household.
+- **Plenty Connect**: Your cards on your household server, each shared with the household or just some people if you like. ID cards are never shared.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
@@ -79,7 +79,7 @@ cd plenty-wallet
 
 ## Credits
 
-Built on [Catima](https://catima.app/), [FossWallet](https://github.com/SeineEloquenz/fosswallet) and [ZXing](https://github.com/zxing/zxing). Thank you to everyone who made them.
+Built on [Catima](https://catima.app/), [FossWallet](https://github.com/SeineEloquenz/fosswallet), [ZXing](https://github.com/zxing/zxing) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
 
 ## Privacy
 
