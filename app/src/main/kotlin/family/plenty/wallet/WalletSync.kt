@@ -58,7 +58,8 @@ object WalletSync {
         val client = Connect.client(context)
         val store = WalletStore.get(context)
         // 1. files first, so each card can name them
-        store.allRaw().filter { it.dirty && !it.deleted }.forEach { i ->
+        // never for a card kept on this phone only: its pictures stay on the phone
+        store.allRaw().filter { it.dirty && !it.deleted && !it.local }.forEach { i ->
             fun up(local: String, hash: String, what: String): String? {
                 if (local.isEmpty() || hash.isNotEmpty()) return null
                 val f = store.file(local) ?: return null

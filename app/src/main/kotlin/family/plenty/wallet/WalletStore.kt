@@ -43,7 +43,10 @@ class WalletStore private constructor(context: Context) {
     }
 
     fun put(item: WalletItem, notify: Boolean = true) {
-        synchronized(this) { items[item.id] = item.copy(dirty = true, deleted = false, share = if (item.isId) "private" else item.share) }
+        // kept on this phone only: the server's copies of its pictures go after a while, so they're sent again if it's
+        // shared later
+        val kept = if (item.local) item.copy(frontHash = "", backHash = "", passHash = "") else item
+        synchronized(this) { items[item.id] = kept.copy(dirty = true, deleted = false, share = if (item.isId) "private" else item.share) }
         save(notify)
     }
 
