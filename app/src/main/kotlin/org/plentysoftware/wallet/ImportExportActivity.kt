@@ -103,7 +103,9 @@ class ImportExportActivity : WalletBaseActivity() {
         val store = WalletStore.get(this)
         val mine = store.all().filter { it.isMine }
         if (mine.isEmpty()) {
-            toast(R.string.w_nothing_to_export)
+            // said where it can't be missed (a toast goes by too quickly), with the way to add one
+            org.plentysoftware.ui.PlentyDialogs.show(this, getString(R.string.w_export), getString(R.string.w_nothing_to_export),
+                getString(R.string.w_import), { pickImport.launch(arrayOf("*/*")) }, getString(android.R.string.cancel))
             return
         }
         val withPass = mine.filter { store.file(it.pass) != null }

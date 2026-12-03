@@ -377,7 +377,8 @@ class WalletCoreTest {
 
     @Test
     fun aCatimaBackupThatUnpacksHugeIsRefused() {
-        // about 310 MB of zeros, which squeezes into well under a megabyte
+        // 40 MB of zeros, which squeezes into well under a megabyte, against a 30 MB limit (the real limit is 200 MB:
+        // the same check, without the test needing that much memory)
         val chunk = ByteArray(1024 * 1024)
         val out = java.io.ByteArrayOutputStream()
         java.util.zip.ZipOutputStream(out).use { z ->
@@ -385,14 +386,14 @@ class WalletCoreTest {
             z.write("2\r\n".toByteArray())
             z.closeEntry()
             z.putNextEntry(java.util.zip.ZipEntry("card_1_front.png"))
-            repeat(310) { z.write(chunk) }
+            repeat(40) { z.write(chunk) }
             z.closeEntry()
         }
         val bomb = out.toByteArray()
-        assertTrue(bomb.size < 2 * 1024 * 1024)
+        assertTrue(bomb.size < 1024 * 1024)
         try {
-            CatimaFormat.unzip(bomb, null)
-            fail("a 310 MB backup should be refused")
+            CatimaFormat.unzip(bomb, null, limit = 30L * 1024 * 1024)
+            fail("a backup bigger than the limit should be refused")
         } catch (_: java.io.IOException) {
         }
     }

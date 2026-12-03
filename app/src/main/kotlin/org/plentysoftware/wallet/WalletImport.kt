@@ -122,7 +122,7 @@ object WalletImport {
             Sniff.Kind.PASS -> listOf(passIncoming(bytes))
             Sniff.Kind.PASS_BUNDLE -> PkPass.splitBundle(bytes).mapNotNull { b -> try { passIncoming(b) } catch (_: Exception) { null } }
                 .ifEmpty { throw Problem(context.getString(R.string.w_no_passes)) }
-            Sniff.Kind.WALLET_BACKUP -> WalletBackup.read(PkPass.unzip(bytes, 300L * 1024 * 1024))
+            Sniff.Kind.WALLET_BACKUP -> WalletBackup.read(PkPass.unzip(bytes, org.plentysoftware.share.PlentyFiles.MAX_BYTES))
             Sniff.Kind.CATIMA -> CatimaFormat.read(bytes, password).ifEmpty { throw Problem(context.getString(R.string.w_no_cards_in_file)) }
             Sniff.Kind.CSV -> CardCsv.read(PkPass.text(bytes)).ifEmpty { throw Problem(context.getString(R.string.w_no_cards_in_file)) }
             Sniff.Kind.PDF, Sniff.Kind.IMAGE -> throw Problem(context.getString(R.string.w_use_add_for_pictures))

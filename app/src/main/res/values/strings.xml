@@ -184,7 +184,7 @@
     <string name="w_fmt_csv_info">.csv, one card a row</string>
     <string name="w_fmt_picture">PDF or picture</string>
     <string name="w_fmt_picture_info">Finds the barcode on it</string>
-    <string name="w_nothing_to_export">There\'s nothing to export yet.</string>
+    <string name="w_nothing_to_export">There\'s nothing to export yet. Add a card, or import your cards from another app first.</string>
     <string name="w_preparing">Getting it ready…</string>
     <string name="w_exported">Saved</string>
     <string name="w_cant_save">Couldn\'t save the file.</string>
