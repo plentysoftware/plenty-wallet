@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/w_widget_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/widget_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingBottom="8dp"
+        android:paddingStart="4dp"
+        android:text="@string/w_wallet"
+        android:textColor="#F5E6D3"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/widget_empty"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="@string/w_widget_empty"
+        android:textColor="#F5E6D3"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <FrameLayout android:id="@+id/slot1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp">
+            <ImageView android:id="@+id/slot1_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/w_widget_card" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/slot1_name" style="@style/WalletWidgetName" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <ImageView android:id="@+id/slot2_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/w_widget_card" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/slot2_name" style="@style/WalletWidgetName" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_weight="1"
+        android:orientation="horizontal">
+
+        <FrameLayout android:id="@+id/slot3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_marginEnd="6dp">
+            <ImageView android:id="@+id/slot3_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/w_widget_card" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/slot3_name" style="@style/WalletWidgetName" />
+        </FrameLayout>
+
+        <FrameLayout android:id="@+id/slot4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1">
+            <ImageView android:id="@+id/slot4_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/w_widget_card" android:scaleType="fitXY" android:importantForAccessibility="no" />
+            <TextView android:id="@+id/slot4_name" style="@style/WalletWidgetName" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
