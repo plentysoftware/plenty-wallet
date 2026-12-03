@@ -95,7 +95,15 @@ object WalletImport {
 
     fun readUri(context: Context, uri: Uri): Triple<ByteArray, String?, String?> {
         val cr = context.contentResolver
-        val bytes = cr.openInputStream(uri)?.use { it.readBytes() } ?: throw Problem(context.getString(R.string.w_cant_open))
+        // never this app's own files: another app could hand Wallet a file:// address inside its private storage
+        // (or its own FileProvider) and have it read back as a "card"
+        if (uri.scheme.equals("file", true)) {
+            val path = java.io.File(uri.path ?: "").canonicalPath
+            val own = java.io.File(context.applicationInfo.dataDir).canonicalPath
+            if (path.startsWith(own + "/") || path == own) throw Problem(context.getString(R.string.w_cant_open))
+        }
+        if (uri.authority?.startsWith(context.packageName) == true) throw Problem(context.getString(R.string.w_cant_open))
+        val bytes = cr.openInputStream(uri)?.use { family.plenty.share.PlentyFiles.readLimited(it) } ?: throw Problem(context.getString(R.string.w_cant_open))
         var name: String? = null
         try {
             cr.query(uri, arrayOf(android.provider.OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c -> if (c.moveToFirst()) name = c.getString(0) }

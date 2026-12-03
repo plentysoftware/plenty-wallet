@@ -84,9 +84,13 @@ object PkPass {
             while (true) {
                 val e = z.nextEntry ?: break
                 if (e.isDirectory) continue
-                val data = z.readBytes()
+                // only as much as is left of the limit: one huge file in the zip can't run the phone out of memory first
+                val data = try {
+                    family.plenty.share.PlentyFiles.readLimited(z, limit - total)
+                } catch (_: java.io.IOException) {
+                    throw NotAPass("too big")
+                }
                 total += data.size
-                if (total > limit) throw NotAPass("too big")
                 out[e.name.removePrefix("/")] = data
             }
         }
