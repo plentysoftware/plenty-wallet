@@ -199,6 +199,43 @@ class WalletStore private constructor(context: Context) {
         save()
     }
 
+    /**
+     * A card of yours taken back from an old install or phone (WalletRestore): made from the server's copy under
+     * [id], its photos and pass to come down in the sync. Never over a card already here.
+     */
+    fun restored(id: String, rev: Long, share: String, data: JsonObject) {
+        synchronized(this) {
+            if (items.containsKey(id)) return
+            val i = WalletItem.fromJson(data, id)
+            items[id] = i.copy(front = "", back = "", pass = "", owner = "", share = if (i.isId) "private" else share, local = false, rev = rev, dirty = false, deleted = false)
+        }
+        save()
+    }
+
+    /** A card renamed on the server (taken over by this install): the same card, photos, pass and uses kept. */
+    fun rekey(from: String, to: String): Boolean {
+        synchronized(this) {
+            if (!items.containsKey(from) || items.containsKey(to)) return false
+            val copy = LinkedHashMap<String, WalletItem>()
+            items.forEach { (k, v) -> if (k == from) copy[to] = v.copy(id = to) else copy[k] = v }
+            items.clear()
+            items.putAll(copy)
+        }
+        save()
+        return true
+    }
+
+    /** A card [restored] made, taken off again (the server said no to the move): only if nothing's changed it since. */
+    fun forgetRestored(id: String) {
+        synchronized(this) {
+            val i = items[id] ?: return
+            if (i.dirty || !i.isMine) return
+            listOf(i.front, i.back, i.pass).forEach { f -> file(f)?.delete() }
+            items.remove(id)
+        }
+        save()
+    }
+
     /** A file fetched from the server, for [id]'s [what] ("front", "back" or "pass"). */
     fun gotFile(id: String, what: String, bytes: ByteArray) {
         val name = saveFile(id, what, bytes)

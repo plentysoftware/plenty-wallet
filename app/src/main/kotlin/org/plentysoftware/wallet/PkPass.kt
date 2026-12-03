@@ -84,6 +84,7 @@ object PkPass {
             while (true) {
                 val e = z.nextEntry ?: break
                 if (e.isDirectory) continue
+                if (out.size >= 20_000) throw NotAPass("too many files")
                 // only as much as is left of the limit: one huge file in the zip can't run the phone out of memory first
                 val data = try {
                     org.plentysoftware.share.PlentyFiles.readLimited(z, limit - total)

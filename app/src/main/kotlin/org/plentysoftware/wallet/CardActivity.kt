@@ -106,6 +106,10 @@ class CardActivity : WalletBaseActivity() {
         }
         val colour = pass?.background ?: i.colour
         val fg = pass?.foreground?.takeIf { PlentyTheme.contrastRatio(it, colour) > 3 } ?: CardFace.on(colour)
+        // an ID card stays out of screenshots, screen recordings and the recent-apps preview (which is taken as you
+        // leave, while it's still unlocked); other cards follow Hide from screenshots
+        if (i.isId || PlentyTheme.secureScreen(this)) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        else window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE)
         window.setStatusBarAppearance(colour)
         window.setNavigationBarAppearance(page)
         content.setBackgroundColor(page)
@@ -150,8 +154,11 @@ class CardActivity : WalletBaseActivity() {
         bar.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
         bar.addView(PlentyUi.iconButton(this, if (i.starred) R.drawable.w_ic_star else R.drawable.w_ic_star_outline,
             getString(if (i.starred) R.string.w_unstar else R.string.w_star), fg) { store.put(i.copy(starred = !i.starred)); org.plentysoftware.connect.ConnectSync.soon(this) })
-        bar.addView(PlentyUi.iconButton(this, R.drawable.w_ic_edit, getString(R.string.w_edit), fg) { EditActivity.startEdit(this, i.id) })
-        bar.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.w_more), fg) { CardMenu.show(this, i) })
+        // a card shared with you to view only can't be changed; a locked ID card asks for your fingerprint first
+        if (WalletShare.canEdit(this, i)) bar.addView(PlentyUi.iconButton(this, R.drawable.w_ic_edit, getString(R.string.w_edit), fg) {
+            if (locked(i)) IdLock.ask(this, i) { unlocked = true; EditActivity.startEdit(this, i.id) } else EditActivity.startEdit(this, i.id)
+        })
+        bar.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.w_more), fg) { CardMenu.show(this, i, unlocked = !locked(i)) })
         box.addView(bar)
         val title = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(10), dp(8), dp(10), 0) }
         title.addView(CardFace.tile(this, i.copy(colour = colour), 48))
@@ -287,25 +294,11 @@ class CardActivity : WalletBaseActivity() {
     }
 
     private fun unlock() {
-        val allowed = BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
-        if (BiometricManager.from(this).canAuthenticate(allowed) != BiometricManager.BIOMETRIC_SUCCESS) {
-            // no screen lock on this phone: nothing to check against
-            toast(R.string.w_no_screen_lock)
+        val i = store.get(id) ?: return
+        IdLock.ask(this, i) {
             unlocked = true
             draw()
-            return
         }
-        val prompt = BiometricPrompt(this, ContextCompat.getMainExecutor(this), object : BiometricPrompt.AuthenticationCallback() {
-            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                unlocked = true
-                draw()
-            }
-        })
-        prompt.authenticate(BiometricPrompt.PromptInfo.Builder()
-            .setTitle(getString(R.string.w_unlock_title))
-            .setSubtitle(store.get(id)?.name.orEmpty())
-            .setAllowedAuthenticators(allowed)
-            .build())
     }
 
     /** A pass's own fields (gate, seat, boarding time...) and the details on its back. */
@@ -409,15 +402,55 @@ class CardActivity : WalletBaseActivity() {
     }
 }
 
+/**
+ * ID cards' lock: your fingerprint, face or the phone's PIN before an ID card's number, barcode or photos show, are
+ * changed or leave the app. With no screen lock set on the phone there's nothing to check against, so it says so and
+ * opens (the setting's page says this too).
+ */
+object IdLock {
+    fun needed(context: Context, i: WalletItem) = i.isId && WalletPrefs(context).lockIds
+
+    /** Asks, then [go]es. Straight to [go] when the card isn't a locked ID card. */
+    fun ask(a: androidx.fragment.app.FragmentActivity, i: WalletItem, go: () -> Unit) {
+        if (!needed(a, i)) {
+            go()
+            return
+        }
+        val allowed = BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
+        if (BiometricManager.from(a).canAuthenticate(allowed) != BiometricManager.BIOMETRIC_SUCCESS) {
+            a.toast(R.string.w_no_screen_lock)
+            go()
+            return
+        }
+        val prompt = BiometricPrompt(a, ContextCompat.getMainExecutor(a), object : BiometricPrompt.AuthenticationCallback() {
+            override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
+                if (!a.isFinishing && !a.isDestroyed) go()
+            }
+        })
+        try {
+            prompt.authenticate(BiometricPrompt.PromptInfo.Builder()
+                .setTitle(a.getString(R.string.w_unlock_title))
+                .setSubtitle(i.name)
+                .setAllowedAuthenticators(allowed)
+                .build())
+        } catch (_: Exception) {
+            // the prompt can't show just now (the screen is going away): nothing opens
+        }
+    }
+}
+
 /** What you can do with a card: from its screen's ⋮, or a long press on it in your wallet. */
 object CardMenu {
-    fun show(a: WalletBaseActivity, i: WalletItem) {
+    /** [unlocked]: an ID card already unlocked on its screen (its number can show without asking again). */
+    fun show(a: WalletBaseActivity, i: WalletItem, unlocked: Boolean = false) {
         val store = WalletStore.get(a)
         val options = ArrayList<Pair<String, () -> Unit>>()
-        if (WalletShare.canEdit(a, i)) options += a.getString(R.string.w_edit) to { EditActivity.startEdit(a, i.id) }
+        // what shows or sends an ID card's number asks first, unless it's open already
+        fun guarded(go: () -> Unit): () -> Unit = { if (unlocked) go() else IdLock.ask(a, i, go) }
+        if (WalletShare.canEdit(a, i)) options += a.getString(R.string.w_edit) to guarded({ EditActivity.startEdit(a, i.id) })
         options += a.getString(if (i.starred) R.string.w_unstar else R.string.w_star) to { store.put(i.copy(starred = !i.starred)); sync(a) }
         options += a.getString(R.string.w_move_to_group) to { pickGroup(a, i) }
-        options += a.getString(R.string.w_share) to { share(a, i) }
+        options += a.getString(R.string.w_share) to guarded({ share(a, i) })
         if (!i.isId) options += a.getString(R.string.w_add_to_home) to { if (!Shortcuts.pin(a, i)) a.toast(R.string.w_cant_pin) }
         options += a.getString(if (i.archived) R.string.w_unarchive else R.string.w_archive) to { store.put(i.copy(archived = !i.archived)); sync(a) }
         options += a.getString(if (i.isMine) R.string.w_delete else R.string.w_remove_shared) to {

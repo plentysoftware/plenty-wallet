@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Only what Plenty Wallet hands to other apps on purpose: a card shared out (share/) and the camera's photo (camera/). -->
 <paths>
-    <cache-path name="cache" path="." />
+    <cache-path name="share" path="share/" />
+    <cache-path name="camera" path="camera/" />
 </paths>

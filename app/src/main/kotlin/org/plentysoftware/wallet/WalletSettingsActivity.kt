@@ -49,7 +49,7 @@ class WalletSettingsActivity : WalletBaseActivity() {
         ), DATA)
         SharedPages.PRIVACY -> SharedPages.privacy(this, { screen.draw() }, listOf(
             SettingsSection(s(R.string.w_kind_id), listOf(
-                SettingsRow.Toggle(s(R.string.w_lock_ids), s(R.string.w_lock_ids_info), get = { prefs.lockIds }, set = { prefs.lockIds = it }),
+                SettingsRow.Toggle(s(R.string.w_lock_ids), s(R.string.w_lock_ids_info), get = { prefs.lockIds }, set = { setLockIds(it) }),
                 SettingsRow.Note(s(R.string.w_id_private)),
             )),
         ))
@@ -85,13 +85,16 @@ class WalletSettingsActivity : WalletBaseActivity() {
                             s(if (prefs.look == "list") R.string.w_look_list else R.string.w_look_stack)
                         }),
                         SettingsRow.Page(s(R.string.w_p_groups), R.drawable.w_ic_folder, GROUPS, summary = { store.groups().take(4).joinToString(", ") }),
-                        SettingsRow.Page(s(R.string.w_reminders), R.drawable.w_ic_bell, REMINDERS),
                         SettingsRow.Page(s(R.string.w_p_updates), R.drawable.w_ic_ticket, UPDATES, summary = { updatesLabel(prefs.passUpdates) }),
                         SettingsRow.Page(s(R.string.w_p_widget), R.drawable.w_ic_widget, WIDGET),
                     )
                 ),
             ),
-            syncRows = listOf(
+            // reminders for passes and cards running out, before Android's own notification settings
+            notificationRows = listOf(
+                SettingsRow.Page(s(R.string.w_reminders), R.drawable.w_ic_bell, REMINDERS),
+            ),
+            backupRows = listOf(
                 SettingsRow.Action(s(R.string.w_import_export), icon = R.drawable.w_ic_import) { it.startActivity(Intent(it, ImportExportActivity::class.java)) },
             ),
             dataPage = DATA,
@@ -149,6 +152,24 @@ class WalletSettingsActivity : WalletBaseActivity() {
                 screen.draw()
             }
             .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
+    }
+
+    /**
+     * Turning the ID card lock off asks for your fingerprint, face or PIN first (otherwise anyone holding the phone
+     * could switch it off and open your licence). Turning it on just turns it on.
+     */
+    private fun setLockIds(on: Boolean) {
+        if (on || !prefs.lockIds) {
+            prefs.lockIds = on
+            return
+        }
+        val any = WalletItem(kind = WalletItem.ID, name = s(R.string.w_lock_ids))
+        IdLock.ask(this, any) {
+            prefs.lockIds = false
+            screen.draw()
+        }
+        // until it's answered, the switch shows on (drawn again once the tap has finished)
+        window.decorView.post { if (!isDestroyed) screen.draw() }
     }
 
     private val askNotifications = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { screen.draw() }

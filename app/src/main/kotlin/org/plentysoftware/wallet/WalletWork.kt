@@ -135,7 +135,12 @@ object PassUpdates {
         while (code in 301..308 && hops < 3) {
             val next = conn.getHeaderField("Location") ?: break
             conn.disconnect()
-            conn = URL(url, next).openConnection() as HttpURLConnection
+            val to = URL(url, next)
+            // only ever over an encrypted link: a plain http address could hand back a changed pass
+            if (!to.protocol.equals("https", true)) return Outcome.CANT
+            conn = to.openConnection() as HttpURLConnection
+            conn.connectTimeout = 15_000
+            conn.readTimeout = 20_000
             conn.instanceFollowRedirects = false
             code = conn.responseCode
             hops++
@@ -143,9 +148,12 @@ object PassUpdates {
         try {
             if (code == 304) return Outcome.SAME
             if (code != 200) return Outcome.CANT
-            val fresh = conn.inputStream.use { it.readBytes() }
+            // a pass is small: no more than this is read, whatever the server sends
+            val fresh = conn.inputStream.use { org.plentysoftware.share.PlentyFiles.readLimited(it, 20L * 1024 * 1024) }
             if (fresh.contentEquals(bytes)) return Outcome.SAME
             val np = PkPass.parse(fresh)
+            // the same pass, newer: never a different one swapped in
+            if (np.typeId != p.typeId || np.serial != p.serial) return Outcome.CANT
             val name = store.saveFile(item.id, "pass", fresh)
             val now = store.get(item.id) ?: return Outcome.CANT
             val made = PkPass.toItem(np, name)

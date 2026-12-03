@@ -112,7 +112,7 @@ object CardFace {
     }
 
     /** The pass's logo, if it has one (cached for the list). */
-    private val logos = android.util.LruCache<String, Bitmap>(40)
+    private val logos = android.util.LruCache<String, Bitmap>(200)
 
     fun logo(context: Context, item: WalletItem): Bitmap? {
         if (item.pass.isEmpty()) return null
@@ -120,7 +120,12 @@ object CardFace {
         return try {
             val bytes = WalletStore.get(context).file(item.pass)?.readBytes() ?: return null
             val img = PkPass.parse(bytes).images.let { it["logo"] ?: it["icon"] } ?: return null
-            BitmapFactory.decodeByteArray(img, 0, img.size)?.also { logos.put(item.pass, it) }
+            // a logo is shown small: a huge picture in a pass is shrunk as it's read, never unpacked whole
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(img, 0, img.size, bounds)
+            var sample = 1
+            while (maxOf(bounds.outWidth, bounds.outHeight) / sample > 320) sample *= 2
+            BitmapFactory.decodeByteArray(img, 0, img.size, BitmapFactory.Options().apply { inSampleSize = sample })?.also { logos.put(item.pass, it) }
         } catch (_: Exception) {
             null
         }
@@ -133,14 +138,18 @@ object CardFace {
             background = PlentyUi.rounded(a, (fg and 0x00FFFFFF) or 0x38000000, 11)
             layoutParams = LinearLayout.LayoutParams(a.dp(sizeDp), a.dp(sizeDp))
         }
-        val logo = logo(a, item)
-        when {
-            logo != null -> box.addView(ImageView(a).apply {
+        fun showLogo(logo: Bitmap) {
+            box.removeAllViews()
+            box.addView(ImageView(a).apply {
                 setImageBitmap(logo)
                 scaleType = ImageView.ScaleType.FIT_CENTER
                 setPadding(a.dp(4), a.dp(4), a.dp(4), a.dp(4))
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        val cached = if (item.pass.isEmpty()) null else logos.get(item.pass)
+        when {
+            cached != null -> showLogo(cached)
             item.isId -> box.addView(a.icon(R.drawable.w_ic_lock, fg, sizeDp / 2), FrameLayout.LayoutParams(a.dp(sizeDp / 2), a.dp(sizeDp / 2), Gravity.CENTER))
             else -> box.addView(TextView(a).apply {
                 text = initials(item.name)
@@ -150,6 +159,14 @@ object CardFace {
                 gravity = Gravity.CENTER
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        }
+        // a pass's logo is inside its .pkpass: unpacked away from the screen (hundreds of passes would hold the list
+        // up), then swapped in for the initials
+        if (cached == null && item.pass.isNotEmpty() && !item.isId) {
+            org.fossify.commons.helpers.ensureBackgroundThread {
+                val logo = logo(a, item) ?: return@ensureBackgroundThread
+                a.runOnUiThread { if (!a.isDestroyed) showLogo(logo) }
+            }
         }
         return box
     }

@@ -238,7 +238,7 @@
     <string name="w_widget_description">Your most used cards, one tap away</string>
     <string name="w_widget_empty">Add cards to see them here</string>
     <string name="w_lock_ids">Lock ID cards</string>
-    <string name="w_lock_ids_info">ID cards ask for your fingerprint, face or phone PIN before they show.</string>
+    <string name="w_lock_ids_info">ID cards ask for your fingerprint, face or phone PIN before they show, change or leave the app. Turning this off asks first too.</string>
     <string name="w_sync_kind">Cards, passes and tickets</string>
     <string name="w_about">About</string>
     <string name="w_about_desc">Plenty Wallet: free and open source.</string>

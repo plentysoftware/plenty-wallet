@@ -57,6 +57,12 @@ object WalletSync {
     private fun syncOnce(context: Context) {
         val client = Connect.client(context)
         val store = WalletStore.get(context)
+        // 0. your own cards from an old install or an old phone, taken over (before anything is sent). If it can't be
+        // done now (the server is away or updating), the rest of the sync still runs, and it's tried again next time.
+        try {
+            org.plentysoftware.connect.ConnectRestore.run(context, client, WalletRestore(store, client))
+        } catch (_: Exception) {
+        }
         // 1. files first, so each card can name them
         // never for a card kept on this phone only: its pictures stay on the phone
         store.allRaw().filter { it.dirty && !it.deleted && !it.local }.forEach { i ->
@@ -124,6 +130,53 @@ object WalletSync {
     fun forget(context: Context) {
         WalletStore.get(context).forgetServer()
         ConnectPull(context, Connect.client(context), "wallet").reset()
+    }
+}
+
+/**
+ * Your own cards coming back (Plenty Connect 0.11, ConnectRestore). Wallet names a card on the server by the card's
+ * own id (usually a random one, so nothing clashes), but a card an old install or an old phone sent may be named
+ * "<that phone's prefix>.<its id>". Those are taken over onto this install's name: a card already here under the old
+ * name (pulled before) is renamed, keeping its photos, pass and how often you've used it; a card not here yet is
+ * made from the server's copy (its photos and pass come down later in the same sync). Nothing is ever deleted or
+ * made twice: a card that looks the same as one already here (same kind, name and number) is left as it is.
+ */
+class WalletRestore(private val store: WalletStore, private val client: org.plentysoftware.connect.ConnectClient) : org.plentysoftware.connect.ConnectRestore.App {
+    override val collections = listOf(WalletSync.WALLET)
+
+    /** New record ids that were a card already here, and the id it had (so a refused move can put it back). */
+    private val renamed = HashMap<String, String>()
+
+    override fun isHere(change: ConnectPull.Change, localId: String) = store.allRaw().any { it.id == change.id }
+
+    override fun restore(change: ConnectPull.Change): String? {
+        val data = change.data ?: return null
+        val own = client.prefix ?: return null
+        val tail = if (change.id.length > 13 && change.id[12] == '.') change.id.substring(13) else change.id
+        // its own name already (a reinstall that was given the old install's device): nothing to move
+        if (change.id.startsWith(own)) {
+            if (store.allRaw().none { it.id == change.id }) store.restored(change.id, change.rev, change.share, data)
+            return tail
+        }
+        val local = if (store.allRaw().any { it.id == own + tail }) java.util.UUID.randomUUID().toString() else tail
+        val newId = own + local
+        // pulled before under its old name: the same card, renamed
+        if (store.allRaw().any { it.id == change.id }) {
+            if (!store.rekey(change.id, newId)) return null
+            renamed[newId] = change.id
+            return local
+        }
+        // the same card already here under another name (imported from a backup, say): left alone, never doubled
+        val incoming = WalletItem.fromJson(data, change.id)
+        if (store.all().any { it.isMine && it.kind == incoming.kind && it.name == incoming.name && it.number == incoming.number }) return null
+        store.restored(newId, change.rev, change.share, data)
+        return local
+    }
+
+    override fun discard(change: ConnectPull.Change, localId: String) {
+        val newId = (client.prefix ?: return) + localId
+        val old = renamed.remove(newId)
+        if (old != null) store.rekey(newId, old) else store.forgetRestored(newId)
     }
 }
 

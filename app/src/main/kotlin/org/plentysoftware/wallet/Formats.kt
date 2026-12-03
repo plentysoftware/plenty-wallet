@@ -79,18 +79,28 @@ object Csv {
 object CatimaFormat {
     class NeedsPassword : Exception("This backup has a password")
 
+    /** The most a Catima backup unpacks to, and the most files in it (thousands of cards with two photos each). */
+    private const val MAX_UNZIPPED = 300L * 1024 * 1024
+    private const val MAX_FILES = 20_000
+
     fun isZip(b: ByteArray) = b.size > 4 && b[0] == 'P'.code.toByte() && b[1] == 'K'.code.toByte()
 
     /** Every file in a zip, opening it with [password] if it has one. */
     fun unzip(bytes: ByteArray, password: CharArray?): Map<String, ByteArray> {
         val out = LinkedHashMap<String, ByteArray>()
+        var total = 0L
         try {
             Zip4jIn(ByteArrayInputStream(bytes), password).use { z ->
                 while (true) {
                     val e = z.nextEntry ?: break
                     if (e.isDirectory) continue
                     if (e.isEncrypted && (password == null || password.isEmpty())) throw NeedsPassword()
-                    out[e.fileName.substringAfterLast('/')] = z.readBytes()
+                    if (out.size >= MAX_FILES) throw IllegalArgumentException("too many files")
+                    // a small zip can unpack into gigabytes: no more than a real backup holds, so the phone can't
+                    // run out of memory
+                    val data = org.plentysoftware.share.PlentyFiles.readLimited(z, MAX_UNZIPPED - total)
+                    total += data.size
+                    out[e.fileName.substringAfterLast('/')] = data
                 }
             }
         } catch (e: net.lingala.zip4j.exception.ZipException) {

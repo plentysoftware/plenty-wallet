@@ -62,7 +62,18 @@ class EditActivity : WalletBaseActivity() {
     }
     private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) launchCamera() else toast(R.string.w_no_camera) }
     private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
-        uri?.let { u -> contentResolver.openInputStream(u)?.use { it.readBytes() }?.let { gotPhoto(it) } }
+        uri?.let { u ->
+            ensureBackgroundThread {
+                // a picture of any size can be picked: read no more than a photo needs (a huge file can't run the
+                // phone out of memory)
+                val bytes = try {
+                    contentResolver.openInputStream(u)?.use { org.plentysoftware.share.PlentyFiles.readLimited(it, MAX_PHOTO) }
+                } catch (_: Exception) {
+                    null
+                }
+                runOnUiThread { if (bytes != null) gotPhoto(bytes) else toast(R.string.w_cant_open) }
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -79,6 +90,13 @@ class EditActivity : WalletBaseActivity() {
             colour = WalletItem.COLOURS.random(),
         )
         autoFormat = isNew && intent.getStringExtra(EXTRA_FORMAT).isNullOrEmpty()
+        // turned sideways, or Android closed the app while the camera was open: everything typed so far comes back
+        if (savedInstanceState != null) restoreState(savedInstanceState)
+        // an ID card being changed stays out of screenshots and the recent-apps preview
+        if (item.isId) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+        // the app was closed and opened again on this screen: an ID card asks for your fingerprint again
+        val needsUnlock = savedInstanceState != null && !isNew && item.id !in openedHere && IdLock.needed(this, item)
+        if (savedInstanceState == null || !needsUnlock) openedHere.add(item.id)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val top = PlentyTopBar(this)
         top.setTitle(getString(if (isNew) R.string.w_new_card else R.string.w_edit_card))
@@ -91,7 +109,72 @@ class EditActivity : WalletBaseActivity() {
         window.setStatusBarAppearance(PlentyTheme.shownBarColor(this))
         window.setNavigationBarAppearance(page)
         (form.parent as View).setBackgroundColor(page)
+        if (needsUnlock) {
+            form.visibility = View.INVISIBLE
+            form.post {
+                IdLock.ask(this, item) {
+                    openedHere.add(item.id)
+                    form.visibility = View.VISIBLE
+                }
+            }
+        }
         build()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // the shared code sets the screenshot setting on every resume: an ID card stays hidden whatever it is
+        if (item.isId) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putString(STATE_ITEM, item.toJson().toString())
+        outState.putBoolean(STATE_AUTO, autoFormat)
+        outState.putString(STATE_TARGET, photoTarget)
+        cameraFile?.let { outState.putString(STATE_CAMERA, it.absolutePath) }
+        // new photos are kept in a file each (too big for the saved state); "" is a photo taken off
+        val dir = File(cacheDir, "editing").apply { mkdirs() }
+        val kept = ArrayList<String>()
+        newPhotos.forEach { (which, bytes) ->
+            if (bytes == null) kept.add("$which=") else {
+                val f = File(dir, "${item.id}-$which")
+                try {
+                    f.writeBytes(bytes)
+                    kept.add("$which=${f.name}")
+                } catch (_: Exception) {
+                }
+            }
+        }
+        outState.putStringArrayList(STATE_PHOTOS, kept)
+    }
+
+    private fun restoreState(s: Bundle) {
+        s.getString(STATE_ITEM)?.let { j ->
+            try {
+                val saved = WalletItem.fromJson(kotlinx.serialization.json.Json.parseToJsonElement(j) as kotlinx.serialization.json.JsonObject)
+                // only the card this screen was opened for (a saved state can't change another card)
+                if (saved.id == item.id || isNew) item = saved
+            } catch (_: Exception) {
+            }
+        }
+        autoFormat = s.getBoolean(STATE_AUTO, autoFormat)
+        photoTarget = s.getString(STATE_TARGET) ?: photoTarget
+        // only a file this screen made, in its own camera folder
+        cameraFile = s.getString(STATE_CAMERA)?.let { File(it) }?.takeIf { it.parentFile?.canonicalPath == File(cacheDir, "camera").canonicalPath }
+        val dir = File(cacheDir, "editing")
+        s.getStringArrayList(STATE_PHOTOS)?.forEach { e ->
+            val which = e.substringBefore('=').takeIf { it == "front" || it == "back" } ?: return@forEach
+            val name = e.substringAfter('=', "")
+            if (name.isEmpty()) newPhotos[which] = null
+            else File(dir, name).takeIf { !name.contains('/') && it.exists() }?.let { newPhotos[which] = it.readBytes() }
+        }
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        // the photos kept for a screen that's gone for good
+        if (isFinishing) File(cacheDir, "editing").listFiles()?.filter { it.name.startsWith(item.id + "-") }?.forEach { it.delete() }
     }
 
     // ---------------------------------------------------------------- the form
@@ -434,6 +517,15 @@ class EditActivity : WalletBaseActivity() {
         private const val EXTRA_NAME = "name"
         private const val EXTRA_NUMBER = "number"
         private const val EXTRA_FORMAT = "format"
+        private const val STATE_ITEM = "item"
+        private const val STATE_AUTO = "auto"
+        private const val STATE_TARGET = "target"
+        private const val STATE_CAMERA = "camera"
+        private const val STATE_PHOTOS = "photos"
+        /** A photo picked from the phone: anything bigger isn't a photo of a card. */
+        private const val MAX_PHOTO = 40L * 1024 * 1024
+        /** ID cards opened on this screen since the app started (asked for already). */
+        private val openedHere = java.util.Collections.synchronizedSet(HashSet<String>())
 
         fun startEdit(a: Activity, id: String) = a.startActivity(Intent(a, EditActivity::class.java).putExtra(EXTRA_ID, id))
 

@@ -350,4 +350,65 @@ class WalletCoreTest {
         val o = Json.parseToJsonElement("""{"id":"x","kind":"id","name":"Licence","shared":true}""") as JsonObject
         assertFalse(WalletItem.fromJson(o).shared)
     }
+
+    @Test
+    fun idCardsFromTheServerStayPrivate() {
+        // a server copy saying it's shared (an old server, or a changed record) can't make an ID card shared here
+        val data = Json.parseToJsonElement("""{"kind":"id","name":"Licence","number":"123","share":"household"}""") as JsonObject
+        val i = WalletItem.fromJson(data, "dev_abcdefgh.w1")
+        assertTrue(i.isId)
+        assertEquals("private", i.share)
+        assertEquals("dev_abcdefgh.w1", i.id)
+    }
+
+    // ------------------------------------------------------------------ files that try to run the phone out of memory
+
+    private fun zipOf(entries: Sequence<Pair<String, ByteArray>>): ByteArray {
+        val out = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(out).use { z ->
+            entries.forEach { (n, d) ->
+                z.putNextEntry(java.util.zip.ZipEntry(n))
+                z.write(d)
+                z.closeEntry()
+            }
+        }
+        return out.toByteArray()
+    }
+
+    @Test
+    fun aCatimaBackupThatUnpacksHugeIsRefused() {
+        // about 310 MB of zeros, which squeezes into well under a megabyte
+        val chunk = ByteArray(1024 * 1024)
+        val out = java.io.ByteArrayOutputStream()
+        java.util.zip.ZipOutputStream(out).use { z ->
+            z.putNextEntry(java.util.zip.ZipEntry("catima.csv"))
+            z.write("2\r\n".toByteArray())
+            z.closeEntry()
+            z.putNextEntry(java.util.zip.ZipEntry("card_1_front.png"))
+            repeat(310) { z.write(chunk) }
+            z.closeEntry()
+        }
+        val bomb = out.toByteArray()
+        assertTrue(bomb.size < 2 * 1024 * 1024)
+        try {
+            CatimaFormat.unzip(bomb, null)
+            fail("a 310 MB backup should be refused")
+        } catch (_: java.io.IOException) {
+        }
+    }
+
+    @Test
+    fun aZipWithTooManyFilesIsRefused() {
+        val many = zipOf((0..20_001).asSequence().map { "f$it.png" to byteArrayOf(1) })
+        try {
+            PkPass.unzip(many)
+            fail("20,000 files should be refused")
+        } catch (_: PkPass.NotAPass) {
+        }
+        try {
+            CatimaFormat.unzip(many, null)
+            fail("20,000 files should be refused")
+        } catch (_: IllegalArgumentException) {
+        }
+    }
 }
