@@ -1,0 +1,442 @@
+package family.plenty.wallet
+
+import android.app.Activity
+import android.app.DatePickerDialog
+import android.app.TimePickerDialog
+import android.content.Intent
+import android.content.res.ColorStateList
+import android.net.Uri
+import android.os.Bundle
+import android.text.Editable
+import android.text.InputType
+import android.text.TextWatcher
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup
+import android.widget.EditText
+import android.widget.FrameLayout
+import android.widget.HorizontalScrollView
+import android.widget.ImageView
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
+import androidx.core.content.FileProvider
+import com.journeyapps.barcodescanner.ScanContract
+import com.journeyapps.barcodescanner.ScanOptions
+import family.plenty.theme.PlentyTheme
+import family.plenty.ui.PlentyDialogs
+import family.plenty.ui.PlentyTopBar
+import family.plenty.ui.PlentyUi
+import family.plenty.ui.showPlenty
+import org.fossify.commons.extensions.setNavigationBarAppearance
+import org.fossify.commons.extensions.setStatusBarAppearance
+import org.fossify.commons.extensions.toast
+import org.fossify.commons.helpers.ensureBackgroundThread
+import java.io.File
+import java.util.Calendar
+
+/** Making a card, or changing one: what it is, its number and barcode, colour, group, dates, photos and notes. */
+class EditActivity : WalletBaseActivity() {
+    private val store by lazy { WalletStore.get(this) }
+    private lateinit var item: WalletItem
+    private var isNew = true
+    private lateinit var form: LinearLayout
+    private lateinit var preview: ImageView
+    private lateinit var previewText: android.widget.TextView
+    private var autoFormat = true
+    /** New photos waiting for Save ("" means take the photo off). */
+    private val newPhotos = HashMap<String, ByteArray?>()
+    private var photoTarget = "front"
+    private var cameraFile: File? = null
+
+    private val scan = registerForActivityResult(ScanContract()) { r ->
+        val text = r.contents ?: return@registerForActivityResult
+        item = item.copy(number = text, format = Barcodes.normalise(r.formatName ?: "").takeIf { it != WalletItem.NO_BARCODE } ?: Barcodes.guess(text))
+        autoFormat = false
+        build()
+    }
+    private val takePhoto = registerForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
+        val f = cameraFile
+        if (ok && f != null && f.exists()) gotPhoto(f.readBytes())
+    }
+    private val askCamera = registerForActivityResult(ActivityResultContracts.RequestPermission()) { ok -> if (ok) launchCamera() else toast(R.string.w_no_camera) }
+    private val pickPhoto = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
+        uri?.let { u -> contentResolver.openInputStream(u)?.use { it.readBytes() }?.let { gotPhoto(it) } }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val id = intent.getStringExtra(EXTRA_ID)
+        val existing = id?.let { store.get(it) }
+        isNew = existing == null
+        item = existing ?: WalletItem(
+            kind = intent.getStringExtra(EXTRA_KIND) ?: WalletItem.CARD,
+            name = intent.getStringExtra(EXTRA_NAME).orEmpty(),
+            number = intent.getStringExtra(EXTRA_NUMBER).orEmpty(),
+            format = intent.getStringExtra(EXTRA_FORMAT)?.takeIf { it != WalletItem.NO_BARCODE } ?: Barcodes.guess(intent.getStringExtra(EXTRA_NUMBER).orEmpty()),
+            group = if (intent.getStringExtra(EXTRA_KIND) == WalletItem.ID) "ID" else "",
+            colour = WalletItem.COLOURS.random(),
+        )
+        autoFormat = isNew && intent.getStringExtra(EXTRA_FORMAT).isNullOrEmpty()
+        val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val top = PlentyTopBar(this)
+        top.setTitle(getString(if (isNew) R.string.w_new_card else R.string.w_edit_card))
+        top.showBack { finish() }
+        top.addAction(R.drawable.w_ic_tick, getString(R.string.w_save)) { save() }
+        root.addView(top)
+        form = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(8), dp(16), dp(40)) }
+        root.addView(ScrollView(this).apply { addView(form) }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f))
+        setContentView(root)
+        window.setStatusBarAppearance(PlentyTheme.shownBarColor(this))
+        window.setNavigationBarAppearance(page)
+        (form.parent as View).setBackgroundColor(page)
+        build()
+    }
+
+    // ---------------------------------------------------------------- the form
+
+    private fun field(label: String, value: String, hint: String = "", type: Int = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_SENTENCES, lines: Int = 1, onChange: (String) -> Unit): View {
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(6)) }
+        box.addView(text(label, 0.78f, muted))
+        box.addView(EditText(this).apply {
+            setText(value)
+            this.hint = hint
+            inputType = if (lines > 1) type or InputType.TYPE_TEXT_FLAG_MULTI_LINE else type
+            if (lines > 1) minLines = lines else setSingleLine()
+            setTextColor(ink)
+            setHintTextColor(PlentyTheme.mix(muted, page, 0.3f))
+            background = null
+            setPadding(0, dp(4), 0, dp(6))
+            contentDescription = label
+            addTextChangedListener(object : TextWatcher {
+                override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
+                override fun afterTextChanged(s: Editable?) = onChange(s?.toString().orEmpty())
+            })
+        })
+        return box
+    }
+
+    private fun line() = View(this).apply { setBackgroundColor(PlentyTheme.mix(card, ink, 0.08f)) }
+
+    private fun group(title: String?, vararg views: View) {
+        title?.let { form.addView(label(it)) }
+        val p = panel(20)
+        views.forEachIndexed { n, v ->
+            p.addView(v)
+            if (n < views.lastIndex) p.addView(line(), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 1))
+        }
+        form.addView(p)
+    }
+
+    private fun tapRow(title: String, value: String, onClick: () -> Unit, clear: (() -> Unit)? = null) = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(14), dp(12), dp(8), dp(12))
+        minimumHeight = dp(52)
+        background = ripple(card, 0)
+        isClickable = true
+        contentDescription = "$title, $value"
+        setOnClickListener { onClick() }
+        addView(text(title, 1f), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        addView(text(value, 0.9f, textAccent).apply { setPadding(dp(8), 0, dp(6), 0) })
+        if (clear != null) addView(PlentyUi.iconButton(this@EditActivity, R.drawable.w_ic_close, getString(R.string.w_clear), muted) { clear() })
+    }
+
+    private fun build() {
+        form.removeAllViews()
+        // what it is
+        val kinds = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        listOf(WalletItem.CARD to R.string.w_kind_card, WalletItem.PASS to R.string.w_kind_pass, WalletItem.ID to R.string.w_kind_id).forEach { (k, name) ->
+            kinds.addView(chip(getString(name), item.kind == k) {
+                item = item.copy(kind = k, shared = item.shared && k != WalletItem.ID, group = if (k == WalletItem.ID && item.group.isEmpty()) "ID" else item.group)
+                build()
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) })
+        }
+        form.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(kinds) }, lp(top = dp(6)))
+
+        // a preview of the barcode, as it'll show
+        val pv = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            background = PlentyUi.rounded(this@EditActivity, item.colour, 22)
+            setPadding(dp(14), dp(14), dp(14), dp(14))
+        }
+        val white = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER
+            background = PlentyUi.rounded(this@EditActivity, 0xFFFFFFFF.toInt(), 14)
+            setPadding(dp(10), dp(10), dp(10), dp(8))
+        }
+        preview = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_CENTER; importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO }
+        previewText = android.widget.TextView(this).apply { setTextColor(0xFF1F1A16.toInt()); textSize = 13f; typeface = android.graphics.Typeface.MONOSPACE; gravity = Gravity.CENTER }
+        white.addView(preview, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(96)))
+        white.addView(previewText)
+        pv.addView(white, lp())
+        form.addView(pv, lp(top = dp(12)))
+        drawPreview()
+
+        val isId = item.isId
+        group(null,
+            field(getString(if (item.isPass) R.string.w_f_pass_name else if (isId) R.string.w_f_id_name else R.string.w_f_name), item.name,
+                getString(if (item.isPass) R.string.w_f_pass_name_hint else if (isId) R.string.w_f_id_name_hint else R.string.w_f_name_hint)) { item = item.copy(name = it) },
+        )
+        // the number and its barcode
+        val numberRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
+        numberRow.addView(field(getString(R.string.w_f_number), item.number, getString(R.string.w_f_number_hint), InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS) {
+            item = item.copy(number = it.trim())
+            if (autoFormat) item = item.copy(format = Barcodes.guess(item.number))
+            drawPreview()
+        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        numberRow.addView(PlentyUi.iconButton(this, R.drawable.w_ic_scan, getString(R.string.w_add_scan), textAccent) {
+            scan.launch(ScanOptions().setPrompt(getString(R.string.w_scan_prompt)).setBeepEnabled(false).setOrientationLocked(false))
+        })
+        group(getString(R.string.w_s_barcode),
+            numberRow,
+            tapRow(getString(R.string.w_f_format), Barcodes.label(item.format) + if (autoFormat && item.number.isNotEmpty()) " · " + getString(R.string.w_guessed) else "", { pickFormat() }),
+            field(getString(R.string.w_f_shown), item.shown, getString(R.string.w_f_shown_hint)) { item = item.copy(shown = it); drawPreview() },
+        )
+        // colour
+        form.addView(label(getString(R.string.w_s_colour)))
+        val swatches = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        WalletItem.COLOURS.forEach { c ->
+            val on = c == item.colour
+            swatches.addView(FrameLayout(this).apply {
+                background = PlentyUi.rounded(this@EditActivity, c, 22, stroke = if (on) ink else 0)
+                isClickable = true
+                contentDescription = getString(R.string.w_colour_n, WalletItem.hex(c))
+                setOnClickListener { item = item.copy(colour = c); build() }
+                if (on) addView(icon(R.drawable.w_ic_tick, CardFace.on(c), 20), FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
+            }, LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(8) })
+        }
+        form.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(swatches) })
+
+        // where it lives, and money or points
+        val rows = ArrayList<View>()
+        rows += tapRow(getString(R.string.w_f_group), item.group.ifEmpty { getString(R.string.w_no_group) }, { chooseGroup() })
+        if (!isId) {
+            val money = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+            money.addView(field(getString(R.string.w_balance), item.balance, "0", InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL) { item = item.copy(balance = it.trim()) },
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            money.addView(tapRow(getString(R.string.w_f_unit), unitLabel(item.unit), { pickUnit() }), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            rows += money
+        }
+        group(getString(R.string.w_s_details), *rows.toTypedArray())
+
+        // dates
+        val dates = ArrayList<View>()
+        if (item.isPass) {
+            dates += tapRow(getString(R.string.w_when), item.whenAt?.let { CardFace.whenText(this, it) } ?: getString(R.string.w_not_set), { pickWhen() },
+                item.whenAt?.let { { item = item.copy(whenAt = null); build() } })
+            dates += field(getString(R.string.w_where), item.where, getString(R.string.w_f_where_hint)) { item = item.copy(where = it) }
+        }
+        dates += tapRow(getString(R.string.w_valid_from), item.from?.let { CardFace.date(this, it) } ?: getString(R.string.w_not_set), { pickDate(item.from) { item = item.copy(from = it); build() } },
+            item.from?.let { { item = item.copy(from = null); build() } })
+        dates += tapRow(getString(R.string.w_expires), item.expiry?.let { CardFace.date(this, it) } ?: getString(R.string.w_not_set), { pickDate(item.expiry) { item = item.copy(expiry = it); build() } },
+            item.expiry?.let { { item = item.copy(expiry = null); build() } })
+        group(getString(R.string.w_s_dates), *dates.toTypedArray())
+
+        // photos
+        group(getString(R.string.w_s_photos), photoRow("front"), photoRow("back"))
+
+        group(getString(R.string.w_notes), field(getString(R.string.w_notes), item.note, getString(R.string.w_f_note_hint), lines = 3) { item = item.copy(note = it) })
+
+        // sharing
+        if (!isId && item.isMine && family.plenty.connect.Connect.client(this).isJoined) {
+            group(getString(R.string.w_s_sharing), toggleRow(getString(R.string.w_f_share), getString(R.string.w_f_share_info), item.shared) { item = item.copy(shared = it) })
+        } else if (isId) {
+            form.addView(text(getString(R.string.w_id_private), 0.82f, muted).apply { setPadding(dp(6), dp(12), dp(6), 0) })
+        }
+
+        if (!isNew) form.addView(button(getString(R.string.w_delete), R.drawable.w_ic_bin, false) {
+            PlentyDialogs.show(this, getString(R.string.w_delete_title, item.name), getString(R.string.w_delete_bin), getString(R.string.w_delete), {
+                store.delete(item.id)
+                family.plenty.connect.ConnectSync.soon(this)
+                setResult(Activity.RESULT_OK)
+                finish()
+            }, getString(android.R.string.cancel))
+        }, lp(top = dp(24)))
+    }
+
+    private fun toggleRow(title: String, info: String, on: Boolean, set: (Boolean) -> Unit): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(14), dp(12), dp(14), dp(12))
+        val sw = com.google.android.material.materialswitch.MaterialSwitch(this@EditActivity).apply {
+            isChecked = on
+            thumbTintList = null
+            trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(bar, PlentyTheme.mix(card, ink, 0.2f)))
+            setOnCheckedChangeListener { _, v -> set(v) }
+            contentDescription = title
+        }
+        val words = LinearLayout(this@EditActivity).apply { orientation = LinearLayout.VERTICAL }
+        words.addView(text(title, 1f))
+        words.addView(text(info, 0.8f, muted))
+        addView(words, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        addView(sw)
+        isClickable = true
+        setOnClickListener { sw.toggle() }
+    }
+
+    private fun photoRow(which: String): View {
+        val has = if (newPhotos.containsKey(which)) newPhotos[which] != null else store.file(if (which == "front") item.front else item.back) != null
+        return tapRow(getString(if (which == "front") R.string.w_front else R.string.w_back), getString(if (has) R.string.w_photo_change else R.string.w_photo_add), {
+            photoTarget = which
+            val opts = listOf(getString(R.string.w_photo_take), getString(R.string.w_photo_choose))
+            AlertDialog.Builder(this).setTitle(if (which == "front") R.string.w_front else R.string.w_back).setItems(opts.toTypedArray()) { _, n ->
+                if (n == 0) {
+                    // the app has the camera permission (for scanning), so taking a photo needs it granted too
+                    if (checkSelfPermission(android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) launchCamera()
+                    else askCamera.launch(android.Manifest.permission.CAMERA)
+                } else pickPhoto.launch("image/*")
+            }.showPlenty(this)
+        }, if (has) ({ newPhotos[which] = null; build() }) else null)
+    }
+
+    private fun launchCamera() {
+        val dir = File(cacheDir, "camera").apply { mkdirs() }
+        val f = File(dir, "photo-${System.currentTimeMillis()}.jpg")
+        cameraFile = f
+        try {
+            takePhoto.launch(FileProvider.getUriForFile(this, "$packageName.provider", f))
+        } catch (_: Exception) {
+            toast(R.string.w_no_camera)
+        }
+    }
+
+    private fun gotPhoto(bytes: ByteArray) {
+        val which = photoTarget
+        ensureBackgroundThread {
+            val small = BarcodeImages.shrinkPhoto(bytes)
+            // a photo of the card often shows its barcode: offer it when there's no number yet
+            val found = if (item.number.isEmpty()) BarcodeImages.decodeFile(bytes)?.let { BarcodeImages.find(it) }.orEmpty() else emptyList()
+            runOnUiThread {
+                newPhotos[which] = small
+                found.firstOrNull()?.let { f ->
+                    item = item.copy(number = f.text, format = f.format)
+                    autoFormat = false
+                    toast(R.string.w_found_on_photo)
+                }
+                build()
+            }
+        }
+    }
+
+    private fun drawPreview() {
+        val i = item
+        previewText.text = i.caption.ifEmpty { getString(R.string.w_f_number_hint) }
+        if (!i.hasBarcode) {
+            preview.setImageDrawable(null)
+            preview.visibility = View.GONE
+            return
+        }
+        preview.visibility = View.VISIBLE
+        val square = Barcodes.isSquare(i.format)
+        val bmp = BarcodeImages.draw(i.number, i.format, if (square) 240 else 600, if (square) 240 else 160)
+        if (bmp == null) {
+            preview.setImageDrawable(null)
+            previewText.text = getString(R.string.w_cant_draw, Barcodes.label(i.format))
+        } else preview.setImageBitmap(bmp)
+    }
+
+    private fun pickFormat() {
+        val keys = Barcodes.FORMATS.keys.toList()
+        AlertDialog.Builder(this).setTitle(R.string.w_f_format).setSingleChoiceItems(keys.map { Barcodes.label(it) }.toTypedArray(), keys.indexOf(item.format)) { d, n ->
+            item = item.copy(format = keys[n])
+            autoFormat = false
+            d.dismiss()
+            build()
+        }.showPlenty(this)
+    }
+
+    private fun unitLabel(u: String) = when {
+        u.isEmpty() -> getString(R.string.w_unit_none)
+        u.equals("points", true) -> getString(R.string.w_unit_points)
+        else -> u
+    }
+
+    private fun pickUnit() {
+        val local = try { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode } catch (_: Exception) { "AUD" }
+        val units = listOf("", "points", local) + listOf("AUD", "NZD", "USD", "EUR", "GBP").filter { it != local }
+        AlertDialog.Builder(this).setTitle(R.string.w_f_unit).setItems(units.map { unitLabel(it) }.toTypedArray()) { _, n ->
+            item = item.copy(unit = units[n])
+            build()
+        }.showPlenty(this)
+    }
+
+    private fun chooseGroup() {
+        val groups = store.groups()
+        val names = listOf(getString(R.string.w_no_group)) + groups + getString(R.string.w_new_group)
+        AlertDialog.Builder(this).setTitle(R.string.w_f_group).setItems(names.toTypedArray()) { _, n ->
+            when (n) {
+                0 -> { item = item.copy(group = ""); build() }
+                names.lastIndex -> CardMenu.newGroup(this) { g -> item = item.copy(group = g); build() }
+                else -> { item = item.copy(group = groups[n - 1]); build() }
+            }
+        }.showPlenty(this)
+    }
+
+    private fun pickDate(start: Long?, done: (Long) -> Unit) {
+        val c = Calendar.getInstance().apply { start?.let { timeInMillis = it } }
+        DatePickerDialog(this, { _, y, m, d ->
+            val out = Calendar.getInstance().apply { clear(); set(y, m, d, 12, 0) }
+            done(out.timeInMillis)
+        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show()
+    }
+
+    private fun pickWhen() {
+        val c = Calendar.getInstance().apply { item.whenAt?.let { timeInMillis = it } }
+        DatePickerDialog(this, { _, y, m, d ->
+            TimePickerDialog(this, { _, h, min ->
+                val out = Calendar.getInstance().apply { clear(); set(y, m, d, h, min) }
+                item = item.copy(whenAt = out.timeInMillis)
+                build()
+            }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), android.text.format.DateFormat.is24HourFormat(this)).show()
+        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show()
+    }
+
+    private fun save() {
+        var i = item
+        if (i.name.isBlank()) {
+            toast(R.string.w_needs_name)
+            return
+        }
+        if (i.hasBarcode && !Barcodes.canDraw(i.number, i.format)) {
+            PlentyDialogs.show(this, getString(R.string.w_cant_draw_title), getString(R.string.w_cant_draw, Barcodes.label(i.format)), getString(R.string.w_use_code128), {
+                item = item.copy(format = "CODE_128")
+                save()
+            }, getString(android.R.string.cancel))
+            return
+        }
+        i = i.copy(name = i.name.trim().take(80), note = i.note.trim().take(4000))
+        newPhotos.forEach { (which, bytes) ->
+            val name = bytes?.let { store.saveFile(i.id, which, it) } ?: ""
+            i = if (which == "front") i.copy(front = name, frontHash = "") else i.copy(back = name, backHash = "")
+        }
+        val old = store.get(i.id)
+        store.put(i)
+        if (old != null) {
+            if (old.front != i.front) store.dropFile(old.front)
+            if (old.back != i.back) store.dropFile(old.back)
+        }
+        family.plenty.connect.ConnectSync.soon(this)
+        if (isNew) startActivity(CardActivity.intent(this, i.id))
+        setResult(Activity.RESULT_OK)
+        finish()
+    }
+
+    companion object {
+        private const val EXTRA_ID = "id"
+        private const val EXTRA_KIND = "kind"
+        private const val EXTRA_NAME = "name"
+        private const val EXTRA_NUMBER = "number"
+        private const val EXTRA_FORMAT = "format"
+
+        fun startEdit(a: Activity, id: String) = a.startActivity(Intent(a, EditActivity::class.java).putExtra(EXTRA_ID, id))
+
+        fun startNew(a: Activity, number: String = "", format: String = "", kind: String = WalletItem.CARD, name: String = "") =
+            a.startActivity(Intent(a, EditActivity::class.java).putExtra(EXTRA_NUMBER, number).putExtra(EXTRA_FORMAT, format.takeIf { it != WalletItem.NO_BARCODE } ?: "")
+                .putExtra(EXTRA_KIND, kind).putExtra(EXTRA_NAME, name))
+    }
+}
