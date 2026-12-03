@@ -46,11 +46,23 @@ class CardActivity : WalletBaseActivity() {
     private var pass: PkPass.Pass? = null
     private var passFile = ""
     private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
+    private var topInset = 0
+    private var headerBox: View? = null
+
+    private fun padHeader(v: View) = v.setPadding(dp(8), topInset + dp(6), dp(8), dp(72))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         content = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        setContentView(ScrollView(this).apply { addView(content); isFillViewport = true })
+        val scroll = ScrollView(this).apply { addView(content); isFillViewport = true }
+        setContentView(scroll)
+        // the status bar's height, kept: the header is made again on every change (a star, a sync), and a new view
+        // doesn't get told it again, which left the buttons under the clock
+        ViewCompat.setOnApplyWindowInsetsListener(scroll) { _, insets ->
+            topInset = insets.getInsets(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()).top
+            headerBox?.let { padHeader(it) }
+            insets
+        }
         store.onChange(changed)
         if (store.get(id) == null) {
             finish()
@@ -99,15 +111,17 @@ class CardActivity : WalletBaseActivity() {
         content.setBackgroundColor(page)
         content.removeAllViews()
         content.addView(header(i, colour, fg))
-        val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, dp(16), dp(28)) }
-        content.addView(body)
+        val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, dp(16), dp(28)); clipChildren = false; clipToPadding = false }
+        // the barcode's card sits over the bottom of the coloured header: the whole body is moved up (not just the card,
+        // which the body would cut off where it starts, leaving the header over the top of the barcode)
+        content.addView(body, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = -dp(52) })
         if (locked(i)) {
             bright(false)
-            body.addView(lockedPanel(i), lp().apply { topMargin = -dp(52) })
+            body.addView(lockedPanel(i), lp())
             return
         }
         bright(side == "barcode" && i.hasBarcode)
-        body.addView(codePanel(i), lp().apply { topMargin = -dp(52) })
+        body.addView(codePanel(i), lp())
         pass?.let { p -> passDetails(body, p, colour, fg) }
         facts(body, i)
         if (i.note.isNotBlank()) {
@@ -129,11 +143,8 @@ class CardActivity : WalletBaseActivity() {
             background = PlentyUi.rounded(this@CardActivity, colour, 28, top = false)
             setPadding(dp(8), 0, dp(8), dp(72))
         }
-        ViewCompat.setOnApplyWindowInsetsListener(box) { v, insets ->
-            val t = insets.getInsets(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()).top
-            v.setPadding(dp(8), t + dp(6), dp(8), dp(72))
-            insets
-        }
+        headerBox = box
+        padHeader(box)
         val bar = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         bar.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_arrow_left_vector, getString(org.fossify.commons.R.string.back), fg) { finish() })
         bar.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
