@@ -150,7 +150,7 @@ class EditActivity : WalletBaseActivity() {
         val kinds = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         listOf(WalletItem.CARD to R.string.w_kind_card, WalletItem.PASS to R.string.w_kind_pass, WalletItem.ID to R.string.w_kind_id).forEach { (k, name) ->
             kinds.addView(chip(getString(name), item.kind == k) {
-                item = item.copy(kind = k, shared = item.shared && k != WalletItem.ID, group = if (k == WalletItem.ID && item.group.isEmpty()) "ID" else item.group)
+                item = item.copy(kind = k, share = if (k == WalletItem.ID) "private" else item.share, group = if (k == WalletItem.ID && item.group.isEmpty()) "ID" else item.group)
                 build()
             }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) })
         }
@@ -243,8 +243,10 @@ class EditActivity : WalletBaseActivity() {
         group(getString(R.string.w_notes), field(getString(R.string.w_notes), item.note, getString(R.string.w_f_note_hint), lines = 3) { item = item.copy(note = it) })
 
         // sharing
-        if (!isId && item.isMine && family.plenty.connect.Connect.client(this).isJoined) {
-            group(getString(R.string.w_s_sharing), toggleRow(getString(R.string.w_f_share), getString(R.string.w_f_share_info), item.shared) { item = item.copy(shared = it) })
+        if (!isId && item.isMine) {
+            group(getString(R.string.w_s_sharing), tapRow(getString(R.string.w_where_kept), WalletShare.words(this, item), {
+                WalletShare.pick(this, item) { share, local -> item = item.copy(share = share, local = local); build() }
+            }))
         } else if (isId) {
             form.addView(text(getString(R.string.w_id_private), 0.82f, muted).apply { setPadding(dp(6), dp(12), dp(6), 0) })
         }

@@ -117,7 +117,7 @@ class CardActivity : WalletBaseActivity() {
                 addView(text(i.note, 1f).apply { setPadding(0, dp(4), 0, 0); autoLinkMask = Linkify.WEB_URLS or Linkify.PHONE_NUMBERS or Linkify.EMAIL_ADDRESSES; setLinkTextColor(textAccent) })
             }, lp(top = dp(12)))
         }
-        if (!i.isMine) body.addView(text(getString(R.string.w_shared_by_household), 0.85f, muted).apply { setPadding(dp(6), dp(14), dp(6), 0) })
+        if (!i.isMine) body.addView(text(WalletShare.theirs(this, i), 0.85f, muted).apply { setPadding(dp(6), dp(14), dp(6), 0) })
         actions(body, i)
     }
 
@@ -360,11 +360,12 @@ class CardActivity : WalletBaseActivity() {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         row.addView(button(getString(R.string.w_share), R.drawable.w_ic_share, true) { CardMenu.share(this, i) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         val joined = family.plenty.connect.Connect.client(this).isJoined
-        if (i.isMine && !i.isId && joined) {
+        if (i.isMine && !i.isId) {
             row.addView(button(getString(if (i.shared) R.string.w_household_on else R.string.w_household_off), R.drawable.w_ic_people, false) {
-                store.setShared(i.id, !i.shared)
-                family.plenty.connect.ConnectSync.soon(this)
-                toast(if (!i.shared) R.string.w_now_shared else R.string.w_now_private)
+                WalletShare.pick(this, i) { share, local ->
+                    store.setPlace(i.id, share, local)
+                    family.plenty.connect.ConnectSync.soon(this)
+                }
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(10) })
         } else if (pass?.canUpdate == true) {
             row.addView(button(getString(R.string.w_update_pass), R.drawable.w_ic_refresh, false) { updatePass(i) },
@@ -402,7 +403,7 @@ object CardMenu {
     fun show(a: WalletBaseActivity, i: WalletItem) {
         val store = WalletStore.get(a)
         val options = ArrayList<Pair<String, () -> Unit>>()
-        options += a.getString(R.string.w_edit) to { EditActivity.startEdit(a, i.id) }
+        if (WalletShare.canEdit(a, i)) options += a.getString(R.string.w_edit) to { EditActivity.startEdit(a, i.id) }
         options += a.getString(if (i.starred) R.string.w_unstar else R.string.w_star) to { store.put(i.copy(starred = !i.starred)); sync(a) }
         options += a.getString(R.string.w_move_to_group) to { pickGroup(a, i) }
         options += a.getString(R.string.w_share) to { share(a, i) }

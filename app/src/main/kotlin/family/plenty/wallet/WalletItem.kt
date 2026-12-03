@@ -50,8 +50,10 @@ data class WalletItem(
     val made: Long = System.currentTimeMillis(),
     val used: Long = 0,
     val uses: Int = 0,
-    /** Shared with everyone in the household (never for an ID card). */
-    val shared: Boolean = false,
+    /** Who it's shared with on Plenty Connect ("private", "household:view", "people:<id>=edit"...); never an ID card. */
+    val share: String = "private",
+    /** Kept on this phone only: never sent to Plenty Connect. */
+    val local: Boolean = false,
     /** Who it belongs to on Plenty Connect: "" for you, or another person's id (a card they shared). */
     val owner: String = "",
     val rev: Long = 0,
@@ -61,6 +63,7 @@ data class WalletItem(
     val isId get() = kind == ID
     val isPass get() = kind == PASS
     val isMine get() = owner.isEmpty()
+    val shared get() = share.startsWith("household") || share.startsWith("people:")
     val hasBarcode get() = format != NO_BARCODE && number.isNotEmpty()
     /** What's printed under the barcode. */
     val caption get() = shown.ifEmpty { number }
@@ -98,7 +101,8 @@ data class WalletItem(
         put("passFile", pass)
         put("used", used)
         put("uses", uses)
-        put("shared", shared)
+        put("share", share)
+        put("local", local)
         if (withSync) {
             put("owner", owner)
             put("rev", rev)
@@ -165,7 +169,8 @@ data class WalletItem(
                 made = o.long("made") ?: System.currentTimeMillis(),
                 used = o.long("used") ?: 0,
                 uses = (o["uses"] as? JsonPrimitive)?.intOrNull ?: 0,
-                shared = o.bool("shared") && kind != ID,
+                share = if (kind == ID) "private" else o.str("share").ifEmpty { if (o.bool("shared")) "household" else "private" },
+                local = o.bool("local"),
                 owner = o.str("owner"),
                 rev = o.long("rev") ?: 0,
                 dirty = (o["dirty"] as? JsonPrimitive)?.booleanOrNull ?: true,

@@ -43,7 +43,7 @@ class WalletStore private constructor(context: Context) {
     }
 
     fun put(item: WalletItem, notify: Boolean = true) {
-        synchronized(this) { items[item.id] = item.copy(dirty = true, deleted = false, shared = item.shared && !item.isId) }
+        synchronized(this) { items[item.id] = item.copy(dirty = true, deleted = false, share = if (item.isId) "private" else item.share) }
         save(notify)
     }
 
@@ -167,9 +167,10 @@ class WalletStore private constructor(context: Context) {
     }
 
     /** A card from your other phones or the household, or a change to one. Its files come down separately. */
-    fun fromServer(id: String, rev: Long, deleted: Boolean, owner: String, data: JsonObject?) {
+    fun fromServer(id: String, rev: Long, deleted: Boolean, owner: String, data: JsonObject?, share: String = "private") {
         synchronized(this) {
             val here = items[id]
+            if (here != null && here.local) return@synchronized // on this phone only: the server's copy (or its going) doesn't touch it
             if (deleted || data == null) {
                 if (here != null) listOf(here.front, here.back, here.pass).forEach { f -> file(f)?.delete() }
                 items.remove(id)
@@ -188,7 +189,7 @@ class WalletStore private constructor(context: Context) {
             here?.let { h -> listOf(h.front to front, h.back to back, h.pass to pass).forEach { (old, kept) -> if (old.isNotEmpty() && old != kept) file(old)?.delete() } }
             items[id] = incoming.copy(
                 front = front, back = back, pass = pass, owner = owner,
-                shared = owner.isNotEmpty() || (here?.shared ?: incoming.shared),
+                share = share, local = false,
                 used = here?.used ?: 0, uses = here?.uses ?: 0, rev = rev, dirty = false,
             )
         }
@@ -209,9 +210,19 @@ class WalletStore private constructor(context: Context) {
         save()
     }
 
-    fun setShared(id: String, shared: Boolean) {
+    /** Where a card of yours is kept, and who it's shared with (an ID card: never shared). */
+    fun setPlace(id: String, share: String, local: Boolean) {
         val i = get(id) ?: return
-        put(i.copy(shared = shared))
+        put(i.copy(share = if (i.isId || local) "private" else share, local = local))
+    }
+
+    /** A change to someone else's card was turned down (you can only view it): the server's copy comes back. */
+    fun refused(id: String) {
+        synchronized(this) {
+            val i = items[id] ?: return@synchronized
+            items[id] = i.copy(dirty = false)
+        }
+        save(notify = false)
     }
 
     fun forgetServer() {
