@@ -33,6 +33,12 @@
 </p>
 
 
+<p align="center">
+  <img src="https://apps.plentysoftware.org/wallet/shots/1.webp" width="200" alt="Plenty Wallet: main screen">
+  <img src="https://apps.plentysoftware.org/wallet/shots/2.webp" width="200" alt="Plenty Wallet: opened">
+  <img src="https://apps.plentysoftware.org/wallet/shots/3.webp" width="200" alt="Plenty Wallet: main screen, dark">
+</p>
+
 Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.
 
 > **Testing.** Plenty Wallet is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
@@ -42,7 +48,7 @@ Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one p
 - **Add anything**: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket.
 - **Every barcode**: QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.
 - **Passes**: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.
-- **ID cards**: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, and never shared.
+- **ID cards**: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.
 - **Move in, move out**: Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.
 - **Plenty Connect**: Your cards on your household server, each shared with the household or just some people if you like. ID cards are never shared.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
@@ -80,6 +86,12 @@ cd plenty-wallet
 ## Credits
 
 Built on [Catima](https://catima.app/), [FossWallet](https://github.com/SeineEloquenz/fosswallet), [ZXing](https://github.com/zxing/zxing) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+
+| Also uses | Licence |
+|---|---|
+| [Zip4j](https://github.com/srikanth-lingala/zip4j) | Apache-2.0 |
+
+And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 
