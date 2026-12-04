@@ -68,6 +68,18 @@ class MainActivity : WalletBaseActivity() {
         root.addView(fab, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(56), Gravity.BOTTOM or Gravity.END).apply { setMargins(0, 0, dp(20), dp(24)) })
         PlentyUi.placeFab(fab, null)
         setContentView(root)
+        // the Add button and the end of the list clear the gesture bar, or a tablet's taskbar (much taller), and
+        // the navigation buttons on the side when the phone is turned sideways
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root) { _, insets ->
+            val bars = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars() or androidx.core.view.WindowInsetsCompat.Type.displayCutout())
+            (fab.layoutParams as? FrameLayout.LayoutParams)?.let { lp ->
+                lp.bottomMargin = dp(24) + bars.bottom
+                lp.rightMargin = dp(20) + bars.right
+                fab.layoutParams = lp
+            }
+            list.setPadding(dp(16) + bars.left, dp(10), dp(16) + bars.right, dp(110) + bars.bottom)
+            insets
+        }
         store.onChange(changed)
         org.plentysoftware.welcome.PlentyWelcome.maybeShow(this)
         if (intent?.getBooleanExtra(EXTRA_ADD, false) == true) addSheet()
@@ -252,6 +264,19 @@ class MainActivity : WalletBaseActivity() {
             LinearLayout.LayoutParams(dp(18), dp(18)).apply { marginEnd = dp(6) })
         head.addView(text(CardFace.subtitle(this, i), 0.8f, fg).apply { alpha = 0.88f; maxLines = 1 })
         box.addView(head)
+        if (whole && !i.isId && !i.hasBarcode && i.caption.isNotEmpty()) {
+            // a card that's just a number: the number, big, where the barcode would be (not an empty coloured card)
+            box.addView(TextView(this).apply {
+                text = i.caption
+                setTextColor(0xFF1F1A16.toInt())
+                textSize = 22f
+                typeface = Typeface.MONOSPACE
+                gravity = Gravity.CENTER
+                maxLines = 2
+                ellipsize = TextUtils.TruncateAt.END
+                background = PlentyUi.rounded(this@MainActivity, 0xFFFFFFFF.toInt(), 14)
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f).apply { topMargin = dp(12) })
+        }
         if (whole && !i.isId && i.hasBarcode) {
             val white = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
