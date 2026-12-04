@@ -21,7 +21,8 @@ import org.robolectric.annotation.Config
  * with no data, and never sends a phone-only card the server hasn't had: see WalletSync.sendCards.)
  */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34])
+// a plain Application: the store on its own, without the app starting its background work
+@Config(sdk = [34], application = android.app.Application::class)
 class IdsPhoneOnlyTest {
     private lateinit var c: Context
     private lateinit var store: WalletStore
