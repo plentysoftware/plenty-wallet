@@ -179,14 +179,14 @@ class WalletSettingsActivity : WalletBaseActivity() {
      */
     private fun setIdsPhoneOnly(on: Boolean) {
         if (!on) {
-            store.applyIdsPhoneOnly(false)
+            WalletStore.get(this).applyIdsPhoneOnly(false)
             org.plentysoftware.connect.ConnectSync.soon(this)
             window.decorView.post { if (!isDestroyed) screen.draw() }
             return
         }
         org.plentysoftware.ui.PlentyDialogs.show(this, s(R.string.w_ids_phone_only), s(R.string.w_ids_phone_only_confirm),
             s(R.string.w_ids_phone_only_yes), {
-                store.applyIdsPhoneOnly(true)
+                WalletStore.get(this).applyIdsPhoneOnly(true)
                 org.plentysoftware.connect.ConnectSync.soon(this)
                 screen.draw()
             }, s(android.R.string.cancel))
