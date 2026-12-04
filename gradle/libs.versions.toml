@@ -19,6 +19,8 @@ zxing-core = { module = "com.google.zxing:core", version = "3.5.3" }
 zxing-embedded = { module = "com.journeyapps:zxing-android-embedded", version = "4.3.0" }
 zip4j = { module = "net.lingala.zip4j:zip4j", version = "2.11.5" }
 junit = { module = "junit:junit", version = "4.13.2" }
+robolectric = { module = "org.robolectric:robolectric", version = "4.14.1" }
+androidx-test-core = { module = "androidx.test:core", version = "1.6.1" }
 
 [plugins]
 android = { id = "com.android.application", version.ref = "gradlePlugins-agp" }

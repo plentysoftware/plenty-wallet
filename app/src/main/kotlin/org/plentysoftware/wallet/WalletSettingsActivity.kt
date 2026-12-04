@@ -50,7 +50,8 @@ class WalletSettingsActivity : WalletBaseActivity() {
         SharedPages.PRIVACY -> SharedPages.privacy(this, { screen.draw() }, listOf(
             SettingsSection(s(R.string.w_kind_id), listOf(
                 SettingsRow.Toggle(s(R.string.w_lock_ids), s(R.string.w_lock_ids_info), get = { prefs.lockIds }, set = { setLockIds(it) }),
-                SettingsRow.Note(s(R.string.w_id_private)),
+                SettingsRow.Toggle(s(R.string.w_ids_phone_only), s(R.string.w_ids_phone_only_info), get = { prefs.idsPhoneOnly }, set = { setIdsPhoneOnly(it) }),
+                SettingsRow.Note(s(if (prefs.idsPhoneOnly) R.string.w_id_private_phone else R.string.w_id_private)),
             )),
         ))
         ABOUT -> about()
@@ -169,6 +170,27 @@ class WalletSettingsActivity : WalletBaseActivity() {
             screen.draw()
         }
         // until it's answered, the switch shows on (drawn again once the tap has finished)
+        window.decorView.post { if (!isDestroyed) screen.draw() }
+    }
+
+    /**
+     * Keep ID cards on this phone only. Turning it on says what it means first (the server's copies go, and a new
+     * phone won't get them back), then takes them off at the next sync. Turning it off puts them back on your account.
+     */
+    private fun setIdsPhoneOnly(on: Boolean) {
+        if (!on) {
+            store.applyIdsPhoneOnly(false)
+            org.plentysoftware.connect.ConnectSync.soon(this)
+            window.decorView.post { if (!isDestroyed) screen.draw() }
+            return
+        }
+        org.plentysoftware.ui.PlentyDialogs.show(this, s(R.string.w_ids_phone_only), s(R.string.w_ids_phone_only_confirm),
+            s(R.string.w_ids_phone_only_yes), {
+                store.applyIdsPhoneOnly(true)
+                org.plentysoftware.connect.ConnectSync.soon(this)
+                screen.draw()
+            }, s(android.R.string.cancel))
+        // until it's answered, the switch shows off
         window.decorView.post { if (!isDestroyed) screen.draw() }
     }
 

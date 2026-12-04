@@ -42,7 +42,13 @@ class WalletStore private constructor(context: Context) {
         return (prefs.groups + used).distinct()
     }
 
-    fun put(item: WalletItem, notify: Boolean = true) {
+    fun put(given: WalletItem, notify: Boolean = true) {
+        // Keep ID cards on this phone only: every ID card of yours is kept on this phone only, new ones included (one
+        // still waiting for its photos from the server waits for them first, so they aren't lost)
+        val prefs = WalletPrefs(app)
+        val forced = prefs.idsPhoneOnly && given.isId && given.isMine && !given.local && allFilesHere(given)
+        if (forced) prefs.idsMadeLocal = prefs.idsMadeLocal + given.id
+        val item = if (forced) given.copy(local = true) else given
         // kept on this phone only: the server's copies of its pictures go after a while, so they're sent again if it's
         // shared later
         val kept = if (item.local) item.copy(frontHash = "", backHash = "", passHash = "") else item
@@ -91,6 +97,27 @@ class WalletStore private constructor(context: Context) {
         }
         save()
         return n
+    }
+
+    /** Into the recycle bin and off this phone, without telling the server (it's gone there already). */
+    private fun toBinOnly(item: WalletItem) {
+        try {
+            val kept = buildJsonObject {
+                item.copy(rev = 0, frontHash = "", backHash = "", passHash = "").toJson(withSync = false).forEach { (k, v) -> put(k, v) }
+                listOf("frontFile" to item.front, "backFile" to item.back, "passFile" to item.pass).forEach { (k, f) ->
+                    val from = file(f)
+                    if (from != null) {
+                        val to = File(binDir, f)
+                        if (!from.renameTo(to)) from.copyTo(to, overwrite = true)
+                        put(k, f)
+                    } else put(k, "")
+                }
+            }
+            org.plentysoftware.bin.PlentyBin.put(app, BIN, item.name, kindName(app, item), kept.toString())
+        } catch (_: Exception) {
+        }
+        synchronized(this) { items.remove(item.id) }
+        save()
     }
 
     /** Deleting: into the recycle bin for 30 days, with its files. */
@@ -171,6 +198,13 @@ class WalletStore private constructor(context: Context) {
 
     /** A card from your other phones or the household, or a change to one. Its files come down separately. */
     fun fromServer(id: String, rev: Long, deleted: Boolean, owner: String, data: JsonObject?, share: String = "private") {
+        // an ID card of yours taken off the server by another phone (deleted there, or kept on that phone only): this
+        // phone's copy goes to the recycle bin for 30 days, photos and all, rather than straight away
+        val idHere = synchronized(this) { items[id] }?.takeIf { it.isId && it.isMine && !it.local && !it.dirty && !it.deleted }
+        if ((deleted || data == null) && idHere != null) {
+            toBinOnly(idHere)
+            return
+        }
         synchronized(this) {
             val here = items[id]
             if (here != null && here.local) return@synchronized // on this phone only: the server's copy (or its going) doesn't touch it
@@ -250,6 +284,42 @@ class WalletStore private constructor(context: Context) {
         save()
     }
 
+    /**
+     * Keep ID cards on this phone only, turned on or off. On: every ID card of yours becomes "on this phone only", so
+     * the next sync takes its copy (and its photos) off the server and nothing about it is sent again. Off: the ones
+     * the setting made phone-only go back to your account (sent again, photos and all); one you'd set to this phone
+     * only yourself stays that way.
+     */
+    fun applyIdsPhoneOnly(on: Boolean) {
+        val prefs = WalletPrefs(app)
+        prefs.idsPhoneOnly = on
+        if (on) {
+            idsStillOnServer().forEach { put(it) }
+        } else {
+            val made = prefs.idsMadeLocal
+            prefs.idsMadeLocal = emptySet()
+            allRaw().filter { it.id in made && it.local && !it.deleted }.forEach { put(it.copy(local = false)) }
+        }
+    }
+
+    /**
+     * With Keep ID cards on this phone only on: an ID card of yours that came from the server (from your other phone,
+     * or back after a reinstall) is made phone-only too, once its photos and pass are all here (so nothing is lost),
+     * and its copy on the server is taken off. True if any changed.
+     */
+    fun sweepIdsPhoneOnly(): Boolean {
+        if (!WalletPrefs(app).idsPhoneOnly) return false
+        val ready = idsStillOnServer().filter { allFilesHere(it) }
+        ready.forEach { put(it) }
+        return ready.isNotEmpty()
+    }
+
+    /** Every photo and pass the card names on the server is on the phone too. */
+    private fun allFilesHere(i: WalletItem) =
+        listOf(i.front to i.frontHash, i.back to i.backHash, i.pass to i.passHash).all { (local, hash) -> hash.isEmpty() || local.isNotEmpty() }
+
+    private fun idsStillOnServer() = allRaw().filter { it.isId && it.isMine && !it.local && !it.deleted }
+
     /** Where a card of yours is kept, and who it's shared with (an ID card: never shared). */
     fun setPlace(id: String, share: String, local: Boolean) {
         val i = get(id) ?: return
@@ -325,6 +395,16 @@ class WalletPrefs(context: Context) {
     var keepScreenOn: Boolean
         get() = p.getBoolean("screen_on", true)
         set(v) = p.edit().putBoolean("screen_on", v).apply()
+
+    /** Keep ID cards on this phone only: never sent to Plenty Connect, and taken off it. Off by default. */
+    var idsPhoneOnly: Boolean
+        get() = p.getBoolean("ids_phone_only", false)
+        set(v) = p.edit().putBoolean("ids_phone_only", v).apply()
+
+    /** The ID cards that setting made phone-only (put back on your account when it's turned off). */
+    var idsMadeLocal: Set<String>
+        get() = p.getStringSet("ids_made_local", emptySet())?.toSet() ?: emptySet()
+        set(v) = p.edit().putStringSet("ids_made_local", v).apply()
 
     /** ID cards ask for your fingerprint, face or PIN before they show. */
     var lockIds: Boolean

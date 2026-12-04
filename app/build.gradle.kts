@@ -14,6 +14,8 @@ base {
 }
 
 android {
+    // the store tests run on Robolectric, with the app's own strings
+    testOptions { unitTests.isIncludeAndroidResources = true }
     namespace = "org.plentysoftware.wallet"
     compileSdk = libs.versions.app.build.compileSDKVersion.get().toInt()
 
@@ -91,4 +93,6 @@ dependencies {
     implementation(libs.zxing.embedded) { isTransitive = false }
     implementation(libs.zip4j)
     testImplementation(libs.junit)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.androidx.test.core)
 }

@@ -155,6 +155,11 @@
     <string name="w_s_sharing">Sharing</string>
     <string name="w_f_share">Share with the household</string>
     <string name="w_f_share_info">Everyone on your Plenty Connect server can use it (a shared supermarket card, say).</string>
+    <string name="w_ids_phone_only">Keep ID cards on this phone only</string>
+    <string name="w_ids_phone_only_info">ID cards are never sent to Plenty Connect, and any copies already there are taken off.</string>
+    <string name="w_ids_phone_only_confirm">Your ID cards will stay on this phone and nowhere else. Their copies on Plenty Connect are taken off at the next sync, so a new phone or a reinstall won\'t get them back. To move them, use Export everything.\n\nYour other phones will put their copies in their recycle bins, where you can bring them back within 30 days.</string>
+    <string name="w_ids_phone_only_yes">Keep them here</string>
+    <string name="w_id_private_phone">ID cards are only ever yours, and they stay on this phone: they\'re never sent to your server or shared.</string>
     <string name="w_id_private">ID cards are only ever yours. They save to your server like everything else, but they\'re never shared.</string>
     <string name="w_cant_draw">This number can\'t be drawn as %1$s. Check the number, or pick another barcode.</string>
     <string name="w_cant_draw_title">That barcode won\'t work</string>

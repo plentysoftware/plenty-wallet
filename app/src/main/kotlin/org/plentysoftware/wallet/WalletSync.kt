@@ -63,6 +63,8 @@ object WalletSync {
             org.plentysoftware.connect.ConnectRestore.run(context, client, WalletRestore(store, client))
         } catch (_: Exception) {
         }
+        // Keep ID cards on this phone only: ID cards whose photos are all here are taken off the server in this sync
+        store.sweepIdsPhoneOnly()
         // 1. files first, so each card can name them
         // never for a card kept on this phone only: its pictures stay on the phone
         store.allRaw().filter { it.dirty && !it.deleted && !it.local }.forEach { i ->
@@ -79,7 +81,32 @@ object WalletSync {
             if (front != null || back != null || pass != null) store.setHashes(i.id, front, back, pass)
         }
         // 2. the cards
-        // cards kept on this phone only never go up (one that was up before is taken off the server)
+        sendCards(context, client, store)
+        // 3. from your other phones and the household
+        val me = client.personId
+        ConnectPull(context, client, "wallet").pull(listOf(WALLET)) { changes ->
+            changes.forEach { ch ->
+                val owner = if (me == null || ch.owner == me) "" else ch.owner
+                store.fromServer(ch.id, ch.rev, ch.deleted, owner, ch.data, ch.share)
+            }
+        }
+        // 4. the photos and passes the cards here don't have yet (they're small)
+        store.all().forEach { i ->
+            listOf(Triple("front", i.front, i.frontHash), Triple("back", i.back, i.backHash), Triple("pass", i.pass, i.passHash)).forEach { (what, local, hash) ->
+                if (local.isEmpty() && hash.isNotEmpty()) {
+                    try {
+                        store.gotFile(i.id, what, client.download("/api/v1/files/$hash"))
+                    } catch (_: Exception) {
+                    }
+                }
+            }
+        }
+        // an ID card that came down in this sync, now complete: off the server straight away (not a minute later)
+        if (store.sweepIdsPhoneOnly()) sendCards(context, client, store)
+    }
+
+    /** Your changes up to the server. Cards kept on this phone only never go up (one that was up before is taken off). */
+    private fun sendCards(context: Context, client: org.plentysoftware.connect.ConnectClient, store: WalletStore) {
         store.allRaw().filter { it.dirty && !(it.local && it.rev == 0L) }.chunked(200).forEach { batch ->
             val body = buildJsonObject {
                 put("lastWins", true)
@@ -103,25 +130,6 @@ object WalletSync {
                 else if (!i.isMine) {
                     store.refused(i.id)
                     ConnectPull(context, client, "wallet").reset()
-                }
-            }
-        }
-        // 3. from your other phones and the household
-        val me = client.personId
-        ConnectPull(context, client, "wallet").pull(listOf(WALLET)) { changes ->
-            changes.forEach { ch ->
-                val owner = if (me == null || ch.owner == me) "" else ch.owner
-                store.fromServer(ch.id, ch.rev, ch.deleted, owner, ch.data, ch.share)
-            }
-        }
-        // 4. the photos and passes the cards here don't have yet (they're small)
-        store.all().forEach { i ->
-            listOf(Triple("front", i.front, i.frontHash), Triple("back", i.back, i.backHash), Triple("pass", i.pass, i.passHash)).forEach { (what, local, hash) ->
-                if (local.isEmpty() && hash.isNotEmpty()) {
-                    try {
-                        store.gotFile(i.id, what, client.download("/api/v1/files/$hash"))
-                    } catch (_: Exception) {
-                    }
                 }
             }
         }
