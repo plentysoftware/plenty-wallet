@@ -1,0 +1,318 @@
+#!/usr/bin/env python3
+"""
+Plenty Wallet's own look check, on top of the family's screen check (which goes through every settings page on one
+phone with an empty wallet). This one fills the wallet with real-shaped cards (a loyalty card, a boarding pass, a
+footy ticket, an ID card, a card with a very long name, a card with no barcode) and takes screenshots of the wallet,
+each card's screen and the Add sheet:
+
+  - on a normal phone, a small phone and a tablet;
+  - with normal and large text;
+  - upright and turned sideways;
+  - light, and dark (true black, the default in dark mode).
+
+It notes a crash, and anything on screen that sits under the status bar or the gesture bar, or runs off the screen
+(read from the screen's layout). The screenshots are for reading by eye too.
+
+Usage: looks.py <apk> <out dir>
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+APK, OUT = sys.argv[1], sys.argv[2]
+PKG = "org.plentysoftware.wallet.debug"
+SHOTS = os.path.join(OUT, "shots")
+os.makedirs(SHOTS, exist_ok=True)
+report, problems = [], []
+count = [0]
+
+
+def adb(*args, timeout=60, stdin=None):
+    try:
+        return subprocess.run(["adb", *args], capture_output=True, text=stdin is None, timeout=timeout, stdin=stdin).stdout
+    except subprocess.TimeoutExpired:
+        return ""
+
+
+def shell(cmd, timeout=60):
+    return adb("shell", cmd, timeout=timeout) or ""
+
+
+def dump():
+    shell("uiautomator dump /sdcard/ui.xml >/dev/null 2>&1", timeout=30)
+    xml = shell("cat /sdcard/ui.xml")
+    try:
+        return ET.fromstring(xml[xml.index("<?xml"):] if "<?xml" in xml else xml)
+    except Exception:
+        return None
+
+
+def nodes(root):
+    return [] if root is None else list(root.iter("node"))
+
+
+def label(n):
+    return (n.get("text") or "") or (n.get("content-desc") or "")
+
+
+def bounds(n):
+    m = re.findall(r"\d+", n.get("bounds") or "")
+    return tuple(int(x) for x in m) if len(m) == 4 else None
+
+
+def find(prefix, root=None):
+    root = root if root is not None else dump()
+    for n in nodes(root):
+        if label(n).startswith(prefix) and n.get("clickable") == "true":
+            return n
+    for n in nodes(root):
+        if label(n).startswith(prefix):
+            return n
+    return None
+
+
+def tap(n, top=False):
+    """Taps the middle of [n], or near its top (a card in the stack is covered by the next one below its strip)."""
+    b = bounds(n)
+    if b:
+        y = b[1] + min(50, (b[3] - b[1]) // 4) if top else (b[1] + b[3]) // 2
+        shell(f"input tap {(b[0] + b[2]) // 2} {y}")
+        time.sleep(2)
+
+
+def back():
+    shell("input keyevent KEYCODE_BACK")
+    time.sleep(1.5)
+
+
+def screen_size():
+    out = shell("wm size")
+    m = re.findall(r"(\d+)x(\d+)", out)
+    w, h = (int(m[-1][0]), int(m[-1][1])) if m else (1080, 2400)
+    rot = shell("dumpsys input | grep -m1 SurfaceOrientation").strip()
+    if rot.endswith("1") or rot.endswith("3"):
+        w, h = h, w
+    return w, h
+
+
+def bars():
+    """The status bar's and the gesture bar's heights, from the window's insets (or a sensible guess)."""
+    out = shell("dumpsys window windows | grep -E 'mStableInsets|InsetsSource.*(statusBars|navigationBars)' | head -6")
+    top = bottom = None
+    for m in re.finditer(r"type=(statusBars|navigationBars)[^\n]*?frame=\[(\d+),(\d+)\]\[(\d+),(\d+)\]", out):
+        kind, x1, y1, x2, y2 = m.group(1), *map(int, m.groups()[1:])
+        if kind == "statusBars":
+            top = y2 - y1
+        elif y2 - y1 < 400:
+            bottom = y2 - y1
+    return top or 60, bottom or 48
+
+
+def check_layout(where):
+    """Tappable things under the status bar or the gesture bar, and text running off the screen."""
+    root = dump()
+    if root is None:
+        return
+    w, h = screen_size()
+    top, bottom = bars()
+    for n in nodes(root):
+        if not (n.get("package") or "").startswith(PKG):
+            continue
+        b = bounds(n)
+        if not b or b[2] - b[0] <= 0 or b[3] - b[1] <= 0:
+            continue
+        name = label(n) or n.get("class", "")
+        if n.get("clickable") == "true":
+            # a button whose middle is under a bar can't be pressed properly (scrolling lists are fine)
+            cy = (b[1] + b[3]) // 2
+            if cy < top and b[3] - b[1] < h // 3:
+                problems.append(f"{where}: **{name}** is under the status bar")
+            if cy > h - bottom and b[3] - b[1] < h // 3:
+                problems.append(f"{where}: **{name}** is under the gesture bar")
+        if n.get("class") == "android.widget.TextView" and (b[0] < 0 or b[2] > w + 2):
+            problems.append(f"{where}: the words **{name[:60]}** run off the screen")
+
+
+def shot(name):
+    count[0] += 1
+    slug = re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")[:70]
+    f = f"{count[0]:03d}-{slug}.png"
+    with open(os.path.join(SHOTS, f), "wb") as out:
+        out.write(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True, timeout=60).stdout)
+    report.append(f"\n![{name}](shots/{f})  \n{name}\n")
+
+
+def crashed():
+    log = adb("logcat", "-d", "-b", "crash", timeout=30) or ""
+    return log.strip() if PKG in log else ""
+
+
+def launch():
+    shell(f"monkey -p {PKG} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1")
+    time.sleep(4)
+
+
+def first_open():
+    for _ in range(10):
+        root = dump()
+        if find("Add", root) is not None and find("Let's start", root) is None:
+            return
+        for choice in ("Let's start", "I agree, carry on", "Start fresh", "Not now", "Got it", "Done", "OK", "Allow", "Don't allow"):
+            n = find(choice, root)
+            if n is not None:
+                tap(n)
+                break
+        else:
+            time.sleep(2)
+
+
+def seed():
+    """A wallet like a real one, written straight into the debug build's storage."""
+    now = int(time.time() * 1000)
+    hour = 3600 * 1000
+
+    def card(i, **kw):
+        base = {"id": f"looks-{i}", "kind": "card", "name": "Card", "number": "", "format": "NONE", "shown": "", "colour": "#2F7D4A",
+                "group": "", "note": "", "balance": "", "unit": "", "starred": False, "archived": False, "front": "", "back": "", "pass": "",
+                "where": "", "made": now - i * 1000, "frontFile": "", "backFile": "", "passFile": "", "used": 0, "uses": 10 - i,
+                "share": "private", "local": False, "owner": "", "rev": 0, "dirty": True, "deleted": False}
+        base.update(kw)
+        return base
+
+    cards = [
+        card(1, name="FreshMart Rewards", number="9300601482214", format="EAN_13", balance="1240", unit="points", group="Shopping", colour="#1F5FAF", starred=True),
+        card(2, kind="pass", name="Qantas TSV → BNE", number="M1TAYLOR/SAM EQF4ZT TSVBNEQF 0717 338Y012A0021 100", format="PDF_417",
+             shown="QF717 · Seat 12A", when=now + 3 * hour, where="Gate 4", group="Tickets", colour="#E2513B"),
+        card(3, kind="pass", name="Cowboys v Broncos", number="NRL-2026-QCB-000112", format="QR_CODE", when=now + 30 * hour,
+             where="Queensland Country Bank Stadium, Bay 112", group="Tickets", colour="#1E3A5F"),
+        card(4, kind="id", name="Driver licence", number="DL 123 456 789", format="PDF_417", group="ID", colour="#3A3330", expiry=now + 400 * 24 * hour),
+        card(5, name="The Canberra Community Library and Information Services Membership Card (Canberra branch)",
+             number="LIB-0042-7781-2290", format="CODE_128", colour="#7A3E9D", note="Renew online before the end of the year. " * 4),
+        card(6, name="Servo fuel card", number="FUEL7781", format="DATA_MATRIX", group="Fuel", colour="#F5B841"),
+        card(7, name="Gym membership", number="0042 7781", format="NONE", colour="#2B6A72"),
+    ]
+    path = os.path.join(OUT, "wallet.json")
+    with open(path, "w") as f:
+        json.dump(cards, f)
+    shell(f"am force-stop {PKG}")
+    with open(path, "rb") as f:
+        subprocess.run(["adb", "exec-in", "run-as", PKG, "sh", "-c", "cat > files/wallet.json"], stdin=f, timeout=60)
+    return cards
+
+
+def set_config(size, density, font, rotation, night):
+    if size:
+        shell(f"wm size {size}")
+        shell(f"wm density {density}")
+    else:
+        shell("wm size reset")
+        shell("wm density reset")
+    shell(f"settings put system font_scale {font}")
+    shell("settings put system accelerometer_rotation 0")
+    shell(f"settings put system user_rotation {rotation}")
+    shell(f"cmd window user-rotation lock {rotation}")
+    shell(f"cmd uimode night {'yes' if night else 'no'}")
+    time.sleep(3)
+
+
+def rotation_of(name):
+    return "sideways" in name
+
+
+def go_through(name, cards):
+    report.append(f"\n## {name}\n")
+    shell(f"am force-stop {PKG}")
+    adb("logcat", "-c", "-b", "crash")
+    launch()
+    first_open()
+    time.sleep(2)
+    shot(f"{name}: your wallet")
+    if rotation_of(name) and screen_size()[0] < screen_size()[1]:
+        problems.append(f"{name}: the screen didn't turn sideways (the check couldn't turn it)")
+    check_layout(f"{name}, your wallet")
+    shell("input swipe 500 1500 500 400 300")
+    time.sleep(1)
+    shot(f"{name}: your wallet, scrolled")
+    shell("input swipe 500 400 500 1500 300")
+    for c in cards:
+        if c["id"] not in ("looks-1", "looks-2", "looks-3", "looks-4", "looks-5"):
+            continue
+        n = None
+        for _ in range(4):
+            n = find(c["name"][:24])
+            if n is not None:
+                break
+            shell("input swipe 500 1400 500 700 300")
+            time.sleep(1)
+        if n is None:
+            problems.append(f"{name}: couldn't find **{c['name'][:40]}** in the wallet")
+            continue
+        tap(n, top=True)
+        time.sleep(2)
+        if c["kind"] == "id":
+            # the lock asks first: the screen behind it (and Android's prompt over it) is what's checked
+            shot(f"{name}: {c['name']} (locked)")
+            back()
+            time.sleep(1)
+            if find("Unlock") is not None:
+                check_layout(f"{name}, {c['name']} (locked)")
+        else:
+            shot(f"{name}: {c['name'][:40]}")
+            check_layout(f"{name}, {c['name'][:40]}")
+            shell("input swipe 500 1500 500 500 300")
+            time.sleep(1)
+            shot(f"{name}: {c['name'][:40]}, scrolled")
+        back()
+        shell("input swipe 500 600 500 1600 300")
+    add = find("Add")
+    if add is not None:
+        tap(add)
+        shot(f"{name}: Add")
+        check_layout(f"{name}, Add")
+        back()
+    crash = crashed()
+    if crash:
+        problems.append(f"{name}: CRASH\n```\n{crash[-3000:]}\n```")
+
+
+def main():
+    adb("wait-for-device", timeout=300)
+    adb("install", "-r", "-g", APK, timeout=300)
+    # a screen lock, so an ID card's lock really asks (with none, it says so and opens)
+    shell("svc power stayon true")
+    shell("locksettings set-pin 1234")
+    launch()
+    first_open()
+    cards = seed()
+    configs = [
+        ("Phone, light", None, None, "1.0", 0, False),
+        ("Phone, dark (true black)", None, None, "1.0", 0, True),
+        ("Phone, sideways", None, None, "1.0", 1, False),
+        ("Phone, large text", None, None, "1.3", 0, False),
+        ("Phone, largest text, dark", None, None, "1.5", 0, True),
+        ("Small phone", "720x1280", "320", "1.0", 0, False),
+        ("Small phone, large text", "720x1280", "320", "1.3", 0, False),
+        ("Small phone, sideways", "720x1280", "320", "1.0", 1, True),
+        ("Tablet", "1600x2560", "320", "1.0", 0, False),
+        ("Tablet, sideways, dark", "1600x2560", "320", "1.0", 1, True),
+    ]
+    for name, size, density, font, rotation, night in configs:
+        set_config(size, density, font, rotation, night)
+        try:
+            go_through(name, cards)
+        except Exception as e:
+            problems.append(f"{name}: the check stopped ({e})")
+    set_config(None, None, "1.0", 0, False)
+    shell("locksettings clear --old 1234")
+    with open(os.path.join(OUT, "report.md"), "w") as f:
+        f.write("# Wallet looks: sizes, text, sideways, dark\n\n## Problems\n\n")
+        f.write("\n".join(f"- {p}" for p in dict.fromkeys(problems)) if problems else "None found.")
+        f.write("\n" + "".join(report))
+    print("problems:", len(problems))
+
+
+main()

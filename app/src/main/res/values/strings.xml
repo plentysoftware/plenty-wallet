@@ -93,7 +93,7 @@
     <string name="w_expired">Expired</string>
     <string name="w_share">Share</string>
     <string name="w_household_on">Shared</string>
-    <string name="w_household_off">Share</string>
+    <string name="w_household_off">Who sees it</string>
     <string name="w_now_shared">Everyone in your household can use this card now</string>
     <string name="w_now_private">Only you have this card now</string>
     <string name="w_update_pass">Check for updates</string>
