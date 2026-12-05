@@ -261,13 +261,17 @@ def go_through(name, cards):
             shot(f"{name}: {c['name']} (locked)")
             # the fingerprint or PIN prompt comes up by itself: cancel it (a tap outside it, as people do), leaving
             # the locked card
-            scrim = find("Tap to cancel")
-            if scrim is not None:
-                shell("input tap 40 200")
-                time.sleep(2)
+            # the fingerprint or PIN prompt comes up by itself. This emulator has no fingerprint, so it asks for the
+            # PIN set above: type it, and the card should open (its screen stays blank in screenshots, on purpose)
+            if find("Tap to cancel") is not None:
+                shell("input text 1234")
+                shell("input keyevent 66")
+                time.sleep(3)
+                where_am_i(f"{name}: after the PIN")
+                if find("Unlock to show") is not None or find("Tap to cancel") is not None:
+                    problems.append(f"{name}: the ID card didn't open after the right PIN")
             elif "CardActivity" not in resumed():
-                back()
-                time.sleep(1)
+                problems.append(f"{name}: the ID card didn't ask for a fingerprint or PIN when it opened")
             if find("Unlock") is not None:
                 check_layout(f"{name}, {c['name']} (locked)")
             where_am_i(f"{name}: after cancelling the ID card's prompt")
