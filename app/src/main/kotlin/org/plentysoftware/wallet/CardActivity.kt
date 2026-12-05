@@ -76,6 +76,9 @@ class CardActivity : WalletBaseActivity() {
     }
 
     override fun onDestroy() {
+        // leaving the card (Back, or the app closing) takes its prompt with it, never left over your wallet
+        try { prompt?.cancelAuthentication() } catch (_: Exception) {}
+        prompt = null
         store.removeListener(changed)
         super.onDestroy()
     }
@@ -311,9 +314,12 @@ class CardActivity : WalletBaseActivity() {
         }
     }
 
+    /** The fingerprint prompt showing for this card, put away if you leave the card while it's up. */
+    private var prompt: BiometricPrompt? = null
+
     private fun unlock() {
         val i = store.get(id) ?: return
-        IdLock.ask(this, i) {
+        prompt = IdLock.ask(this, i) {
             unlocked = true
             draw()
         }
@@ -457,17 +463,17 @@ class CardActivity : WalletBaseActivity() {
 object IdLock {
     fun needed(context: Context, i: WalletItem) = i.isId && WalletPrefs(context).lockIds
 
-    /** Asks, then [go]es. Straight to [go] when the card isn't a locked ID card. */
-    fun ask(a: androidx.fragment.app.FragmentActivity, i: WalletItem, go: () -> Unit) {
+    /** Asks, then [go]es. Straight to [go] when the card isn't a locked ID card. Returns the prompt, if one showed. */
+    fun ask(a: androidx.fragment.app.FragmentActivity, i: WalletItem, go: () -> Unit): BiometricPrompt? {
         if (!needed(a, i)) {
             go()
-            return
+            return null
         }
         val allowed = BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
         if (BiometricManager.from(a).canAuthenticate(allowed) != BiometricManager.BIOMETRIC_SUCCESS) {
             a.toast(R.string.w_no_screen_lock)
             go()
-            return
+            return null
         }
         val prompt = BiometricPrompt(a, ContextCompat.getMainExecutor(a), object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
@@ -482,7 +488,9 @@ object IdLock {
                 .build())
         } catch (_: Exception) {
             // the prompt can't show just now (the screen is going away): nothing opens
+            return null
         }
+        return prompt
     }
 }
 
