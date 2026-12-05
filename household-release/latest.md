@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 1933deab067dc2d78a8931d70e36d174d27ba68f
+- commit: f8340b1779a00885214cc7467ff4d5c2bc2c7cbb
 - ref: wallet-0.6.0
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47539117117
-- time: 2026-12-05T16:30:36Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47544424523
+- time: 2026-12-05T17:17:30Z
 
 ## Errors
 ```
@@ -82,7 +82,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connec
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796487329144.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796490176175.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -92,7 +92,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 15s
+BUILD SUCCESSFUL in 3m 22s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-apps/tools/screens.py:505: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -119,15 +119,15 @@ Screen: normal, 1080x2400
 - Settings > Your data: opened a new screen or dialog
 - Settings > Recycle bin: opened a new screen or dialog
 - Settings > About Recycle bin: opened a new screen or dialog
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Privacy and security: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Advanced: opened a new screen or dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen or dialog
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_zQW2SxQg.", "removed", null], ["Work phone", "dev_kKxiZ8b5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_lo7WLw9K.", "on", null]], "records": {"wallet": {"dev_kKxiZ8b5.": 1, "dev_lo7WLw9K.": 1}}}
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_zQW2SxQg.", "removed", null], ["Work phone", "dev_kKxiZ8b5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_lo7WLw9K.", "removed", "dev_39ieYZAyTehN"], ["Google sdk_gphone64_x86_64", "dev_39ieYZAy.", "on", null]], "records": {"wallet": {"dev_39ieYZAy.": 1, "dev_kKxiZ8b5.": 1}}}
-- left and joined again: {"devices": [["Old Pixel", "dev_zQW2SxQg.", "removed", null], ["Work phone", "dev_kKxiZ8b5.", "on", null], ["Google sdk_gphone64_x86_64", "dev_lo7WLw9K.", "removed", "dev_39ieYZAyTehN"], ["Google sdk_gphone64_x86_64", "dev_39ieYZAy.", "on", null]], "records": {"wallet": {"dev_39ieYZAy.": 1, "dev_kKxiZ8b5.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_JzIVqBqB.", "removed", null], ["Work phone", "dev_VYxu89MX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_wWWJNuqP.", "on", null]], "records": {"wallet": {"dev_VYxu89MX.": 1, "dev_wWWJNuqP.": 1}}}
+- uninstalled and installed again: {"devices": [["Old Pixel", "dev_JzIVqBqB.", "removed", null], ["Work phone", "dev_VYxu89MX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_wWWJNuqP.", "removed", "dev_N79RYxa_fys0"], ["Google sdk_gphone64_x86_64", "dev_N79RYxa_.", "on", null]], "records": {"wallet": {"dev_N79RYxa_.": 1, "dev_VYxu89MX.": 1}}}
+- left and joined again: {"devices": [["Old Pixel", "dev_JzIVqBqB.", "removed", null], ["Work phone", "dev_VYxu89MX.", "on", null], ["Google sdk_gphone64_x86_64", "dev_wWWJNuqP.", "removed", "dev_N79RYxa_fys0"], ["Google sdk_gphone64_x86_64", "dev_N79RYxa_.", "on", null]], "records": {"wallet": {"dev_N79RYxa_.": 1, "dev_VYxu89MX.": 1}}}
 0 problems
 ```
