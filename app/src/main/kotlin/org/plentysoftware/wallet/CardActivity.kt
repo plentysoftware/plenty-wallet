@@ -49,7 +49,7 @@ class CardActivity : WalletBaseActivity() {
     private var topInset = 0
     private var headerBox: View? = null
 
-    private fun padHeader(v: View) = v.setPadding(dp(8), topInset + dp(6), dp(8), dp(72))
+    private fun padHeader(v: View) = v.setPadding(dp(8), topInset + dp(6), dp(8), dp(22))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -116,9 +116,9 @@ class CardActivity : WalletBaseActivity() {
         content.removeAllViews()
         content.addView(header(i, colour, fg))
         val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, dp(16), dp(28)); clipChildren = false; clipToPadding = false }
-        // the barcode's card sits over the bottom of the coloured header: the whole body is moved up (not just the card,
-        // which the body would cut off where it starts, leaving the header over the top of the barcode)
-        content.addView(body, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = -dp(52) })
+        // the coloured header ends above the barcode's card, with a gap, like the top bar on every Plenty screen: it
+        // used to run down behind the card and crowd the barcode and the card's picture
+        content.addView(body, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(16) })
         if (locked(i)) {
             bright(false)
             body.addView(lockedPanel(i), lp())
@@ -145,7 +145,7 @@ class CardActivity : WalletBaseActivity() {
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = PlentyUi.rounded(this@CardActivity, colour, 28, top = false)
-            setPadding(dp(8), 0, dp(8), dp(72))
+            setPadding(dp(8), 0, dp(8), dp(22))
         }
         headerBox = box
         padHeader(box)
@@ -171,13 +171,13 @@ class CardActivity : WalletBaseActivity() {
         return box
     }
 
-    /** The barcode (or the photos) on a white card, raised over the coloured header. */
+    /** The barcode (or the photos) on a white card, under the coloured header. */
     private fun codePanel(i: WalletItem): View {
         val white = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER_HORIZONTAL
             background = PlentyUi.rounded(this@CardActivity, if (side == "barcode") 0xFFFFFFFF.toInt() else card, 26)
-            elevation = dp(4).toFloat()
+            elevation = dp(2).toFloat()
             setPadding(dp(18), dp(20), dp(18), dp(16))
         }
         val dark = 0xFF1F1A16.toInt()
@@ -346,6 +346,8 @@ class CardActivity : WalletBaseActivity() {
         i.from?.let { list.add(getString(R.string.w_valid_from) to CardFace.date(this, it)) }
         i.expiry?.let { list.add(getString(if (it < System.currentTimeMillis()) R.string.w_expired else R.string.w_expires) to CardFace.date(this, it)) }
         if (list.isEmpty()) return
+        val balanceLabel = getString(R.string.w_balance)
+        val canChange = WalletShare.canEdit(this, i) && !i.isId
         list.chunked(2).forEach { two ->
             val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
             two.forEachIndexed { n, (k, v) ->
@@ -353,6 +355,13 @@ class CardActivity : WalletBaseActivity() {
                     setPadding(dp(14), dp(12), dp(14), dp(12))
                     addView(text(k, 0.78f, muted))
                     addView(text(v, 1.05f, bold = true))
+                    // tapping the balance changes it, like Update balance
+                    if (k == balanceLabel && canChange) {
+                        background = ripple(card, 18)
+                        isClickable = true
+                        contentDescription = "$k $v. " + getString(R.string.w_update_balance)
+                        setOnClickListener { updateBalance(i) }
+                    }
                 }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (n == 1) marginStart = dp(10) })
             }
             if (two.size == 1) row.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f).apply { marginStart = dp(10) })
@@ -378,6 +387,24 @@ class CardActivity : WalletBaseActivity() {
         body.addView(row, lp(top = dp(16)))
         if (pass?.canUpdate == true && i.isMine && !i.isId && joined) {
             body.addView(button(getString(R.string.w_update_pass), R.drawable.w_ic_refresh, false) { updatePass(i) }, lp(top = dp(10)))
+        }
+        // a gift card (or any card with a balance) you can change: what's left, or what you spent
+        val more = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        if (WalletShare.canEdit(this, i) && !i.isId && (i.balance.isNotEmpty() || i.isMoney)) {
+            more.addView(button(getString(R.string.w_update_balance), R.drawable.w_ic_coins, false) { updateBalance(i) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        if (WalletCalendar.choices(i).isNotEmpty()) {
+            more.addView(button(getString(R.string.w_add_to_calendar_short), R.drawable.w_ic_calendar, false) { WalletCalendar.add(this, i) },
+                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (more.childCount > 0) marginStart = dp(10) })
+        }
+        if (more.childCount > 0) body.addView(more, lp(top = dp(10)))
+    }
+
+    private fun updateBalance(i: WalletItem) {
+        BalanceDialog.show(this, i) { v ->
+            val now = store.get(i.id) ?: return@show
+            store.put(now.copy(balance = v, unit = now.unit.ifEmpty { if (i.isMoney) i.unit else "" }))
+            org.plentysoftware.connect.ConnectSync.soon(this)
         }
     }
 
@@ -452,6 +479,7 @@ object CardMenu {
         options += a.getString(R.string.w_move_to_group) to { pickGroup(a, i) }
         options += a.getString(R.string.w_share) to guarded({ share(a, i) })
         if (!i.isId) options += a.getString(R.string.w_add_to_home) to { if (!Shortcuts.pin(a, i)) a.toast(R.string.w_cant_pin) }
+        if (WalletCalendar.choices(i).isNotEmpty()) options += a.getString(R.string.w_add_to_calendar) to { WalletCalendar.add(a, i) }
         options += a.getString(if (i.archived) R.string.w_unarchive else R.string.w_archive) to { store.put(i.copy(archived = !i.archived)); sync(a) }
         options += a.getString(if (i.isMine) R.string.w_delete else R.string.w_remove_shared) to {
             PlentyDialogs.show(a, a.getString(R.string.w_delete_title, i.name), a.getString(if (i.isMine) R.string.w_delete_bin else R.string.w_remove_shared_text),

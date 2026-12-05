@@ -40,9 +40,13 @@ class MainActivity : WalletBaseActivity() {
     private var query = ""
     private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
 
+    /** The next scan is a gift card's (it then asks how much is on it). */
+    private var giftNext = false
     private val scan = registerForActivityResult(ScanContract()) { r ->
+        val gift = giftNext
+        giftNext = false
         val text = r.contents ?: return@registerForActivityResult
-        EditActivity.startNew(this, number = text, format = Barcodes.normalise(r.formatName ?: ""))
+        EditActivity.startNew(this, number = text, format = Barcodes.normalise(r.formatName ?: ""), gift = gift)
     }
     private val pickPicture = registerForActivityResult(ActivityResultContracts.GetContent()) { uri -> uri?.let { fromPicture(it) } }
     private val pickFile = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { ReceiveActivity.handle(this, it, null) } }
@@ -140,21 +144,22 @@ class MainActivity : WalletBaseActivity() {
     private fun draw() {
         list.removeAllViews()
         val all = store.all()
+        val groups = all.filter { !it.archived }.map { it.group }.filter { it.isNotEmpty() }.distinct()
+        // a group that's gone (or no archived cards left): back to All
+        prefs.filter.let { f -> if ((f.isNotEmpty() && f != ARCHIVED && f !in groups) || (f == ARCHIVED && all.none { it.archived })) prefs.filter = "" }
         val filter = prefs.filter
         val archivedView = filter == ARCHIVED
-        val groups = all.filter { !it.archived }.map { it.group }.filter { it.isNotEmpty() }.distinct()
-        // group chips
+        // group chips, inside the top bar under the search like every Plenty app: All, your groups, then Archived
         if (groups.isNotEmpty() || all.any { it.archived }) {
-            val chips = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-            fun add(id: String, name: String) {
-                chips.addView(chip(name, filter == id) { prefs.filter = id; draw() }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) })
-            }
-            add("", getString(R.string.w_all))
-            groups.forEach { add(it, it) }
-            if (all.any { it.archived }) add(ARCHIVED, getString(R.string.w_archived))
-            list.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(chips) })
+            val chips = ArrayList<Pair<String, String>>()
+            chips.add("" to getString(R.string.w_all))
+            groups.forEach { chips.add(it to it) }
+            if (all.any { it.archived }) chips.add(ARCHIVED to getString(R.string.w_archived))
+            top.setChips(chips, prefs.filter) { prefs.filter = it; draw() }
+        } else {
+            top.slot.removeAllViews()
+            top.slot.setPadding(0, 0, 0, 0)
         }
-        if (filter.isNotEmpty() && filter != ARCHIVED && filter !in groups) prefs.filter = ""
         val shown = sorted(all.filter { matches(it) && (if (archivedView) it.archived else !it.archived) && (filter.isEmpty() || archivedView || it.group == filter) })
 
         if (all.isEmpty()) {
@@ -346,8 +351,9 @@ class MainActivity : WalletBaseActivity() {
             isClickable = true
             setOnClickListener { sheet.dismiss(); go() }
             addView(FrameLayout(this@MainActivity).apply {
-                background = PlentyUi.rounded(this@MainActivity, bar, 11)
-                addView(icon(iconRes, PlentyTheme.onColor(bar), 20), FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
+                // the same accent tiles as the settings rows
+                background = PlentyUi.rounded(this@MainActivity, accent, 11)
+                addView(icon(iconRes, PlentyTheme.onColor(accent), 20), FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
             }, LinearLayout.LayoutParams(dp(38), dp(38)))
             val words = LinearLayout(this@MainActivity).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(14), 0, 0, 0) }
             words.addView(text(getString(title), 1f))
@@ -367,6 +373,7 @@ class MainActivity : WalletBaseActivity() {
             option(R.drawable.w_ic_scan, R.string.w_add_scan, R.string.w_add_scan_info) { startScan() },
             option(R.drawable.w_ic_photo, R.string.w_add_photo, R.string.w_add_photo_info) { pickPicture.launch("image/*") },
             option(R.drawable.w_ic_keyboard, R.string.w_add_type, R.string.w_add_type_info) { EditActivity.startNew(this) },
+            option(R.drawable.w_ic_gift, R.string.w_add_gift, R.string.w_add_gift_info) { giftNext = true; startScan() },
             option(R.drawable.w_ic_id, R.string.w_add_id, R.string.w_add_id_info) { EditActivity.startNew(this, kind = WalletItem.ID) },
         )
         group(R.string.w_from_a_file,
@@ -392,18 +399,11 @@ class MainActivity : WalletBaseActivity() {
         ensureBackgroundThread {
             val found = try {
                 val (bytes, _, _) = WalletImport.readUri(this, uri)
-                BarcodeImages.decodeFile(bytes)?.let { BarcodeImages.find(it) } ?: emptyList()
+                BarcodeImages.barcodesInPicture(bytes)
             } catch (_: Exception) {
                 emptyList()
             }
-            runOnUiThread {
-                if (found.isEmpty()) {
-                    org.plentysoftware.ui.PlentyDialogs.show(this, getString(R.string.w_no_barcode_title), getString(R.string.w_no_barcode_text),
-                        getString(R.string.w_add_type), { EditActivity.startNew(this) }, getString(android.R.string.cancel))
-                } else {
-                    EditActivity.startNew(this, number = found[0].text, format = found[0].format)
-                }
-            }
+            runOnUiThread { if (!isDestroyed) ReceiveActivity.pictureCodes(this, found) {} }
         }
     }
 

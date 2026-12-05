@@ -88,6 +88,8 @@ class EditActivity : WalletBaseActivity() {
             format = intent.getStringExtra(EXTRA_FORMAT)?.takeIf { it != WalletItem.NO_BARCODE } ?: Barcodes.guess(intent.getStringExtra(EXTRA_NUMBER).orEmpty()),
             group = if (intent.getStringExtra(EXTRA_KIND) == WalletItem.ID) "ID" else "",
             colour = WalletItem.COLOURS.random(),
+            // a gift card holds money: its balance is in the phone's own currency
+            unit = if (intent.getBooleanExtra(EXTRA_GIFT, false)) localCurrency() else "",
         )
         autoFormat = isNew && intent.getStringExtra(EXTRA_FORMAT).isNullOrEmpty()
         // turned sideways, or Android closed the app while the camera was open: everything typed so far comes back
@@ -97,6 +99,8 @@ class EditActivity : WalletBaseActivity() {
         // the app was closed and opened again on this screen: an ID card asks for your fingerprint again
         val needsUnlock = savedInstanceState != null && !isNew && item.id !in openedHere && IdLock.needed(this, item)
         if (savedInstanceState == null || !needsUnlock) openedHere.add(item.id)
+        // a new gift card: how much is on it, asked straight away
+        if (isNew && savedInstanceState == null && intent.getBooleanExtra(EXTRA_GIFT, false)) window.decorView.post { if (!isDestroyed) askGiftBalance() }
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val top = PlentyTopBar(this)
         top.setTitle(getString(if (isNew) R.string.w_new_card else R.string.w_edit_card))
@@ -441,8 +445,26 @@ class EditActivity : WalletBaseActivity() {
         else -> u
     }
 
+    private fun askGiftBalance() {
+        val field = android.widget.EditText(this).apply {
+            inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
+            hint = "50.00"
+            setTextColor(ink)
+            setHintTextColor(muted)
+            isSingleLine = true
+        }
+        val box = android.widget.FrameLayout(this).apply { setPadding(dp(22), dp(6), dp(22), 0); addView(field) }
+        AlertDialog.Builder(this).setTitle(R.string.w_gift_how_much).setMessage(R.string.w_gift_how_much_text).setView(box)
+            .setPositiveButton(R.string.w_save) { _, _ ->
+                Balance.parse(field.text.toString())?.let { item = item.copy(balance = Balance.write(it, true)); build() }
+            }
+            .setNegativeButton(R.string.w_later, null)
+            .showPlenty(this)
+        field.requestFocus()
+    }
+
     private fun pickUnit() {
-        val local = try { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode } catch (_: Exception) { "AUD" }
+        val local = localCurrency()
         val units = listOf("", "points", local) + listOf("AUD", "NZD", "USD", "EUR", "GBP").filter { it != local }
         AlertDialog.Builder(this).setTitle(R.string.w_f_unit).setItems(units.map { unitLabel(it) }.toTypedArray()) { _, n ->
             item = item.copy(unit = units[n])
@@ -517,6 +539,7 @@ class EditActivity : WalletBaseActivity() {
         private const val EXTRA_NAME = "name"
         private const val EXTRA_NUMBER = "number"
         private const val EXTRA_FORMAT = "format"
+        private const val EXTRA_GIFT = "gift"
         private const val STATE_ITEM = "item"
         private const val STATE_AUTO = "auto"
         private const val STATE_TARGET = "target"
@@ -529,8 +552,10 @@ class EditActivity : WalletBaseActivity() {
 
         fun startEdit(a: Activity, id: String) = a.startActivity(Intent(a, EditActivity::class.java).putExtra(EXTRA_ID, id))
 
-        fun startNew(a: Activity, number: String = "", format: String = "", kind: String = WalletItem.CARD, name: String = "") =
+        fun startNew(a: Activity, number: String = "", format: String = "", kind: String = WalletItem.CARD, name: String = "", gift: Boolean = false) =
             a.startActivity(Intent(a, EditActivity::class.java).putExtra(EXTRA_NUMBER, number).putExtra(EXTRA_FORMAT, format.takeIf { it != WalletItem.NO_BARCODE } ?: "")
-                .putExtra(EXTRA_KIND, kind).putExtra(EXTRA_NAME, name))
+                .putExtra(EXTRA_KIND, kind).putExtra(EXTRA_NAME, name).putExtra(EXTRA_GIFT, gift))
+
+        fun localCurrency(): String = try { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode } catch (_: Exception) { "AUD" }
     }
 }

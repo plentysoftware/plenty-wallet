@@ -49,25 +49,44 @@ object BarcodeImages {
         return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, BitmapFactory.Options().apply { inSampleSize = sample })
     }
 
-    /** Barcodes on the pages of a PDF ticket (the first 6 pages). */
-    fun findInPdf(context: Context, bytes: ByteArray): List<Barcodes.Found> {
+    /** One ticket found in a file: its barcode, and a picture of the page it's on (a PDF's), kept as the pass's front. */
+    class Ticket(val found: Barcodes.Found, val page: ByteArray?, val pageNumber: Int)
+
+    /**
+     * The tickets on a page: usually its best barcode (a ticket often has a QR code and a plain barcode of the same
+     * thing), but every 2D code when a page holds several tickets.
+     */
+    fun ticketsOn(found: List<Barcodes.Found>): List<Barcodes.Found> {
+        val twoD = found.filter { it.format in Barcodes.TWO_D }
+        return if (twoD.size > 1) twoD else found.take(1)
+    }
+
+    /**
+     * Every ticket in a PDF (the first [maxPages] pages): one per barcode, the same barcode twice counted once, each
+     * with a picture of its page so the seat, gate and small print are still there to read.
+     */
+    fun ticketsInPdf(context: Context, bytes: ByteArray, maxPages: Int = 20): List<Ticket> {
         val tmp = File(context.cacheDir, "ticket-${System.nanoTime()}.pdf")
         tmp.writeBytes(bytes)
+        val out = ArrayList<Ticket>()
+        val seen = HashSet<String>()
         try {
             ParcelFileDescriptor.open(tmp, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
                 PdfRenderer(fd).use { pdf ->
-                    for (i in 0 until minOf(pdf.pageCount, 6)) {
+                    for (i in 0 until minOf(pdf.pageCount, maxPages)) {
                         pdf.openPage(i).use { page ->
-                            // about 200 dots an inch: enough for a barcode printed small
                             val scale = 200f / 72f
-                            val w = (page.width * scale).toInt().coerceAtMost(2400)
-                            val h = (page.height * w.toFloat() / page.width).toInt()
+                            val w = (page.width * scale).toInt().coerceAtMost(2400).coerceAtLeast(1)
+                            val h = (page.height * w.toFloat() / page.width).toInt().coerceAtLeast(1)
                             val bmp = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
                             Canvas(bmp).drawColor(Color.WHITE)
                             page.render(bmp, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                            val found = find(bmp)
+                            val here = ticketsOn(find(bmp)).filter { seen.add(it.format + "\u0000" + it.text) }
+                            if (here.isNotEmpty()) {
+                                val pic = pagePicture(bmp)
+                                here.forEach { out += Ticket(it, pic, i + 1) }
+                            }
                             bmp.recycle()
-                            if (found.isNotEmpty()) return found
                         }
                     }
                 }
@@ -75,8 +94,21 @@ object BarcodeImages {
         } finally {
             tmp.delete()
         }
-        return emptyList()
+        return out
     }
+
+    /** A page kept as a pass's picture: about 1600 px tall at most, JPEG. */
+    private fun pagePicture(b: Bitmap): ByteArray {
+        val scale = minOf(1f, 1600f / maxOf(b.width, b.height))
+        val s = if (scale < 1f) Bitmap.createScaledBitmap(b, (b.width * scale).toInt().coerceAtLeast(1), (b.height * scale).toInt().coerceAtLeast(1), true) else b
+        val out = java.io.ByteArrayOutputStream()
+        s.compress(Bitmap.CompressFormat.JPEG, 82, out)
+        if (s !== b) s.recycle()
+        return out.toByteArray()
+    }
+
+    /** The barcodes in a photo or screenshot, each once (a screenshot of two tickets has two). */
+    fun barcodesInPicture(bytes: ByteArray): List<Barcodes.Found> = decodeFile(bytes)?.let { find(it) }.orEmpty()
 
     /** A photo for a card's front or back, made small enough to keep and sync (about 1600 px, JPEG). */
     fun shrinkPhoto(bytes: ByteArray): ByteArray {
@@ -125,7 +157,12 @@ object WalletImport {
             Sniff.Kind.WALLET_BACKUP -> WalletBackup.read(PkPass.unzip(bytes, org.plentysoftware.share.PlentyFiles.MAX_BYTES))
             Sniff.Kind.CATIMA -> CatimaFormat.read(bytes, password).ifEmpty { throw Problem(context.getString(R.string.w_no_cards_in_file)) }
             Sniff.Kind.CSV -> CardCsv.read(PkPass.text(bytes)).ifEmpty { throw Problem(context.getString(R.string.w_no_cards_in_file)) }
-            Sniff.Kind.PDF, Sniff.Kind.IMAGE -> throw Problem(context.getString(R.string.w_use_add_for_pictures))
+            Sniff.Kind.PDF -> Tickets.incoming(context, BarcodeImages.ticketsInPdf(context, bytes), Tickets.title(name))
+                .ifEmpty { throw Problem(context.getString(R.string.w_no_barcode_text)) }
+            Sniff.Kind.IMAGE -> BarcodeImages.barcodesInPicture(bytes).map { f ->
+                Incoming(WalletItem(name = Tickets.title(name).ifEmpty { context.getString(R.string.w_new_card) }, number = f.text, format = f.format,
+                    kind = if (f.format in Barcodes.TWO_D) WalletItem.PASS else WalletItem.CARD))
+            }.ifEmpty { throw Problem(context.getString(R.string.w_no_barcode_text)) }
             Sniff.Kind.UNKNOWN -> throw Problem(context.getString(R.string.w_unknown_file))
         }
     }
@@ -134,4 +171,23 @@ object WalletImport {
         val p = PkPass.parse(bytes)
         return Incoming(PkPass.toItem(p, ""), pass = bytes)
     }
+}
+
+/** Tickets from a PDF or a picture, made into passes. */
+object Tickets {
+    /** A file's name made into a title: "Cowboys_v_Broncos-tickets.pdf" → "Cowboys v Broncos tickets". */
+    fun title(fileName: String?): String = fileName.orEmpty().substringAfterLast('/').substringBeforeLast('.')
+        .replace('_', ' ').replace('-', ' ').replace(Regex("\\s+"), " ").trim().take(80)
+
+    /** One pass per ticket: "Title", or "Title · 1 of 4" when there are several. */
+    fun incoming(context: Context, tickets: List<BarcodeImages.Ticket>, title: String): List<Incoming> {
+        val base = title.ifEmpty { context.getString(R.string.w_ticket) }
+        return tickets.mapIndexed { n, t ->
+            val name = if (tickets.size > 1) context.getString(R.string.w_ticket_n_of, base, n + 1, tickets.size) else base
+            Incoming(WalletItem(name = name, number = t.found.text, format = t.found.format, kind = WalletItem.PASS, group = ticketGroup(context)), front = t.page)
+        }
+    }
+
+    /** "Tickets", when that group is in your list. */
+    fun ticketGroup(context: Context): String = WalletStore.get(context).groups().firstOrNull { it.equals("Tickets", true) }.orEmpty()
 }

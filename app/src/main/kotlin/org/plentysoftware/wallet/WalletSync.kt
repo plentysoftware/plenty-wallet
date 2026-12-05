@@ -200,8 +200,13 @@ object WalletData : PlentyDataSource {
         }
     }
 
+    /** Export a selection: just these cards (by id) go in the next export, then everything again. */
+    @Volatile
+    var only: Set<String>? = null
+
     override fun export(context: Context): PlentyExport {
-        val mine = WalletStore.get(context).all().filter { it.isMine }
+        val pick = only
+        val mine = WalletStore.get(context).all().filter { it.isMine && (pick == null || it.id in pick) }
         return PlentyExport("plenty-wallet-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip", "application/zip",
             WalletBackup.write(outgoing(context, mine)))
     }
@@ -223,5 +228,8 @@ class WalletApp : org.fossify.commons.FossifyApp() {
         org.plentysoftware.connect.Connect.onLeft = { c -> WalletSync.forget(c) }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(WalletSync.WALLET to getString(R.string.w_sync_kind))
         WalletWork.schedule(this)
+        // a pass added, changed or moved: its on-the-day reminder is set for the right time
+        WalletStore.get(this).onChange { ensureBackgroundThread { PassAlarms.schedule(this) } }
+        ensureBackgroundThread { PassAlarms.schedule(this) }
     }
 }

@@ -67,6 +67,10 @@ data class WalletItem(
     val hasBarcode get() = format != NO_BARCODE && number.isNotEmpty()
     /** What's printed under the barcode. */
     val caption get() = shown.ifEmpty { number }
+    /** A card that holds money (a gift card): its balance is in a currency, like "AUD". */
+    val isMoney get() = Balance.isCurrency(unit)
+    /** The balance as a number, or null when there isn't one (or it isn't a number). */
+    val balanceValue get() = Balance.parse(balance)
 
     /** What Plenty Connect keeps (the files are named by their hashes). */
     fun serverData(): JsonObject = buildJsonObject {
@@ -177,5 +181,37 @@ data class WalletItem(
                 deleted = o.bool("deleted"),
             )
         }
+    }
+}
+
+/**
+ * A card's balance, worked out for you: type what's left on the card or what you spent, and the other one follows
+ * (like a translator that works both ways). Money keeps its cents; points stay whole.
+ */
+object Balance {
+    fun isCurrency(unit: String) = unit.length == 3 && unit.all { it in 'A'..'Z' }
+
+    /** "1,240", "$25.50", " 25 " → a number; anything else → null. */
+    fun parse(text: String): java.math.BigDecimal? {
+        val t = text.trim().replace(",", "").replace(" ", "").trimStart('$', '£', '€', '¥')
+        if (t.isEmpty() || t.length > 18) return null
+        return t.toBigDecimalOrNull()?.takeIf { it.signum() >= 0 }
+    }
+
+    /** What's left after spending [spent] of [was]. Never under nothing: you can't spend more than is there. */
+    fun leftAfter(was: java.math.BigDecimal, spent: java.math.BigDecimal): java.math.BigDecimal = (was - spent).max(java.math.BigDecimal.ZERO)
+
+    /** What was spent, when [left] is what's on the card now. */
+    fun spentFor(was: java.math.BigDecimal, left: java.math.BigDecimal): java.math.BigDecimal = (was - left).max(java.math.BigDecimal.ZERO)
+
+    /** Written back the way it's stored: money with two decimals ("22.50"), points as whole numbers when they are. */
+    fun write(value: java.math.BigDecimal, money: Boolean): String =
+        if (money) value.setScale(2, java.math.RoundingMode.HALF_UP).toPlainString()
+        else value.stripTrailingZeros().let { if (it.scale() < 0) it.setScale(0) else it }.toPlainString()
+
+    /** True when a money card is at or under [low] and still has something on it. */
+    fun isLow(item: WalletItem, low: Int): Boolean {
+        val v = item.balanceValue ?: return false
+        return item.isMoney && v.signum() > 0 && v <= java.math.BigDecimal(low)
     }
 }

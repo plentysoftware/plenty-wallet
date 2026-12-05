@@ -75,9 +75,9 @@ abstract class WalletBaseActivity : BaseSimpleActivity() {
         layoutParams = LinearLayout.LayoutParams(dp(sizeDp), dp(sizeDp))
     }
 
-    /** A wide, filled button (the main action) or a soft one. */
+    /** A wide, filled button (the main action, in the accent colour like every Plenty app's buttons) or a soft one. */
     fun button(label: String, iconRes: Int?, filled: Boolean, onClick: () -> Unit): View {
-        val bg = if (filled) bar else soft
+        val bg = if (filled) accent else soft
         val fg = if (filled) PlentyTheme.onColor(bg) else softInk
         return LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -219,7 +219,10 @@ object CardFace {
 object Shortcuts {
     fun update(context: Context) {
         try {
-            val top = WalletStore.get(context).all().filter { !it.archived && !it.isId }.take(4)
+            // the card you need right now first (a pass today), then your most used
+            val all = WalletStore.get(context).all().filter { !it.archived && !it.isId }
+            val first = QuickCard.pick(all)
+            val top = (listOfNotNull(first) + all.filter { it.id != first?.id }).take(4)
             val list = top.mapIndexed { i, item -> build(context, item).setRank(i).build() }
             androidx.core.content.pm.ShortcutManagerCompat.setDynamicShortcuts(context, list)
         } catch (_: Exception) {

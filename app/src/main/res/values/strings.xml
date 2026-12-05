@@ -29,7 +29,7 @@
     <string name="w_add_scan">Scan the barcode</string>
     <string name="w_add_scan_info">Point the camera at the card or ticket</string>
     <string name="w_add_photo">From a photo or screenshot</string>
-    <string name="w_add_photo_info">Finds the barcode in the picture</string>
+    <string name="w_add_photo_info">Finds the barcode in the picture (pick one if there are several)</string>
     <string name="w_add_type">Type the number</string>
     <string name="w_add_type_info">Pick the barcode, or let it guess</string>
     <string name="w_add_id">An ID card</string>
@@ -37,7 +37,7 @@
     <string name="w_add_pass">A pass or ticket (.pkpass)</string>
     <string name="w_add_pass_info">Boarding passes, games, cinema, events</string>
     <string name="w_add_pdf">A PDF ticket</string>
-    <string name="w_add_pdf_info">Reads the barcode off the page</string>
+    <string name="w_add_pdf_info">Every ticket in it, each with its page</string>
     <string name="w_add_other_app">Another wallet app</string>
     <string name="w_add_other_app_info">Catima, FossWallet, PassAndroid, a spreadsheet</string>
     <string name="w_add_share_hint">You can also share a .pkpass, a PDF or a screenshot to Plenty Wallet from any app.</string>
@@ -52,7 +52,6 @@
     <string name="w_unknown_file">Plenty Wallet doesn\'t know this kind of file. It reads .pkpass passes, Catima, FossWallet and PassAndroid backups, its own backups and spreadsheets (.csv).</string>
     <string name="w_no_passes">There are no passes in that file.</string>
     <string name="w_no_cards_in_file">There are no cards in that file.</string>
-    <string name="w_use_add_for_pictures">For a picture or a PDF, use Add and choose From a photo or A PDF ticket.</string>
     <string name="w_password">Password</string>
     <string name="w_password_title">This backup has a password</string>
     <string name="w_password_wrong">That password didn\'t work</string>
@@ -169,12 +168,12 @@
     <string name="w_import">Import</string>
     <string name="w_export">Export</string>
     <string name="w_export_as">Export as</string>
-    <string name="w_ie_intro">Bring your cards and passes in from other apps, or take them anywhere. Nothing is locked in.</string>
+    <string name="w_ie_intro">Bring your cards and passes in from other apps, or take them anywhere. Nothing is locked in. Import also takes a PDF ticket or a picture of a barcode.</string>
     <string name="w_ie_apps">Other apps and files</string>
     <string name="w_ie_barcodes">Barcodes it reads and shows</string>
     <string name="w_ie_also_share">Shared cards from your household aren\'t exported; whoever shared them has them.</string>
-    <string name="w_in_and_out">Import and export</string>
-    <string name="w_in_only">Import only</string>
+    <string name="w_in_and_out">In and out</string>
+    <string name="w_in_only">In only</string>
     <string name="w_fmt_plenty">Plenty Wallet backup</string>
     <string name="w_fmt_plenty_info">Everything, with photos and passes (.zip)</string>
     <string name="w_fmt_catima">Catima</string>
@@ -188,7 +187,7 @@
     <string name="w_fmt_csv">Spreadsheet</string>
     <string name="w_fmt_csv_info">.csv, one card a row</string>
     <string name="w_fmt_picture">PDF or picture</string>
-    <string name="w_fmt_picture_info">Finds the barcode on it</string>
+    <string name="w_fmt_picture_info">Finds every barcode on it</string>
     <string name="w_nothing_to_export">There\'s nothing to export yet. Add a card, or import your cards from another app first.</string>
     <string name="w_preparing">Getting it ready…</string>
     <string name="w_exported">Saved</string>
@@ -212,7 +211,7 @@
     <string name="w_rename">Rename</string>
     <string name="w_remove_group">Remove the group</string>
     <string name="w_reminders">Reminders</string>
-    <string name="w_reminders_desc">A nudge on the day of a pass, and before a card runs out.</string>
+    <string name="w_reminders_desc">What Wallet reminds you about, and Android\'s settings for its notifications.</string>
     <string name="w_remind_passes">On the day of a pass</string>
     <string name="w_remind_passes_info">A reminder a few hours before a flight, a game or a show.</string>
     <string name="w_remind_expiry_row">Before a card runs out</string>
@@ -230,7 +229,7 @@
     <string name="w_updates_wifi">On Wi-Fi</string>
     <string name="w_updates_any">Any connection</string>
     <string name="w_updates_off">Never</string>
-    <string name="w_updates_info">Some passes can be updated by whoever issued them. Plenty Wallet asks them every few hours, only for passes coming up.</string>
+    <string name="w_updates_info">Some passes can be updated by whoever issued them. Plenty Wallet asks them every few hours, only for passes coming up. Any connection is the default: you\'ll often need a pass when you\'re away from Wi-Fi.</string>
     <string name="w_update_now">Check now</string>
     <string name="w_update_now_info">Asks for updates to all your passes now.</string>
     <string name="w_updates_privacy">Checking a pass contacts whoever issued it (the airline or venue), just as Apple Wallet does. Nothing else is sent.</string>
@@ -239,20 +238,20 @@
     <string name="w_widget_note">The Wallet widget shows your four most used cards. Tap one to show it.</string>
     <string name="w_widget_add">Add the widget</string>
     <string name="w_widget_by_hand">Long-press your home screen, choose Widgets, then Plenty Wallet.</string>
-    <string name="w_shortcuts_note">Long-press the Wallet icon for your most used cards. To put one card on your home screen, open it, tap ⋮ and choose Add to home screen.</string>
+    <string name="w_shortcuts_note">Long-press the Wallet icon for the card you need right now (a pass on the day) and your most used cards. To put one card on your home screen, open it, tap ⋮ and choose Add to home screen.</string>
     <string name="w_widget_description">Your most used cards, one tap away</string>
     <string name="w_widget_empty">Add cards to see them here</string>
     <string name="w_lock_ids">Lock ID cards</string>
     <string name="w_lock_ids_info">ID cards ask for your fingerprint, face or phone PIN before they show, change or leave the app. Turning this off asks first too.</string>
     <string name="w_sync_kind">Cards, passes and tickets</string>
     <string name="w_about">About</string>
-    <string name="w_about_desc">Plenty Wallet: free and open source.</string>
+    <string name="w_about_desc">Plenty Wallet: your cards, passes and tickets. Free and open source, by Plenty Software.</string>
     <string name="w_version">Version</string>
     <string name="w_licence">Licence</string>
     <string name="w_source">Source code</string>
     <string name="w_thanks">Thanks</string>
     <string name="w_thanks_text">Plenty Wallet borrows ideas and code from Catima (Sylvia van Os and others) and FossWallet (SeineEloquenz), both GPL-3.0. Barcodes by ZXing.</string>
-    <string name="w_privacy">No ads, no account, no tracking. Your cards stay on your phone, and on your own Plenty Connect server if you join one.</string>
+    <string name="w_privacy">No ads, no account, no tracking. Your cards stay on your phone, and on your own Plenty Connect server if you join one. Pass updates talk only to whoever issued the pass. Add to calendar hands just the name, date and place to the calendar app you pick.</string>
     <plurals name="w_imported">
         <item quantity="one">Added %d card</item>
         <item quantity="other">Added %d cards</item>
@@ -272,4 +271,114 @@
     <string name="w_someone">Someone</string>
     <string name="w_shared_by_edit">%1$s shared this card with you. Changes you make show on their phone too.</string>
     <string name="w_shared_by_view">%1$s shared this card with you to view: you can use it, not change it.</string>
+
+    <!-- 0.6.0 -->
+    <string name="w_notifications">Notifications</string>
+    <string name="w_notifications_on">Reminders on</string>
+    <string name="w_notifications_none">No reminders</string>
+    <string name="w_notifications_off">Turned off in Android</string>
+    <string name="w_s_passes">Passes and tickets</string>
+    <string name="w_s_cards">Cards</string>
+    <string name="w_s_gift_cards">Gift cards</string>
+    <string name="w_s_android">Android</string>
+    <string name="w_lead_flight">Before a flight</string>
+    <string name="w_lead_flight_info">How early the reminder comes for a boarding pass. Long enough to get to the airport and through security.</string>
+    <string name="w_lead_event">Before anything else</string>
+    <string name="w_lead_event_info">How early the reminder comes for a game, a show, a train or any other pass with a time.</string>
+    <plurals name="w_hours_before">
+        <item quantity="one">%d hour before</item>
+        <item quantity="other">%d hours before</item>
+    </plurals>
+    <string name="w_minutes_before">%d minutes before</string>
+    <plurals name="w_in_hours">
+        <item quantity="one">In %d hour</item>
+        <item quantity="other">In %d hours</item>
+    </plurals>
+    <plurals name="w_in_minutes">
+        <item quantity="one">In %d minute</item>
+        <item quantity="other">In %d minutes</item>
+    </plurals>
+    <string name="w_channel_today">On the day of a pass</string>
+    <string name="w_show_pass">Show pass</string>
+    <string name="w_remind_gift">Gift card balance</string>
+    <string name="w_remind_gift_info">A reminder when a gift card is running low, and when one with money left is about to run out. Off to start with: the balance is only as right as what you type in, so turn it on if you keep yours up to date.</string>
+    <string name="w_gift_low">Running low at</string>
+    <string name="w_gift_low_info">A reminder once a gift card\'s balance is at or under this much.</string>
+    <string name="w_gift_low_at">%1$s or less</string>
+    <string name="w_remind_low">Running low: %1$s left</string>
+    <string name="w_remind_gift_expiry">%1$s left, and it runs out on %2$s</string>
+
+    <string name="w_add_gift">A gift card</string>
+    <string name="w_add_gift_info">Scan it, then say how much is on it</string>
+    <string name="w_gift_how_much">How much is on it?</string>
+    <string name="w_gift_how_much_text">The amount on the gift card. You can change it any time with Update balance.</string>
+    <string name="w_later">Later</string>
+    <string name="w_update_balance">Update balance</string>
+    <string name="w_balance_now">On the card now: %1$s</string>
+    <string name="w_balance_left">How much is left?</string>
+    <string name="w_balance_spent">How much did you spend?</string>
+    <string name="w_points_left">How many points are left?</string>
+    <string name="w_points_used">How many did you use?</string>
+    <string name="w_balance_left_hint">What\'s left on the card</string>
+    <string name="w_balance_spent_hint">Or what you spent: it works out the rest</string>
+
+    <string name="w_add_to_calendar">Add to calendar</string>
+    <string name="w_add_to_calendar_short">Calendar</string>
+    <string name="w_cal_pick_event">The day and time</string>
+    <string name="w_cal_pick_expiry">The day it runs out</string>
+    <string name="w_cal_expiry_title">%1$s runs out</string>
+    <string name="w_cal_expiry_note">Added from Plenty Wallet.</string>
+    <string name="w_cal_expiry_money">There\'s %1$s left on it. Added from Plenty Wallet.</string>
+    <string name="w_cal_event_note">Your pass is in Plenty Wallet.</string>
+    <string name="w_cal_nothing">This card has no date to add.</string>
+    <string name="w_cal_no_app">There\'s no calendar app on this phone.</string>
+
+    <string name="w_ticket">Ticket</string>
+    <string name="w_ticket_n_of">%1$s · %2$d of %3$d</string>
+    <string name="w_ticket_pick_row">Ticket %1$d (page %2$d)</string>
+    <plurals name="w_found_tickets">
+        <item quantity="one">%d ticket in this PDF</item>
+        <item quantity="other">%d tickets in this PDF</item>
+    </plurals>
+    <plurals name="w_added_tickets">
+        <item quantity="one">Added %d ticket</item>
+        <item quantity="other">Added %d tickets</item>
+    </plurals>
+    <string name="w_which_barcode">Which barcode?</string>
+
+    <string name="w_tile_label">Wallet</string>
+    <string name="w_tile_add">Add the Quick Settings tile</string>
+    <string name="w_tile_info">Swipe down from the top of the screen and tap Wallet: the card you need opens (a pass on the day, otherwise your starred card).</string>
+    <string name="w_tile_by_hand">Swipe down twice from the top of the screen, tap the pencil to edit your tiles, and drag Wallet up into place.</string>
+
+    <string name="w_data_apps_note">Import above also takes files from Catima, FossWallet, PassAndroid and Apple Wallet, a spreadsheet, a PDF ticket or a picture of a barcode. Export a selection saves them for those apps too.</string>
+    <string name="w_data_apps_row">Other apps and files</string>
+    <string name="w_data_apps_row_info">Which apps and files Plenty Wallet reads and writes, and the barcodes it handles.</string>
+    <string name="w_export_pick_info">Choose the file (Plenty Wallet\'s own, Catima, Apple Wallet passes or a spreadsheet), then tick exactly which cards go in.</string>
+    <string name="w_export_pick_title">Export a selection</string>
+    <string name="w_export_pick_intro">Choose the kind of file, then tick what goes in.</string>
+    <string name="w_export_what">What goes in</string>
+    <string name="w_export_also">Also put in</string>
+    <string name="w_export_plenty_info">For Plenty Wallet on any phone: photos, passes and all (.zip). Can be locked with a password.</string>
+    <string name="w_export_catima_info">For Catima: your cards, not passes (.zip)</string>
+    <string name="w_export_pkpass_info">For Apple Wallet, FossWallet and PassAndroid: passes that came as a .pkpass</string>
+    <string name="w_export_csv_info">A spreadsheet, one card a row (.csv)</string>
+    <string name="w_export_settings">Your settings and look</string>
+    <string name="w_export_settings_info">Reminders, colours, how cards show. Never your app lock.</string>
+    <string name="w_export_connect">Your Plenty Connect details</string>
+    <string name="w_export_connect_info">So another phone joins your server without scanning again. Whoever has the file can join as you, so lock it with a password.</string>
+    <string name="w_why_not_catima">Catima doesn\'t take passes</string>
+    <string name="w_why_not_pkpass">Didn\'t come as a .pkpass</string>
+    <string name="w_select_all">Select all</string>
+    <string name="w_select_none">Select none</string>
+    <plurals name="w_export_n">
+        <item quantity="one">Export %d card</item>
+        <item quantity="other">Export %d cards</item>
+    </plurals>
+    <string name="w_export_none_ticked">Tick something to export</string>
+    <string name="w_export_only_settings">Export settings only</string>
+    <string name="w_support">Email support</string>
+    <string name="w_report">Report a problem on GitHub</string>
+    <string name="w_s_leaves">What leaves your phone</string>
+    <string name="w_leaves_text">Only what you send: to your own Plenty Connect server if you join one, to a pass\'s issuer when it checks for a new gate or time, and to the app you choose when you share, export or add to your calendar. A calendar gets a card\'s name and dates, never its number or barcode. ID cards stay out of shortcuts and the Quick Settings tile, and ask for your fingerprint before they\'re exported.</string>
 </resources>

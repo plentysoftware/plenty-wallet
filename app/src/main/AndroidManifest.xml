@@ -55,6 +55,10 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".ExportPickActivity"
+            android:exported="false" />
+
+        <activity
             android:name=".WalletSettingsActivity"
             android:exported="true"
             android:label="@string/w_settings"
@@ -121,6 +125,23 @@
                 android:name="android.appwidget.provider"
                 android:resource="@xml/wallet_widget_info" />
         </receiver>
+
+        <!-- the on-the-day reminder, on time -->
+        <receiver
+            android:name=".PassAlarmReceiver"
+            android:exported="false" />
+
+        <!-- Quick Settings: the card you need, one tap from anywhere -->
+        <service
+            android:name=".WalletTile"
+            android:exported="true"
+            android:icon="@drawable/w_ic_tile"
+            android:label="@string/w_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
 
         <provider
             android:name="androidx.core.content.FileProvider"

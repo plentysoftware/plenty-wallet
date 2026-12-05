@@ -1,53 +1,28 @@
 package org.plentysoftware.wallet
 
 import android.os.Bundle
-import android.text.InputType
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyTopBar
-import org.plentysoftware.ui.showPlenty
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
-import org.fossify.commons.extensions.toast
-import org.fossify.commons.helpers.ensureBackgroundThread
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 /**
  * Import and export: which other apps' files Plenty Wallet reads and writes, and the barcodes it handles. Nothing
  * is locked in: everything can go out as Plenty Wallet's own backup, a Catima backup, passes, or a spreadsheet.
  */
 class ImportExportActivity : WalletBaseActivity() {
-    private var pending: ByteArray? = null
     private val pickImport = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let { ReceiveActivity.handle(this, it, null) } }
-    private val save = registerForActivityResult(ActivityResultContracts.CreateDocument("*/*")) { uri ->
-        val data = pending ?: return@registerForActivityResult
-        pending = null
-        if (uri == null) return@registerForActivityResult
-        ensureBackgroundThread {
-            val ok = try {
-                contentResolver.openOutputStream(uri)?.use { it.write(data) } != null
-            } catch (_: Exception) {
-                false
-            }
-            runOnUiThread { toast(if (ok) R.string.w_exported else R.string.w_cant_save) }
-        }
-    }
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         val root = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val top = PlentyTopBar(this)
-        top.setTitle(getString(R.string.w_import_export))
+        top.setTitle(getString(R.string.w_data_apps_row))
         top.showBack { finish() }
         root.addView(top)
         val body = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), dp(12), dp(16), dp(32)) }
@@ -97,57 +72,14 @@ class ImportExportActivity : WalletBaseActivity() {
         body.addView(text(getString(R.string.w_ie_also_share), 0.82f, muted).apply { setPadding(dp(6), dp(14), dp(6), 0) })
     }
 
-    private fun stamp() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
-
+    /** Export: the picker, where you choose the file and tick the cards (the same screen as Your data's Export a selection). */
     private fun export() {
-        val store = WalletStore.get(this)
-        val mine = store.all().filter { it.isMine }
-        if (mine.isEmpty()) {
+        if (WalletStore.get(this).all().none { it.isMine }) {
             // said where it can't be missed (a toast goes by too quickly), with the way to add one
             org.plentysoftware.ui.PlentyDialogs.show(this, getString(R.string.w_export), getString(R.string.w_nothing_to_export),
                 getString(R.string.w_import), { pickImport.launch(arrayOf("*/*")) }, getString(android.R.string.cancel))
             return
         }
-        val withPass = mine.filter { store.file(it.pass) != null }
-        val options = ArrayList<Pair<String, () -> Unit>>()
-        options += getString(R.string.w_fmt_plenty) to { make("plenty-wallet-${stamp()}.zip") { WalletBackup.write(WalletData.outgoing(this, mine)) } }
-        options += getString(R.string.w_fmt_catima) to { catima(mine.filter { !it.isPass }) }
-        if (withPass.isNotEmpty()) options += getString(R.string.w_fmt_pkpass) to {
-            make(if (withPass.size == 1) withPass[0].name.replace(Regex("[\\\\/:*?\"<>|]"), "_") + ".pkpass" else "passes-${stamp()}.pkpasses") {
-                if (withPass.size == 1) store.file(withPass[0].pass)!!.readBytes()
-                else PkPass.zip(withPass.mapIndexed { n, i -> "${n + 1}.pkpass" to store.file(i.pass)!!.readBytes() }.toMap())
-            }
-        }
-        options += getString(R.string.w_fmt_csv) to { make("plenty-wallet-${stamp()}.csv") { CardCsv.write(mine) } }
-        AlertDialog.Builder(this).setTitle(R.string.w_export_as).setItems(options.map { it.first }.toTypedArray()) { _, n -> options[n].second() }.showPlenty(this)
-    }
-
-    private fun catima(cards: List<WalletItem>) {
-        val field = EditText(this).apply {
-            inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
-            hint = getString(R.string.w_password_optional)
-            setTextColor(ink)
-            setHintTextColor(muted)
-        }
-        val box = FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
-        AlertDialog.Builder(this).setTitle(R.string.w_fmt_catima).setMessage(R.string.w_catima_password_text).setView(box)
-            .setPositiveButton(R.string.w_export) { _, _ ->
-                val pw = field.text.toString().takeIf { it.isNotEmpty() }?.toCharArray()
-                make("catima-${stamp()}.zip") { CatimaFormat.write(WalletData.outgoing(this, cards), pw) }
-            }
-            .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
-    }
-
-    private fun make(name: String, build: () -> ByteArray) {
-        toast(R.string.w_preparing)
-        ensureBackgroundThread {
-            val bytes = try { build() } catch (_: Exception) { null }
-            runOnUiThread {
-                if (bytes == null) toast(R.string.w_cant_save) else {
-                    pending = bytes
-                    save.launch(name)
-                }
-            }
-        }
+        startActivity(android.content.Intent(this, ExportPickActivity::class.java))
     }
 }

@@ -40,19 +40,14 @@ class WalletSettingsActivity : WalletBaseActivity() {
         REMINDERS -> reminders()
         UPDATES -> updates()
         WIDGET -> widget()
-        DATA -> SharedPages.yourData(this, listOf(
-            SettingsSection(s(R.string.w_import_export), listOf(
-                SettingsRow.Action(s(R.string.w_import_export), s(R.string.w_ie_intro), icon = R.drawable.w_ic_import) {
-                    it.startActivity(Intent(it, ImportExportActivity::class.java))
-                },
-            )),
-        ), DATA)
+        DATA -> yourData()
         SharedPages.PRIVACY -> SharedPages.privacy(this, { screen.draw() }, listOf(
             SettingsSection(s(R.string.w_kind_id), listOf(
                 SettingsRow.Toggle(s(R.string.w_lock_ids), s(R.string.w_lock_ids_info), get = { prefs.lockIds }, set = { setLockIds(it) }),
                 SettingsRow.Toggle(s(R.string.w_ids_phone_only), s(R.string.w_ids_phone_only_info), get = { prefs.idsPhoneOnly }, set = { setIdsPhoneOnly(it) }),
                 SettingsRow.Note(s(if (prefs.idsPhoneOnly) R.string.w_id_private_phone else R.string.w_id_private)),
             )),
+            SettingsSection(s(R.string.w_s_leaves), listOf(SettingsRow.Note(s(R.string.w_leaves_text)))),
         ))
         ABOUT -> about()
         ConnectPage.ID -> ConnectPage.page(
@@ -91,13 +86,12 @@ class WalletSettingsActivity : WalletBaseActivity() {
                     )
                 ),
             ),
-            // reminders for passes and cards running out, before Android's own notification settings
+            // one Notifications page: Wallet's reminders and Android's notification settings together
             notificationRows = listOf(
-                SettingsRow.Page(s(R.string.w_reminders), R.drawable.w_ic_bell, REMINDERS),
+                SettingsRow.Page(s(R.string.w_notifications), R.drawable.w_ic_bell, REMINDERS, summary = { notifySummary() }),
             ),
-            backupRows = listOf(
-                SettingsRow.Action(s(R.string.w_import_export), icon = R.drawable.w_ic_import) { it.startActivity(Intent(it, ImportExportActivity::class.java)) },
-            ),
+            notifications = false,
+            // import and export live inside Your data (no second row for them here)
             dataPage = DATA,
             helpUrl = "$REPO#readme",
             aboutPage = ABOUT,
@@ -196,29 +190,88 @@ class WalletSettingsActivity : WalletBaseActivity() {
 
     private val askNotifications = registerForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { screen.draw() }
 
-    private fun reminders() = SettingsPage(REMINDERS, s(R.string.w_reminders), R.drawable.w_ic_bell, s(R.string.w_reminders_desc), listOf(
+    private fun leadLabel(m: Int) = if (m % 60 == 0) resources.getQuantityString(R.plurals.w_hours_before, m / 60, m / 60) else getString(R.string.w_minutes_before, m)
+
+    private fun notifySummary(): String = when {
+        !WalletWork.canNotify(this) -> s(R.string.w_notifications_off)
+        prefs.passReminders || prefs.expiryDays > 0 || prefs.giftReminders -> s(R.string.w_notifications_on)
+        else -> s(R.string.w_notifications_none)
+    }
+
+    /** Notifications: what Wallet reminds you about, and Android's own settings for its notifications, on one page. */
+    private fun reminders() = SettingsPage(REMINDERS, s(R.string.w_notifications), R.drawable.w_ic_bell, s(R.string.w_reminders_desc), listOf(
         SettingsSection(null, listOfNotNull(
+            if (!WalletWork.canNotify(this)) SettingsRow.Action(s(R.string.w_allow_notifications), s(R.string.w_allow_notifications_info)) { needNotifications() } else null,
+        )),
+        SettingsSection(s(R.string.w_s_passes), listOf(
             SettingsRow.Toggle(s(R.string.w_remind_passes), s(R.string.w_remind_passes_info), get = { prefs.passReminders }, set = {
                 prefs.passReminders = it
                 if (it) needNotifications()
+                ensureBackgroundThread { PassAlarms.schedule(this) }
             }),
+            SettingsRow.Choice(s(R.string.w_lead_flight), s(R.string.w_lead_flight_info),
+                options = { listOf(60, 120, 180, 240).map { it to leadLabel(it) } },
+                get = { prefs.flightLead }, set = { prefs.flightLead = it; ensureBackgroundThread { PassAlarms.schedule(this) } },
+                visible = { prefs.passReminders }),
+            SettingsRow.Choice(s(R.string.w_lead_event), s(R.string.w_lead_event_info),
+                options = { listOf(30, 60, 120, 180).map { it to leadLabel(it) } },
+                get = { prefs.eventLead }, set = { prefs.eventLead = it; ensureBackgroundThread { PassAlarms.schedule(this) } },
+                visible = { prefs.passReminders }),
+        )),
+        SettingsSection(s(R.string.w_s_cards), listOf(
             SettingsRow.Choice(s(R.string.w_remind_expiry_row), s(R.string.w_remind_expiry_info),
                 options = { listOf(0 to s(R.string.w_never), 7 to s(R.string.w_week_before), 14 to s(R.string.w_two_weeks_before), 30 to s(R.string.w_month_before)) },
                 get = { prefs.expiryDays }, set = { prefs.expiryDays = it; if (it > 0) needNotifications() }),
-            if (!WalletWork.canNotify(this)) SettingsRow.Action(s(R.string.w_allow_notifications), s(R.string.w_allow_notifications_info)) { needNotifications() } else null,
+        )),
+        SettingsSection(s(R.string.w_s_gift_cards), listOf(
+            SettingsRow.Toggle(s(R.string.w_remind_gift), s(R.string.w_remind_gift_info), get = { prefs.giftReminders }, set = {
+                prefs.giftReminders = it
+                if (it) needNotifications()
+            }),
+            SettingsRow.Choice(s(R.string.w_gift_low), s(R.string.w_gift_low_info),
+                options = { listOf(5, 10, 20, 50).map { it to getString(R.string.w_gift_low_at, java.text.NumberFormat.getCurrencyInstance().apply { maximumFractionDigits = 0 }.format(it)) } },
+                get = { prefs.giftLow }, set = { prefs.giftLow = it }, visible = { prefs.giftReminders }),
+        )),
+        SettingsSection(s(R.string.w_s_android), listOf(
+            SettingsRow.Action(getString(org.fossify.commons.R.string.plenty_notifications_system), getString(org.fossify.commons.R.string.plenty_notifications_system_info),
+                icon = R.drawable.w_ic_bell) { SharedPages.openNotificationSettings(it) },
         )),
     ))
+
+    /**
+     * Your data: the family's Move your data rows (with Export a selection opening Wallet's own picker, where you
+     * tick the cards and choose the file), then the other apps and files Wallet works with.
+     */
+    private fun yourData(): SettingsPage {
+        val base = SharedPages.yourData(this, listOf(
+            SettingsSection(s(R.string.w_ie_apps), listOf(
+                SettingsRow.Note(s(R.string.w_data_apps_note)),
+                SettingsRow.Action(s(R.string.w_data_apps_row), s(R.string.w_data_apps_row_info), icon = R.drawable.w_ic_import) {
+                    it.startActivity(Intent(it, ImportExportActivity::class.java))
+                },
+            )),
+        ), DATA)
+        val pickTitle = getString(org.fossify.commons.R.string.plenty_everything_export_some)
+        val sections = base.sections.map { sec ->
+            SettingsSection(sec.label, sec.rows.map { row ->
+                if (row is SettingsRow.Action && row.title == pickTitle) {
+                    SettingsRow.Action(row.title, s(R.string.w_export_pick_info), icon = row.icon) { a -> a.startActivity(Intent(a, ExportPickActivity::class.java)) }
+                } else row
+            })
+        }
+        return SettingsPage(base.id, base.title, base.icon, base.description, sections)
+    }
 
     private fun needNotifications() {
         if (Build.VERSION.SDK_INT >= 33 && !WalletWork.canNotify(this)) askNotifications.launch(android.Manifest.permission.POST_NOTIFICATIONS)
     }
 
-    private fun updatesLabel(v: String) = s(when (v) { "off" -> R.string.w_updates_off; "any" -> R.string.w_updates_any; else -> R.string.w_updates_wifi })
+    private fun updatesLabel(v: String) = s(when (v) { "off" -> R.string.w_updates_off; "wifi" -> R.string.w_updates_wifi; else -> R.string.w_updates_any })
 
     private fun updates() = SettingsPage(UPDATES, s(R.string.w_p_updates), R.drawable.w_ic_ticket, s(R.string.w_p_updates_desc), listOf(
         SettingsSection(null, listOf(
             SettingsRow.Choice(s(R.string.w_p_updates), s(R.string.w_updates_info),
-                options = { listOf("wifi" to s(R.string.w_updates_wifi), "any" to s(R.string.w_updates_any), "off" to s(R.string.w_updates_off)) },
+                options = { listOf("any" to s(R.string.w_updates_any), "wifi" to s(R.string.w_updates_wifi), "off" to s(R.string.w_updates_off)) },
                 get = { prefs.passUpdates }, set = { prefs.passUpdates = it }),
             SettingsRow.Action(s(R.string.w_update_now), s(R.string.w_update_now_info)) {
                 toast(R.string.w_checking)
@@ -243,8 +296,23 @@ class WalletSettingsActivity : WalletBaseActivity() {
                 else a.toast(R.string.w_widget_by_hand)
             },
             SettingsRow.Note(s(R.string.w_shortcuts_note)),
+            SettingsRow.Action(s(R.string.w_tile_add), s(R.string.w_tile_info)) { a -> addTile(a) },
         )),
     ))
+
+    /** Quick Settings tile: Android 13 and later add it with one tap; before that it's added by hand. */
+    private fun addTile(a: Activity) {
+        if (Build.VERSION.SDK_INT >= 33) {
+            try {
+                val sbm = a.getSystemService(android.app.StatusBarManager::class.java)
+                sbm.requestAddTileService(android.content.ComponentName(a, WalletTile::class.java), s(R.string.w_tile_label),
+                    android.graphics.drawable.Icon.createWithResource(a, R.drawable.w_ic_tile), a.mainExecutor) { }
+                return
+            } catch (_: Exception) {
+            }
+        }
+        org.plentysoftware.ui.PlentyDialogs.show(a, s(R.string.w_tile_add), s(R.string.w_tile_by_hand), s(android.R.string.ok), {})
+    }
 
     private fun about() = SettingsPage(
         ABOUT, s(R.string.w_about), org.fossify.commons.R.drawable.plenty_ic_about, s(R.string.w_about_desc), listOf(
@@ -252,6 +320,10 @@ class WalletSettingsActivity : WalletBaseActivity() {
                 SettingsRow.Action(s(R.string.w_version), value = { BuildConfig.VERSION_NAME }) {},
                 SettingsRow.Action(s(R.string.w_licence), value = { "GPL-3.0" }) { open(it, "$REPO/blob/main/LICENSE") },
                 SettingsRow.Action(s(R.string.w_source), value = { REPO.removePrefix("https://") }) { open(it, REPO) },
+            )),
+            SettingsSection(null, listOf(
+                SettingsRow.Action(s(R.string.w_support), value = { SUPPORT }) { open(it, "mailto:$SUPPORT?subject=" + Uri.encode("Plenty Wallet ${BuildConfig.VERSION_NAME}")) },
+                SettingsRow.Action(s(R.string.w_report)) { open(it, "$REPO/issues/new") },
             )),
             SettingsSection(s(R.string.w_thanks), listOf(SettingsRow.Note(s(R.string.w_thanks_text)))),
             SettingsSection(null, listOf(SettingsRow.Note(s(R.string.w_privacy)))),
@@ -274,5 +346,6 @@ class WalletSettingsActivity : WalletBaseActivity() {
         const val DATA = "wallet_data"
         const val ABOUT = "about"
         private const val REPO = "https://github.com/plentysoftware/plenty-wallet"
+        private const val SUPPORT = "support@plentysoftware.org"
     }
 }

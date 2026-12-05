@@ -49,27 +49,78 @@ class ReceiveActivity : WalletBaseActivity() {
                 }
                 val kind = Sniff.kind(bytes, name, mime ?: type)
                 when (kind) {
-                    Sniff.Kind.IMAGE, Sniff.Kind.PDF -> {
-                        val found = try {
-                            if (kind == Sniff.Kind.PDF) BarcodeImages.findInPdf(a, bytes) else BarcodeImages.decodeFile(bytes)?.let { BarcodeImages.find(it) }.orEmpty()
-                        } catch (_: Exception) {
-                            emptyList()
-                        }
-                        a.runOnUiThread {
-                            val title = name?.substringBeforeLast('.')?.replace('_', ' ')?.replace('-', ' ')?.trim().orEmpty()
-                            if (found.isEmpty()) {
-                                PlentyDialogs.show(a, a.getString(R.string.w_no_barcode_title), a.getString(R.string.w_no_barcode_text), a.getString(R.string.w_add_type),
-                                    { EditActivity.startNew(a); done() }, a.getString(android.R.string.cancel), { done() })?.setOnDismissListener { done() }
-                            } else {
-                                // a PDF or a screenshot is usually a ticket
-                                EditActivity.startNew(a, number = found[0].text, format = found[0].format,
-                                    kind = if (kind == Sniff.Kind.PDF || found[0].format in Barcodes.TWO_D) WalletItem.PASS else WalletItem.CARD,
-                                    name = if (kind == Sniff.Kind.PDF) title else "")
-                                done()
-                            }
-                        }
+                    Sniff.Kind.PDF -> {
+                        val tickets = try { BarcodeImages.ticketsInPdf(a, bytes) } catch (_: Exception) { emptyList() }
+                        a.runOnUiThread { pdfTickets(a, tickets, Tickets.title(name), done) }
+                    }
+                    Sniff.Kind.IMAGE -> {
+                        val found = try { BarcodeImages.barcodesInPicture(bytes) } catch (_: Exception) { emptyList() }
+                        a.runOnUiThread { pictureCodes(a, found, done) }
                     }
                     else -> importBytes(a, bytes, name, mime ?: type, null, done)
+                }
+            }
+        }
+
+        private fun noBarcode(a: WalletBaseActivity, done: () -> Unit) {
+            PlentyDialogs.show(a, a.getString(R.string.w_no_barcode_title), a.getString(R.string.w_no_barcode_text), a.getString(R.string.w_add_type),
+                { EditActivity.startNew(a); done() }, a.getString(android.R.string.cancel), { done() })?.setOnDismissListener { done() }
+        }
+
+        /**
+         * A PDF ticket: one ticket is added (with its page as the picture) and opened to check its name; several are
+         * offered all at once or one by one.
+         */
+        fun pdfTickets(a: WalletBaseActivity, tickets: List<BarcodeImages.Ticket>, title: String, done: () -> Unit) {
+            if (tickets.isEmpty()) return noBarcode(a, done)
+            fun add(list: List<BarcodeImages.Ticket>) {
+                ensureBackgroundThread {
+                    val store = WalletStore.get(a)
+                    val before = store.all().map { it.id }.toSet()
+                    val added = store.addAll(Tickets.incoming(a, list, title))
+                    org.plentysoftware.connect.ConnectSync.soon(a)
+                    a.runOnUiThread {
+                        val new = store.all().filter { it.id !in before }
+                        when {
+                            added == 0 -> a.toast(R.string.w_already_have)
+                            new.size == 1 -> { a.startActivity(CardActivity.intent(a, new[0].id)); EditActivity.startEdit(a, new[0].id) }
+                            else -> a.toast(a.resources.getQuantityString(R.plurals.w_added_tickets, added, added))
+                        }
+                        done()
+                    }
+                }
+            }
+            if (tickets.size == 1) return add(tickets)
+            val names = tickets.mapIndexed { n, t -> a.getString(R.string.w_ticket_pick_row, n + 1, t.pageNumber) }.toTypedArray()
+            val on = BooleanArray(tickets.size) { true }
+            var answered = false
+            AlertDialog.Builder(a).setTitle(a.resources.getQuantityString(R.plurals.w_found_tickets, tickets.size, tickets.size))
+                .setMultiChoiceItems(names, on) { _, n, c -> on[n] = c }
+                .setPositiveButton(R.string.w_add) { _, _ ->
+                    answered = true
+                    val pick = tickets.filterIndexed { n, _ -> on[n] }
+                    if (pick.isEmpty()) done() else add(pick)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .setOnDismissListener { if (!answered) done() }
+                .showPlenty(a)
+        }
+
+        /** A photo or screenshot: its barcode goes to a new card; with several on it, you pick which. */
+        fun pictureCodes(a: WalletBaseActivity, found: List<Barcodes.Found>, done: () -> Unit) {
+            fun start(f: Barcodes.Found) {
+                EditActivity.startNew(a, number = f.text, format = f.format, kind = if (f.format in Barcodes.TWO_D) WalletItem.PASS else WalletItem.CARD)
+                done()
+            }
+            when (found.size) {
+                0 -> noBarcode(a, done)
+                1 -> start(found[0])
+                else -> {
+                    var answered = false
+                    val names = found.map { "${Barcodes.label(it.format)} · ${it.text.take(28)}${if (it.text.length > 28) "…" else ""}" }.toTypedArray()
+                    AlertDialog.Builder(a).setTitle(R.string.w_which_barcode).setItems(names) { _, n -> answered = true; start(found[n]) }
+                        .setOnDismissListener { if (!answered) done() }
+                        .showPlenty(a)
                 }
             }
         }

@@ -439,10 +439,36 @@ class WalletPrefs(context: Context) {
         get() = p.getInt("expiry_days", 14)
         set(v) = p.edit().putInt("expiry_days", v).apply()
 
-    /** Fetch updated passes from the airline or venue: "off", "wifi" or "any". */
+    /**
+     * Fetch updated passes from the airline or venue: "off", "wifi" or "any". Any connection by default: a pass
+     * matters most at the airport or the stadium, away from home Wi-Fi.
+     */
     var passUpdates: String
-        get() = p.getString("pass_updates", "wifi") ?: "wifi"
+        get() = p.getString("pass_updates", "any") ?: "any"
         set(v) = p.edit().putString("pass_updates", v).apply()
+
+    /** How long before a flight the on-the-day reminder comes, in minutes. */
+    var flightLead: Int
+        get() = p.getInt("flight_lead", 180)
+        set(v) = p.edit().putInt("flight_lead", v).apply()
+
+    /** How long before anything else (a game, a show, a train) the on-the-day reminder comes, in minutes. */
+    var eventLead: Int
+        get() = p.getInt("event_lead", 120)
+        set(v) = p.edit().putInt("event_lead", v).apply()
+
+    /**
+     * Gift card reminders: the balance getting low, and money left on a card about to run out. Off by default:
+     * the balance is only as right as what you type in.
+     */
+    var giftReminders: Boolean
+        get() = p.getBoolean("gift_reminders", false)
+        set(v) = p.edit().putBoolean("gift_reminders", v).apply()
+
+    /** "Low" for a gift card: at or under this much (in the card's own money). */
+    var giftLow: Int
+        get() = p.getInt("gift_low", 10)
+        set(v) = p.edit().putInt("gift_low", v).apply()
 
     fun reminded(key: String) = p.getBoolean("reminded_$key", false)
     fun setReminded(key: String) = p.edit().putBoolean("reminded_$key", true).apply()
