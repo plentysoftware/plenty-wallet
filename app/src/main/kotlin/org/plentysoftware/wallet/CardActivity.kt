@@ -48,6 +48,7 @@ class CardActivity : WalletBaseActivity() {
     private val changed = { runOnUiThread { if (!isDestroyed) draw() } }
     private var topInset = 0
     private var headerBox: View? = null
+    private var askedOnOpen = false
 
     private fun padHeader(v: View) = v.setPadding(dp(8), topInset + dp(6), dp(8), dp(22))
 
@@ -61,6 +62,9 @@ class CardActivity : WalletBaseActivity() {
         ViewCompat.setOnApplyWindowInsetsListener(scroll) { _, insets ->
             topInset = insets.getInsets(WindowInsetsCompat.Type.statusBars() or WindowInsetsCompat.Type.displayCutout()).top
             headerBox?.let { padHeader(it) }
+            // the last buttons scroll clear of the gesture bar (and a tablet's taskbar)
+            val nav = insets.getInsets(WindowInsetsCompat.Type.navigationBars() or WindowInsetsCompat.Type.displayCutout())
+            content.setPadding(nav.left, 0, nav.right, nav.bottom)
             insets
         }
         store.onChange(changed)
@@ -290,7 +294,9 @@ class CardActivity : WalletBaseActivity() {
         addView(text(getString(R.string.w_unlock_title), 1.2f, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(6)) })
         addView(text(getString(R.string.w_unlock_text), 0.92f, muted).apply { gravity = Gravity.CENTER })
         addView(button(getString(R.string.w_unlock), R.drawable.w_ic_lock, true) { unlock() }, lp(top = dp(18)))
-        post { if (!unlocked && hasWindowFocus()) unlock() }
+        // asked once when the card opens: cancelling the prompt leaves you on this screen with Unlock, rather than
+        // the prompt popping straight back up (the screen is drawn again as the prompt closes)
+        post { if (!unlocked && !askedOnOpen && hasWindowFocus()) { askedOnOpen = true; unlock() } }
     }
 
     private fun unlock() {
@@ -394,7 +400,9 @@ class CardActivity : WalletBaseActivity() {
             more.addView(button(getString(R.string.w_update_balance), R.drawable.w_ic_coins, false) { updateBalance(i) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         }
         if (WalletCalendar.choices(i).isNotEmpty()) {
-            more.addView(button(getString(R.string.w_add_to_calendar_short), R.drawable.w_ic_calendar, false) { WalletCalendar.add(this, i) },
+            // "Add to calendar" in full when it has the row to itself; "Calendar" beside Update balance
+            val label = getString(if (more.childCount > 0) R.string.w_add_to_calendar_short else R.string.w_add_to_calendar)
+            more.addView(button(label, R.drawable.w_ic_calendar, false) { WalletCalendar.add(this, i) },
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (more.childCount > 0) marginStart = dp(10) })
         }
         if (more.childCount > 0) body.addView(more, lp(top = dp(10)))

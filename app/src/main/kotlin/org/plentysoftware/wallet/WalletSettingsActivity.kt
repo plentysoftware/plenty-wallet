@@ -322,7 +322,7 @@ class WalletSettingsActivity : WalletBaseActivity() {
                 SettingsRow.Action(s(R.string.w_source), value = { REPO.removePrefix("https://") }) { open(it, REPO) },
             )),
             SettingsSection(null, listOf(
-                SettingsRow.Action(s(R.string.w_support), value = { SUPPORT }) { open(it, "mailto:$SUPPORT?subject=" + Uri.encode("Plenty Wallet ${BuildConfig.VERSION_NAME}")) },
+                SettingsRow.Action(s(R.string.w_support), s(R.string.w_support_info)) { open(it, "mailto:$SUPPORT?subject=" + Uri.encode("Plenty Wallet ${BuildConfig.VERSION_NAME}")) },
                 SettingsRow.Action(s(R.string.w_report)) { open(it, "$REPO/issues/new") },
             )),
             SettingsSection(s(R.string.w_thanks), listOf(SettingsRow.Note(s(R.string.w_thanks_text)))),

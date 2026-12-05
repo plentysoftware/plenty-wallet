@@ -378,6 +378,7 @@
     <string name="w_export_none_ticked">Tick something to export</string>
     <string name="w_export_only_settings">Export settings only</string>
     <string name="w_support">Email support</string>
+    <string name="w_support_info">Writes to support@plentysoftware.org from your email app. No GitHub account needed.</string>
     <string name="w_report">Report a problem on GitHub</string>
     <string name="w_s_leaves">What leaves your phone</string>
     <string name="w_leaves_text">Only what you send: to your own Plenty Connect server if you join one, to a pass\'s issuer when it checks for a new gate or time, and to the app you choose when you share, export or add to your calendar. A calendar gets a card\'s name and dates, never its number or barcode. ID cards stay out of shortcuts and the Quick Settings tile, and ask for your fingerprint before they\'re exported.</string>

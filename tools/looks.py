@@ -194,6 +194,8 @@ def seed():
              number="LIB-0042-7781-2290", format="CODE_128", colour="#7A3E9D", note="Renew online before the end of the year. " * 4),
         card(6, name="Servo fuel card", number="FUEL7781", format="DATA_MATRIX", group="Fuel", colour="#F5B841"),
         card(7, name="Gym membership", number="0042 7781", format="NONE", colour="#2B6A72"),
+        card(8, name="Bunnings gift card", number="6280001234567890", format="CODE_128", balance="50.00", unit="AUD", group="Shopping",
+             colour="#0F6B3A", expiry=now + 20 * 24 * hour),
     ]
     path = os.path.join(OUT, "wallet.json")
     with open(path, "w") as f:
@@ -239,7 +241,7 @@ def go_through(name, cards):
     shot(f"{name}: your wallet, scrolled")
     shell("input swipe 500 400 500 1500 300")
     for c in cards:
-        if c["id"] not in ("looks-1", "looks-2", "looks-3", "looks-4", "looks-5"):
+        if c["id"] not in ("looks-1", "looks-2", "looks-3", "looks-4", "looks-5", "looks-8"):
             continue
         n = None
         for _ in range(4):
@@ -266,6 +268,26 @@ def go_through(name, cards):
             shell("input swipe 500 1500 500 500 300")
             time.sleep(1)
             shot(f"{name}: {c['name'][:40]}, scrolled")
+            # the gift card's Update balance, on the first phone only: type what was spent, see what's left
+            if c["id"] == "looks-8" and name == "Phone, light":
+                u = find("Update balance")
+                if u is None:
+                    problems.append(f"{name}: no **Update balance** on the gift card")
+                else:
+                    tap(u)
+                    spent = find("Or what you spent")
+                    if spent is None:
+                        boxes = [x for x in nodes(dump()) if x.get("class") == "android.widget.EditText"]
+                        spent = boxes[1] if len(boxes) > 1 else None
+                    if spent is not None:
+                        tap(spent)
+                        shell("input text 22.50")
+                        time.sleep(1)
+                    shot(f"{name}: Update balance, spent 22.50")
+                    if find("27.50") is None:
+                        problems.append(f"{name}: Update balance didn't work out **27.50** left from 50.00 less 22.50")
+                    back()
+                    back()
         back()
         shell("input swipe 500 600 500 1600 300")
     add = find("Add")
@@ -274,9 +296,50 @@ def go_through(name, cards):
         shot(f"{name}: Add")
         check_layout(f"{name}, Add")
         back()
+    else:
+        problems.append(f"{name}: couldn't get back to the wallet's **Add** button")
+    if name in ("Phone, light", "Phone, largest text, dark", "Small phone"):
+        export_pick(name)
     crash = crashed()
     if crash:
         problems.append(f"{name}: CRASH\n```\n{crash[-3000:]}\n```")
+
+
+def export_pick(name):
+    """Settings › Your data › Export a selection: the picker, then with Catima chosen (passes greyed)."""
+    gear = find("Settings")
+    if gear is None:
+        problems.append(f"{name}: couldn't find Settings")
+        return
+    tap(gear)
+    for _ in range(6):
+        if find("Your data") is not None:
+            break
+        shell("input swipe 500 1600 500 600 300")
+        time.sleep(1)
+    n = find("Your data")
+    if n is None:
+        problems.append(f"{name}: couldn't find **Your data** in Settings")
+        back()
+        return
+    tap(n)
+    pick = find("Export a selection")
+    if pick is None:
+        problems.append(f"{name}: couldn't find **Export a selection**")
+    else:
+        tap(pick)
+        time.sleep(1)
+        shot(f"{name}: Export a selection")
+        check_layout(f"{name}, Export a selection")
+        catima = find("Catima")
+        if catima is not None:
+            tap(catima)
+            shell("input swipe 500 1500 500 600 300")
+            time.sleep(1)
+            shot(f"{name}: Export a selection, Catima")
+        back()
+    back()
+    back()
 
 
 def main():
