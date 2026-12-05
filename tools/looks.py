@@ -257,9 +257,12 @@ def go_through(name, cards):
         time.sleep(2)
         if c["kind"] == "id":
             # the lock asks first: the screen behind it (and Android's prompt over it) is what's checked
+            time.sleep(2)
             shot(f"{name}: {c['name']} (locked)")
-            back()
-            time.sleep(1)
+            # the fingerprint or PIN prompt comes up by itself: Back cancels it, leaving the locked card
+            if "CardActivity" not in resumed():
+                back()
+                time.sleep(1)
             if find("Unlock") is not None:
                 check_layout(f"{name}, {c['name']} (locked)")
             where_am_i(f"{name}: after cancelling the ID card's prompt")
@@ -289,9 +292,12 @@ def go_through(name, cards):
                         problems.append(f"{name}: Update balance didn't work out **27.50** left from 50.00 less 22.50")
                     back()
                     back()
-        back()
+        if c["kind"] != "id" or "CardActivity" in resumed():
+            back()
         if c["kind"] == "id":
             where_am_i(f"{name}: after leaving the ID card")
+            if "MainActivity" not in resumed():
+                problems.append(f"{name}: leaving the ID card didn't go back to the wallet")
         shell("input swipe 500 600 500 1600 300")
     add = find("Add")
     if add is not None:
@@ -306,6 +312,10 @@ def go_through(name, cards):
     crash = crashed()
     if crash:
         problems.append(f"{name}: CRASH\n```\n{crash[-3000:]}\n```")
+
+
+def resumed():
+    return shell("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'").strip()
 
 
 def where_am_i(what):

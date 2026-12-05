@@ -294,9 +294,21 @@ class CardActivity : WalletBaseActivity() {
         addView(text(getString(R.string.w_unlock_title), 1.2f, bold = true).apply { gravity = Gravity.CENTER; setPadding(0, dp(14), 0, dp(6)) })
         addView(text(getString(R.string.w_unlock_text), 0.92f, muted).apply { gravity = Gravity.CENTER })
         addView(button(getString(R.string.w_unlock), R.drawable.w_ic_lock, true) { unlock() }, lp(top = dp(18)))
-        // asked once when the card opens: cancelling the prompt leaves you on this screen with Unlock, rather than
-        // the prompt popping straight back up (the screen is drawn again as the prompt closes)
-        post { if (!unlocked && !askedOnOpen && hasWindowFocus()) { askedOnOpen = true; unlock() } }
+        // the prompt itself comes up once the screen is showing (onWindowFocusChanged)
+    }
+
+    /**
+     * A locked ID card asks for your fingerprint as soon as its screen is showing, once: cancelling the prompt leaves
+     * you on this screen with Unlock, rather than the prompt popping straight back up. (Asking from the first drawing
+     * was too early: the screen wasn't showing yet, so it often never asked at all.)
+     */
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        val i = store.get(id) ?: return
+        if (hasFocus && !askedOnOpen && locked(i)) {
+            askedOnOpen = true
+            unlock()
+        }
     }
 
     private fun unlock() {
