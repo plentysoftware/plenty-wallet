@@ -259,8 +259,13 @@ def go_through(name, cards):
             # the lock asks first: the screen behind it (and Android's prompt over it) is what's checked
             time.sleep(2)
             shot(f"{name}: {c['name']} (locked)")
-            # the fingerprint or PIN prompt comes up by itself: Back cancels it, leaving the locked card
-            if "CardActivity" not in resumed():
+            # the fingerprint or PIN prompt comes up by itself: cancel it (a tap outside it, as people do), leaving
+            # the locked card
+            scrim = find("Tap to cancel")
+            if scrim is not None:
+                shell("input tap 40 200")
+                time.sleep(2)
+            elif "CardActivity" not in resumed():
                 back()
                 time.sleep(1)
             if find("Unlock") is not None:
