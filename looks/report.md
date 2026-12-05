@@ -73,6 +73,12 @@ Phone, light: Cowboys v Broncos, scrolled
 ![Phone, light: Driver licence (locked)](shots/009-phone-light-driver-licence-locked.png)  
 Phone, light: Driver licence (locked)
 
+_Phone, light: after cancelling the ID card's prompt:_ `cord{7d0abbc u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t9}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Phone, light: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Sat, Dec 5 · Gmail · Photos · YouTube · Home · Phone · Messages · Chrome · Wallet · Search · Google app · Voice search · Google Lens
+
 ## Phone, dark (true black)
 
 ![Phone, dark (true black): your wallet](shots/010-phone-dark-true-black-your-wallet.png)  
@@ -101,6 +107,12 @@ Phone, dark (true black): Cowboys v Broncos, scrolled
 
 ![Phone, dark (true black): Driver licence (locked)](shots/018-phone-dark-true-black-driver-licence-locked.png)  
 Phone, dark (true black): Driver licence (locked)
+
+_Phone, dark (true black): after cancelling the ID card's prompt:_ `ord{f9b69ff u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t11}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Phone, dark (true black): after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Calendar · Camera · Chrome · Clock · Contacts · Drive · Files · Gmail · Google · Maps · Messages · Phone · Photos · Settings
 
 ## Phone, sideways
 
@@ -131,6 +143,12 @@ Phone, sideways: Cowboys v Broncos, scrolled
 ![Phone, sideways: Driver licence (locked)](shots/027-phone-sideways-driver-licence-locked.png)  
 Phone, sideways: Driver licence (locked)
 
+_Phone, sideways: after cancelling the ID card's prompt:_ `ord{ab7fd55 u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t12}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Phone, sideways: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Calendar · Camera · Chrome · Clock · Contacts · Drive · Files · Gmail · Google · Maps · Messages · Phone · Photos · Settings
+
 ## Phone, large text
 
 ![Phone, large text: your wallet](shots/028-phone-large-text-your-wallet.png)  
@@ -159,6 +177,12 @@ Phone, large text: Cowboys v Broncos, scrolled
 
 ![Phone, large text: Driver licence (locked)](shots/036-phone-large-text-driver-licence-locked.png)  
 Phone, large text: Driver licence (locked)
+
+_Phone, large text: after cancelling the ID card's prompt:_ `ord{c300a75 u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t13}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Phone, large text: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Calendar · Camera · Chrome · Clock · Contacts · Drive · Files · Gmail · Google · Maps · Messages · Phone · Photos · Settings
 
 ## Phone, largest text, dark
 
@@ -189,6 +213,12 @@ Phone, largest text, dark: Cowboys v Broncos, scrolled
 ![Phone, largest text, dark: Driver licence (locked)](shots/045-phone-largest-text-dark-driver-licence-locked.png)  
 Phone, largest text, dark: Driver licence (locked)
 
+_Phone, largest text, dark: after cancelling the ID card's prompt:_ `ord{77b54db u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t14}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Phone, largest text, dark: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Calendar · Camera · Chrome · Clock · Contacts · Drive · Files · Gmail · Google · Maps · Messages · Phone · Photos · Settings
+
 ## Small phone
 
 ![Small phone: your wallet](shots/046-small-phone-your-wallet.png)  
@@ -217,6 +247,12 @@ Small phone: Cowboys v Broncos, scrolled
 
 ![Small phone: Driver licence (locked)](shots/054-small-phone-driver-licence-locked.png)  
 Small phone: Driver licence (locked)
+
+_Small phone: after cancelling the ID card's prompt:_ `ord{7371164 u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t15}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Small phone: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Calendar · Camera · Chrome · Clock · Contacts · Drive · Files · Gmail · Google · Maps · Messages · Phone · Photos · Settings
 
 ## Small phone, large text
 
@@ -247,6 +283,12 @@ Small phone, large text: Cowboys v Broncos, scrolled
 ![Small phone, large text: Driver licence (locked)](shots/063-small-phone-large-text-driver-licence-locked.png)  
 Small phone, large text: Driver licence (locked)
 
+_Small phone, large text: after cancelling the ID card's prompt:_ `ord{654cca8 u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t16}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Small phone, large text: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Sat, Dec 5 · Gmail · Photos · YouTube · Home · Phone · Messages · Chrome · Gmail · Search · Google app · Voice search · Google Lens
+
 ## Small phone, sideways
 
 ![Small phone, sideways: your wallet](shots/064-small-phone-sideways-your-wallet.png)  
@@ -275,6 +317,12 @@ Small phone, sideways: Cowboys v Broncos, scrolled
 
 ![Small phone, sideways: Driver licence (locked)](shots/072-small-phone-sideways-driver-licence-locked.png)  
 Small phone, sideways: Driver licence (locked)
+
+_Small phone, sideways: after cancelling the ID card's prompt:_ `ord{94d5a70 u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t17}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Small phone, sideways: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Sat, Dec 5 · Gmail · Photos · YouTube · Home · Phone · Messages · Chrome · Gmail · Search · Google app · Voice search · Google Lens
 
 ## Tablet
 
@@ -305,6 +353,12 @@ Tablet: Cowboys v Broncos, scrolled
 ![Tablet: Driver licence (locked)](shots/081-tablet-driver-licence-locked.png)  
 Tablet: Driver licence (locked)
 
+_Tablet: after cancelling the ID card's prompt:_ `ord{4a831e7 u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t18}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Tablet: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Sat, Dec 5 · Gmail · Photos · YouTube · Home · Search · Google app · Voice search · Google Lens · Phone · Messages · Chrome · YouTube · Settings
+
 ## Tablet, sideways, dark
 
 ![Tablet, sideways, dark: your wallet](shots/082-tablet-sideways-dark-your-wallet.png)  
@@ -333,3 +387,9 @@ Tablet, sideways, dark: Cowboys v Broncos, scrolled
 
 ![Tablet, sideways, dark: Driver licence (locked)](shots/090-tablet-sideways-dark-driver-licence-locked.png)  
 Tablet, sideways, dark: Driver licence (locked)
+
+_Tablet, sideways, dark: after cancelling the ID card's prompt:_ `ord{5ec1447 u0 org.plentysoftware.wallet.debug/org.plentysoftware.wallet.MainActivity t19}`  
+Wallet · Settings · Search cards and passes · All · Shopping · Tickets · ID · Fuel · Coming up · Qantas TSV → BNE, Today, 6:38 PM · QT · Qantas TSV → BNE · Today, 6:38 PM · Gate 4 · Cowboys v Broncos, Tomorrow, 9:38 PM
+
+_Tablet, sideways, dark: after leaving the ID card:_ `ActivityRecord{d048558 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}`  
+Calendar · Camera · Chrome · Clock · Contacts · Drive · Files · Gmail · Google · Maps · Messages · Phone · Photos · Settings

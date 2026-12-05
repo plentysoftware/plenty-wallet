@@ -1,9 +1,9 @@
 # looks: success
 
-- commit: e5f680eb87a740a8488e9af1978f036536741755
+- commit: c3973383d6a6959072c1a11100db2887d48605d4
 - ref: wallet-0.6.0
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47531955226
-- time: 2026-12-05T15:02:14Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47533947306
+- time: 2026-12-05T15:55:53Z
 
 ## Errors
 ```
@@ -116,7 +116,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796481727234.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796484816479.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/build/reports/problems/problems-report.html
 
@@ -126,7 +126,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 32s
+BUILD SUCCESSFUL in 2m 21s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 problems: 41
