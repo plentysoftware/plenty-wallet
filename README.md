@@ -46,11 +46,14 @@ Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one p
 
 ## What it does
 
-- **Add anything**: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket.
+- **Add anything**: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket. A PDF with several tickets gives one pass per ticket, each with its page.
 - **Every barcode**: QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.
-- **Passes**: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them, and a reminder on the day.
+- **Passes**: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them (on any connection), and a reminder on the day: 3 hours before a flight, 2 hours before anything else.
+- **Gift cards**: Say how much is on it when you add it. **Update balance** takes what's left or what you spent, and works out the other. Reminders when it's low or about to run out with money on it, if you turn them on.
+- **Add to calendar**: A pass's day and time, or the day a card runs out, into any calendar app on your phone (Plenty Calendar puts it on your Plenty Connect calendar).
+- **Quick Settings tile**: Swipe down, tap Wallet, and the card you need opens: a pass on the day, otherwise your starred card.
 - **ID cards**: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.
-- **Move in, move out**: Imports Catima, FossWallet and PassAndroid backups and spreadsheets; exports to Catima, .pkpass and .csv.
+- **Move in, move out**: Imports Catima, FossWallet and PassAndroid backups, spreadsheets, PDF tickets and pictures of barcodes; **Export a selection** lets you tick exactly which cards go to Plenty Wallet's own file, Catima, .pkpass or .csv.
 - **Plenty Connect**: Your cards on your household server, each shared with the household or just some people if you like. ID cards are never shared.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
@@ -88,6 +91,20 @@ Tap **Add**, then scan the barcode, use a photo or screenshot, type the number, 
 </details>
 
 <details>
+<summary><b>How do I keep a gift card's balance?</b></summary>
+
+Add it with **Add › A gift card**: scan it and say how much is on it. After shopping, open it and tap **Update balance**. Type what's left, or what you spent, and Wallet works out the other. Turn on **Gift card balance** in Settings › Notifications for a reminder when it's low or about to run out with money on it.
+
+</details>
+
+<details>
+<summary><b>I have a PDF with several tickets</b></summary>
+
+Open or share the PDF to Wallet. It finds every ticket in it and offers to add them all (or the ones you tick), each as its own pass with a picture of its page, so the seat and small print are still there.
+
+</details>
+
+<details>
 <summary><b>The shop's scanner won't read my card</b></summary>
 
 Turn the screen brightness up (Wallet does it by itself while a barcode shows, if that setting is on), hold the phone still and flat, and try the card's number if the scanner still won't read it. Check the barcode type matches the card (edit the card to change it).
@@ -111,14 +128,14 @@ With Plenty Connect, open the card and choose **Who sees it**: the household or 
 <details>
 <summary><b>Do boarding passes and tickets update?</b></summary>
 
-Yes, passes (.pkpass) from airlines and venues update their gate, seat and time when the issuer changes them, and Wallet reminds you a few hours before.
+Yes, passes (.pkpass) from airlines and venues update their gate, seat and time when the issuer changes them, on any connection (change it to Wi-Fi only in Settings › Pass updates). Wallet reminds you 3 hours before a flight and 2 hours before anything else (Settings › Notifications).
 
 </details>
 
 <details>
 <summary><b>How do I move my cards out?</b></summary>
 
-Export to Catima, .pkpass or .csv, or **Export everything** for one file with photos and passes.
+Settings › Your data › **Export a selection**: choose the file (Plenty Wallet's own, Catima, Apple Wallet passes or a spreadsheet) and tick the cards. **Export everything** makes one file with photos, passes and settings.
 
 </details>
 
