@@ -259,10 +259,7 @@ class ExportPickActivity : WalletBaseActivity() {
     private fun cardRow(i: WalletItem): View {
         val why = whyNot(i)
         val sub = listOfNotNull(WalletStore.kindName(this, i), why).joinToString(" · ")
-        return checkRow(i.name, sub, i.id in chosen, why == null) { on -> if (on) chosen.add(i.id) else chosen.remove(i.id); draw() }.apply {
-            // the card's own tile between the tick and its name, so it's easy to spot
-            addView(CardFace.tile(this@ExportPickActivity, i, 36), 1, LinearLayout.LayoutParams(dp(36), dp(36)).apply { marginStart = dp(2); marginEnd = dp(4) })
-        }
+        return checkRow(i.name, sub, i.id in chosen, why == null) { on -> if (on) chosen.add(i.id) else chosen.remove(i.id); draw() }
     }
 
     private fun stamp() = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
