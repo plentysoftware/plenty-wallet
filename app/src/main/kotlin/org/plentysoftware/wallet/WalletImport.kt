@@ -160,7 +160,7 @@ object WalletImport {
             Sniff.Kind.PDF -> Tickets.incoming(context, BarcodeImages.ticketsInPdf(context, bytes), Tickets.title(name))
                 .ifEmpty { throw Problem(context.getString(R.string.w_no_barcode_text)) }
             Sniff.Kind.IMAGE -> BarcodeImages.barcodesInPicture(bytes).map { f ->
-                Incoming(WalletItem(name = Tickets.title(name).ifEmpty { context.getString(R.string.w_new_card) }, number = f.text, format = f.format,
+                Incoming(WalletItem(name = Tickets.pictureName(name).ifEmpty { context.getString(R.string.w_new_card) }, number = f.text, format = f.format,
                     kind = if (f.format in Barcodes.TWO_D) WalletItem.PASS else WalletItem.CARD))
             }.ifEmpty { throw Problem(context.getString(R.string.w_no_barcode_text)) }
             Sniff.Kind.UNKNOWN -> throw Problem(context.getString(R.string.w_unknown_file))
@@ -178,6 +178,12 @@ object Tickets {
     /** A file's name made into a title: "Cowboys_v_Broncos-tickets.pdf" → "Cowboys v Broncos tickets". */
     fun title(fileName: String?): String = fileName.orEmpty().substringAfterLast('/').substringBeforeLast('.')
         .replace('_', ' ').replace('-', ' ').replace(Regex("\\s+"), " ").trim().take(80)
+
+    /** A picture's name as a card's name, unless it's just what the camera or screenshot called it. */
+    fun pictureName(fileName: String?): String {
+        val t = title(fileName)
+        return if (Regex("(?i)^(screenshot|img|pxl|image|photo|dsc|signal|whatsapp image)\\b.*|^[0-9 ]+$").matches(t)) "" else t
+    }
 
     /** One pass per ticket: "Title", or "Title · 1 of 4" when there are several. */
     fun incoming(context: Context, tickets: List<BarcodeImages.Ticket>, title: String): List<Incoming> {

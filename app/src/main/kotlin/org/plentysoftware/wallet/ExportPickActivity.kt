@@ -116,7 +116,7 @@ class ExportPickActivity : WalletBaseActivity() {
 
         // 1. the file
         body.addView(label(getString(R.string.w_export_as)))
-        val files = panel()
+        val files = panel().apply { clipToOutline = true }
         listOf(
             Triple(PLENTY, R.string.w_fmt_plenty, R.string.w_export_plenty_info),
             Triple(CATIMA, R.string.w_fmt_catima, R.string.w_export_catima_info),
@@ -153,7 +153,7 @@ class ExportPickActivity : WalletBaseActivity() {
         } else {
             all.groupBy { it.group }.toSortedMap(compareBy<String> { it.isEmpty() }.thenBy { it.lowercase() }).forEach { (group, items) ->
                 body.addView(text(group.ifEmpty { getString(R.string.w_no_group) }, 0.8f, muted, bold = true).apply { setPadding(dp(6), dp(10), 0, dp(6)) })
-                val box = panel()
+                val box = panel().apply { clipToOutline = true }
                 items.sortedBy { it.name.lowercase() }.forEachIndexed { n, i ->
                     if (n > 0) box.addView(divider())
                     box.addView(cardRow(i))
@@ -166,7 +166,7 @@ class ExportPickActivity : WalletBaseActivity() {
         // 3. the rest of Plenty Wallet's own file
         if (format == PLENTY) {
             body.addView(label(getString(R.string.w_export_also)))
-            val extra = panel()
+            val extra = panel().apply { clipToOutline = true }
             extra.addView(checkRow(getString(R.string.w_export_settings), getString(R.string.w_export_settings_info), withSettings, true) { withSettings = it; draw() })
             extra.addView(divider())
             extra.addView(checkRow(getString(R.string.w_export_connect), getString(R.string.w_export_connect_info), withConnect, true) { withConnect = it; draw() })

@@ -204,6 +204,14 @@ class Wallet060Test {
     }
 
     @Test
+    fun picturesNamedByTheCameraDontNameTheCard() {
+        assertEquals("", Tickets.pictureName("Screenshot_20261206-101112.png"))
+        assertEquals("", Tickets.pictureName("PXL_20261206_101112.jpg"))
+        assertEquals("", Tickets.pictureName("20261206_101112.jpg"))
+        assertEquals("Coffee club card", Tickets.pictureName("Coffee club card.jpg"))
+    }
+
+    @Test
     fun aPictureFileImportsItsBarcodes() {
         val m = Barcodes.encode("9300601482214", "EAN_13", 600, 200)!!
         val bmp = android.graphics.Bitmap.createBitmap(m.width + 80, m.height + 80, android.graphics.Bitmap.Config.ARGB_8888)
