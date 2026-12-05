@@ -262,6 +262,7 @@ def go_through(name, cards):
             time.sleep(1)
             if find("Unlock") is not None:
                 check_layout(f"{name}, {c['name']} (locked)")
+            where_am_i(f"{name}: after cancelling the ID card's prompt")
         else:
             shot(f"{name}: {c['name'][:40]}")
             check_layout(f"{name}, {c['name'][:40]}")
@@ -289,6 +290,8 @@ def go_through(name, cards):
                     back()
                     back()
         back()
+        if c["kind"] == "id":
+            where_am_i(f"{name}: after leaving the ID card")
         shell("input swipe 500 600 500 1600 300")
     add = find("Add")
     if add is not None:
@@ -303,6 +306,13 @@ def go_through(name, cards):
     crash = crashed()
     if crash:
         problems.append(f"{name}: CRASH\n```\n{crash[-3000:]}\n```")
+
+
+def where_am_i(what):
+    """What's on screen, in words (for screens kept out of screenshots, like an ID card's)."""
+    top = shell("dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity'").strip()
+    words = [label(n) for n in nodes(dump()) if label(n)][:14]
+    report.append(f"\n_{what}:_ `{top[-90:]}`  \n" + " · ".join(w.replace("\n", " ")[:40] for w in words) + "\n")
 
 
 def export_pick(name):
