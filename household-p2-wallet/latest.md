@@ -1,15 +1,16 @@
 # household-p2-wallet: success
 
-- commit: e3d4988813b21fafae9c8df30fa1c2cf9d8e32dc
+- commit: 43fae34b5054bf702051c865544ddedc57c4901e
 - ref: p2-wallet
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47591683901
-- time: 2026-12-06T01:31:24Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47594960493
+- time: 2026-12-06T02:11:18Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:146:28 'static field PROTOCOL_GOOGLE_TALK: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:147:28 'static field PROTOCOL_QQ: Int' is deprecated. Deprecated in Java.
@@ -68,7 +69,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connec
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796519738239.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796522058615.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -78,7 +79,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 48s
+BUILD SUCCESSFUL in 2m 12s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 /home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-apps/tools/screens.py:552: DeprecationWarning: Testing an element's truth value will always return True in future versions.  Use specific 'len(elem)' or 'elem is not None' test instead.
@@ -109,7 +110,6 @@ Screen: normal, 1080x2400
 - Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
 - Settings > Your data: opened a new screen or dialog
 - Settings > Your data > Choose what to export: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Plenty Wallet backup. For Plenty Wallet on any phone: photos, passes and all (.zip). Can be locked with a password.: **nothing happened**
 - Settings > Your data > Choose what to export > Catima. For Catima: your cards, not passes (.zip): opened a new screen or dialog
 - Settings > Your data > Choose what to export > Showing a card: opened a new screen or dialog
 - Settings > Your data > Choose what to export > Groups: opened a new screen or dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:u2wfgis6tUmaSZX_mod46zJzG-G1tTSOKq-k1xQjgDhMrzbwbA", "dev_w--XSJtp.", "removed", null], ["s1:8ocGkajRrn8mRz5R9EI50XolF9aADXJgFJS6-kurpUK465tRD5o", "dev_mcgAu4rS.", "on", null], ["s1:mWBe_AzCyCLVD7WyyvKKJdq8dlRoL-_1Krwuqjg-G5HifArp3dGN1yk8W1IK9_1APCk0anLw", "dev_3zCrX8zy.", "on", null]], "records": {"wallet": {"dev_3zCrX8zy.": 1, "dev_mcgAu4rS.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:u2wfgis6tUmaSZX_mod46zJzG-G1tTSOKq-k1xQjgDhMrzbwbA", "dev_w--XSJtp.", "removed", null], ["s1:8ocGkajRrn8mRz5R9EI50XolF9aADXJgFJS6-kurpUK465tRD5o", "dev_mcgAu4rS.", "on", null], ["s1:mWBe_AzCyCLVD7WyyvKKJdq8dlRoL-_1Krwuqjg-G5HifArp3dGN1yk8W1IK9_1APCk0anLw", "dev_3zCrX8zy.", "removed", "dev_1opNDEJGkMrv"], ["s1:mWBe_AzCyCLVD7WyyvKKJdq8dlRoL-_1Krwuqjg-G5HifArp3dGN1yk8W1IK9_1APCk0anLw", "dev_1opNDEJG.", "on", null]], "records": {"wallet": {"dev_1opNDEJG.": 1, "dev_mcgAu4rS.": 1}}}
-- left and joined again: {"devices": [["s1:u2wfgis6tUmaSZX_mod46zJzG-G1tTSOKq-k1xQjgDhMrzbwbA", "dev_w--XSJtp.", "removed", null], ["s1:8ocGkajRrn8mRz5R9EI50XolF9aADXJgFJS6-kurpUK465tRD5o", "dev_mcgAu4rS.", "on", null], ["s1:mWBe_AzCyCLVD7WyyvKKJdq8dlRoL-_1Krwuqjg-G5HifArp3dGN1yk8W1IK9_1APCk0anLw", "dev_3zCrX8zy.", "removed", "dev_1opNDEJGkMrv"], ["s1:mWBe_AzCyCLVD7WyyvKKJdq8dlRoL-_1Krwuqjg-G5HifArp3dGN1yk8W1IK9_1APCk0anLw", "dev_1opNDEJG.", "on", null]], "records": {"wallet": {"dev_1opNDEJG.": 1, "dev_mcgAu4rS.": 1}}}
-3 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:n5KsqQXrA5j8nQmueDWRDIBvLg-7NgH-8zP1weOZgJABx3eouQ", "dev_i3CarxQ0.", "removed", null], ["s1:uUfux0aPnTCu9aUr3NRYr97QTaYjpHG-xBejmZZclP6susL0vXk", "dev_CibCIpCE.", "on", null], ["s1:nDNXQvd8OeF_inBN-lqGIgKAXIE45FoHwz3Ebfb29S9MZfizdF5D9hLlWsCMeuc83vNBDwg2", "dev_p5SY3xfC.", "on", null]], "records": {"wallet": {"dev_CibCIpCE.": 1, "dev_p5SY3xfC.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:n5KsqQXrA5j8nQmueDWRDIBvLg-7NgH-8zP1weOZgJABx3eouQ", "dev_i3CarxQ0.", "removed", null], ["s1:uUfux0aPnTCu9aUr3NRYr97QTaYjpHG-xBejmZZclP6susL0vXk", "dev_CibCIpCE.", "on", null], ["s1:nDNXQvd8OeF_inBN-lqGIgKAXIE45FoHwz3Ebfb29S9MZfizdF5D9hLlWsCMeuc83vNBDwg2", "dev_p5SY3xfC.", "removed", "dev_3RT5762R0OEl"], ["s1:nDNXQvd8OeF_inBN-lqGIgKAXIE45FoHwz3Ebfb29S9MZfizdF5D9hLlWsCMeuc83vNBDwg2", "dev_3RT5762R.", "on", null]], "records": {"wallet": {"dev_3RT5762R.": 1, "dev_CibCIpCE.": 1}}}
+- left and joined again: {"devices": [["s1:n5KsqQXrA5j8nQmueDWRDIBvLg-7NgH-8zP1weOZgJABx3eouQ", "dev_i3CarxQ0.", "removed", null], ["s1:uUfux0aPnTCu9aUr3NRYr97QTaYjpHG-xBejmZZclP6susL0vXk", "dev_CibCIpCE.", "on", null], ["s1:nDNXQvd8OeF_inBN-lqGIgKAXIE45FoHwz3Ebfb29S9MZfizdF5D9hLlWsCMeuc83vNBDwg2", "dev_p5SY3xfC.", "removed", "dev_3RT5762R0OEl"], ["s1:nDNXQvd8OeF_inBN-lqGIgKAXIE45FoHwz3Ebfb29S9MZfizdF5D9hLlWsCMeuc83vNBDwg2", "dev_3RT5762R.", "on", null]], "records": {"wallet": {"dev_3RT5762R.": 1, "dev_CibCIpCE.": 1}}}
+2 problems
 ```
