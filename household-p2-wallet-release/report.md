@@ -4,7 +4,6 @@
 
 - Nothing happened after tapping **Settings > Plenty Connect > Sync now**
 - Nothing happened after tapping **Settings > Plenty Connect > Encrypted link, On**
-- Nothing happened after tapping **Settings > Your data > Choose what to export > Plenty Wallet backup. For Plenty Wallet on any phone: photos, passes and all (.zip). Can be locked with a password.**
 Screen: normal, 1080x2400
 
 
@@ -139,8 +138,6 @@ Settings > Your data > Choose what to export
 
 - Settings > Your data > Choose what to export: opened a new screen or dialog
 
-- Settings > Your data > Choose what to export > Plenty Wallet backup. For Plenty Wallet on any phone: photos, passes and all (.zip). Can be locked with a password.: **nothing happened**
-
 ![Settings > Your data > Choose what to export > Catima. For Catima: your cards, not passes (.zip)](shots/031-settings-your-data-choose-what-to-export-catima-for-catima-y.png)  
 Settings > Your data > Choose what to export > Catima. For Catima: your cards, not passes (.zip)
 
@@ -207,7 +204,7 @@ Settings > Your data > Choose what to export > About
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:GZXFL57srDQaJEnbRA2DwpfyoTgm3EMZaWqFj8Wnv4_ZxocgjA", "dev_Rg9-3rW4.", "removed", null], ["s1:_Kg3cK7vy9uVcgCOjGGvhkBDXqmSNLbRyhOtK8VxXHo8zrytB2c", "dev_JjmTQAEo.", "on", null], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_6jCWp4jm.", "on", null]], "records": {"wallet": {"dev_6jCWp4jm.": 1, "dev_JjmTQAEo.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:NERBSc-u84BFTuIETzUYxf9Nqe8We8X74H_Qwpjhz9PiZ4L9xQ", "dev_OsNV98XB.", "removed", null], ["s1:O0ig4_IIlL0wJaxFO6KvKkfcdd5Z8ledE9kfpOxagWJCkVj-8H8", "dev_oTuhV2df.", "on", null], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UQEbD-sP.", "on", null]], "records": {"wallet": {"dev_UQEbD-sP.": 1, "dev_oTuhV2df.": 1}}}
 
 ![reinstalled: first open 1](shots/043-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -221,7 +218,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/046-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:GZXFL57srDQaJEnbRA2DwpfyoTgm3EMZaWqFj8Wnv4_ZxocgjA", "dev_Rg9-3rW4.", "removed", null], ["s1:_Kg3cK7vy9uVcgCOjGGvhkBDXqmSNLbRyhOtK8VxXHo8zrytB2c", "dev_JjmTQAEo.", "on", null], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_6jCWp4jm.", "removed", "dev_Qdj0v_m0P9ou"], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_Qdj0v_m0.", "on", null]], "records": {"wallet": {"dev_JjmTQAEo.": 1, "dev_Qdj0v_m0.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:NERBSc-u84BFTuIETzUYxf9Nqe8We8X74H_Qwpjhz9PiZ4L9xQ", "dev_OsNV98XB.", "removed", null], ["s1:O0ig4_IIlL0wJaxFO6KvKkfcdd5Z8ledE9kfpOxagWJCkVj-8H8", "dev_oTuhV2df.", "on", null], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UQEbD-sP.", "removed", "dev_UZ1jiNsFPXaf"], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UZ1jiNsF.", "on", null]], "records": {"wallet": {"dev_UZ1jiNsF.": 1, "dev_oTuhV2df.": 1}}}
 
 ![reinstalled: main screen](shots/047-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -232,7 +229,7 @@ Plenty Connect page
 ![left Plenty Connect](shots/049-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["s1:GZXFL57srDQaJEnbRA2DwpfyoTgm3EMZaWqFj8Wnv4_ZxocgjA", "dev_Rg9-3rW4.", "removed", null], ["s1:_Kg3cK7vy9uVcgCOjGGvhkBDXqmSNLbRyhOtK8VxXHo8zrytB2c", "dev_JjmTQAEo.", "on", null], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_6jCWp4jm.", "removed", "dev_Qdj0v_m0P9ou"], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_Qdj0v_m0.", "on", null]], "records": {"wallet": {"dev_JjmTQAEo.": 1, "dev_Qdj0v_m0.": 1}}}
+- left and joined again: {"devices": [["s1:NERBSc-u84BFTuIETzUYxf9Nqe8We8X74H_Qwpjhz9PiZ4L9xQ", "dev_OsNV98XB.", "removed", null], ["s1:O0ig4_IIlL0wJaxFO6KvKkfcdd5Z8ledE9kfpOxagWJCkVj-8H8", "dev_oTuhV2df.", "on", null], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UQEbD-sP.", "removed", "dev_UZ1jiNsFPXaf"], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UZ1jiNsF.", "on", null]], "records": {"wallet": {"dev_UZ1jiNsF.": 1, "dev_oTuhV2df.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -250,5 +247,5 @@ left Plenty Connect
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.20.0 on port 8787, data in /tmp/household-eolL2t
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-ACUwEx
 ```

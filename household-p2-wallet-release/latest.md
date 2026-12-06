@@ -1,15 +1,16 @@
 # household-p2-wallet-release: success
 
-- commit: e3d4988813b21fafae9c8df30fa1c2cf9d8e32dc
+- commit: 43fae34b5054bf702051c865544ddedc57c4901e
 - ref: p2-wallet
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47591683901
-- time: 2026-12-06T01:32:16Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47594960493
+- time: 2026-12-06T02:16:26Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:148:28 'static field PROTOCOL_JABBER: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:171:66 'static fun getBitmap(p0: ContentResolver!, p1: Uri!): Bitmap!' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:40 'val adapterPosition: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/interfaces/ItemMoveCallback.kt:23:64 'val adapterPosition: Int' is deprecated. Deprecated in Java.
@@ -62,13 +63,13 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connec
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796519710090.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1796522363338.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -109,7 +110,6 @@ Screen: normal, 1080x2400
 - Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
 - Settings > Your data: opened a new screen or dialog
 - Settings > Your data > Choose what to export: opened a new screen or dialog
-- Settings > Your data > Choose what to export > Plenty Wallet backup. For Plenty Wallet on any phone: photos, passes and all (.zip). Can be locked with a password.: **nothing happened**
 - Settings > Your data > Choose what to export > Catima. For Catima: your cards, not passes (.zip): opened a new screen or dialog
 - Settings > Your data > Choose what to export > Showing a card: opened a new screen or dialog
 - Settings > Your data > Choose what to export > Groups: opened a new screen or dialog
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:GZXFL57srDQaJEnbRA2DwpfyoTgm3EMZaWqFj8Wnv4_ZxocgjA", "dev_Rg9-3rW4.", "removed", null], ["s1:_Kg3cK7vy9uVcgCOjGGvhkBDXqmSNLbRyhOtK8VxXHo8zrytB2c", "dev_JjmTQAEo.", "on", null], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_6jCWp4jm.", "on", null]], "records": {"wallet": {"dev_6jCWp4jm.": 1, "dev_JjmTQAEo.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:GZXFL57srDQaJEnbRA2DwpfyoTgm3EMZaWqFj8Wnv4_ZxocgjA", "dev_Rg9-3rW4.", "removed", null], ["s1:_Kg3cK7vy9uVcgCOjGGvhkBDXqmSNLbRyhOtK8VxXHo8zrytB2c", "dev_JjmTQAEo.", "on", null], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_6jCWp4jm.", "removed", "dev_Qdj0v_m0P9ou"], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_Qdj0v_m0.", "on", null]], "records": {"wallet": {"dev_JjmTQAEo.": 1, "dev_Qdj0v_m0.": 1}}}
-- left and joined again: {"devices": [["s1:GZXFL57srDQaJEnbRA2DwpfyoTgm3EMZaWqFj8Wnv4_ZxocgjA", "dev_Rg9-3rW4.", "removed", null], ["s1:_Kg3cK7vy9uVcgCOjGGvhkBDXqmSNLbRyhOtK8VxXHo8zrytB2c", "dev_JjmTQAEo.", "on", null], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_6jCWp4jm.", "removed", "dev_Qdj0v_m0P9ou"], ["s1:vc0GsA210VeyCRS3TI458DmfIQ_1MJZcrtn8knDgZBjItRrpbyI2tmygo7Qiai33OX3QJuc7", "dev_Qdj0v_m0.", "on", null]], "records": {"wallet": {"dev_JjmTQAEo.": 1, "dev_Qdj0v_m0.": 1}}}
-3 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:NERBSc-u84BFTuIETzUYxf9Nqe8We8X74H_Qwpjhz9PiZ4L9xQ", "dev_OsNV98XB.", "removed", null], ["s1:O0ig4_IIlL0wJaxFO6KvKkfcdd5Z8ledE9kfpOxagWJCkVj-8H8", "dev_oTuhV2df.", "on", null], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UQEbD-sP.", "on", null]], "records": {"wallet": {"dev_UQEbD-sP.": 1, "dev_oTuhV2df.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:NERBSc-u84BFTuIETzUYxf9Nqe8We8X74H_Qwpjhz9PiZ4L9xQ", "dev_OsNV98XB.", "removed", null], ["s1:O0ig4_IIlL0wJaxFO6KvKkfcdd5Z8ledE9kfpOxagWJCkVj-8H8", "dev_oTuhV2df.", "on", null], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UQEbD-sP.", "removed", "dev_UZ1jiNsFPXaf"], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UZ1jiNsF.", "on", null]], "records": {"wallet": {"dev_UZ1jiNsF.": 1, "dev_oTuhV2df.": 1}}}
+- left and joined again: {"devices": [["s1:NERBSc-u84BFTuIETzUYxf9Nqe8We8X74H_Qwpjhz9PiZ4L9xQ", "dev_OsNV98XB.", "removed", null], ["s1:O0ig4_IIlL0wJaxFO6KvKkfcdd5Z8ledE9kfpOxagWJCkVj-8H8", "dev_oTuhV2df.", "on", null], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UQEbD-sP.", "removed", "dev_UZ1jiNsFPXaf"], ["s1:qYhKNzZY0KeJuK-VXIT8jAEqJQDuRs4Ql5DGldqMKs0L7B-wp3VDnNmxZ3nf9t_10uQVcmOl", "dev_UZ1jiNsF.", "on", null]], "records": {"wallet": {"dev_UZ1jiNsF.": 1, "dev_oTuhV2df.": 1}}}
+2 problems
 ```
