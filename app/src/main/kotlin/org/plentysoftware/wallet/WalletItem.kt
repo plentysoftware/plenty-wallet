@@ -72,7 +72,11 @@ data class WalletItem(
     /** The balance as a number, or null when there isn't one (or it isn't a number). */
     val balanceValue get() = Balance.parse(balance)
 
-    /** What Plenty Connect keeps (the files are named by their hashes). */
+    /**
+     * What Plenty Connect keeps (the files are named by their hashes). A date that's been taken off is sent as null:
+     * Plenty Connect 0.20.0 keeps a field a record leaves out (so an older phone can't wipe it), so leaving it out
+     * would bring the old date back.
+     */
     fun serverData(): JsonObject = buildJsonObject {
         put("kind", kind)
         put("name", name)
@@ -84,14 +88,14 @@ data class WalletItem(
         put("note", note)
         put("balance", balance)
         put("unit", unit)
-        from?.let { put("from", it) }
-        expiry?.let { put("expiry", it) }
+        put("from", from)
+        put("expiry", expiry)
         put("starred", starred)
         put("archived", archived)
         put("front", frontHash)
         put("back", backHash)
         put("pass", passHash)
-        whenAt?.let { put("when", it) }
+        put("when", whenAt)
         put("where", where)
         put("made", made)
     }

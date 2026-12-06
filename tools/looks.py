@@ -335,7 +335,7 @@ def where_am_i(what):
 
 
 def export_pick(name):
-    """Settings › Your data › Export a selection: the picker, then with Catima chosen (passes greyed)."""
+    """Settings › Your data › Choose what to export: Wallet's own picker, then with Catima chosen (passes greyed)."""
     gear = find("Settings")
     if gear is None:
         problems.append(f"{name}: couldn't find Settings")
@@ -352,20 +352,20 @@ def export_pick(name):
         back()
         return
     tap(n)
-    pick = find("Export a selection")
+    pick = find("Choose what to export")
     if pick is None:
-        problems.append(f"{name}: couldn't find **Export a selection**")
+        problems.append(f"{name}: couldn't find **Choose what to export**")
     else:
         tap(pick)
         time.sleep(1)
-        shot(f"{name}: Export a selection")
-        check_layout(f"{name}, Export a selection")
+        shot(f"{name}: Choose what to export")
+        check_layout(f"{name}, Choose what to export")
         catima = find("Catima")
         if catima is not None:
             tap(catima)
             shell("input swipe 500 1500 500 600 300")
             time.sleep(1)
-            shot(f"{name}: Export a selection, Catima")
+            shot(f"{name}: Choose what to export, Catima")
         back()
     back()
     back()

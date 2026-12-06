@@ -30,6 +30,18 @@ object WalletSync {
     private const val EVERY = 60 * 1000L
     private val running = AtomicBoolean(false)
 
+    /** Something changed here: a short sync soon, on Plenty Connect and with your other phone or folder. */
+    fun soon(context: Context) {
+        try {
+            org.plentysoftware.connect.ConnectSync.soon(context)
+        } catch (_: Exception) {
+        }
+        try {
+            org.plentysoftware.sync.PlentySync.soon(context)
+        } catch (_: Exception) {
+        }
+    }
+
     fun maybeSync(context: Context, force: Boolean = false, done: ((String?) -> Unit)? = null) {
         val app = context.applicationContext
         val client = Connect.client(app)
@@ -39,9 +51,9 @@ object WalletSync {
         }
         ensureBackgroundThread {
             val problem = try {
-                if (Connect.sends(app, WALLET)) syncOnce(app)
+                val refused = if (Connect.sends(app, WALLET)) syncOnce(app) else null
                 Connect.setLastSync(app, System.currentTimeMillis())
-                null
+                refused
             } catch (e: Exception) {
                 e.message ?: e.javaClass.simpleName
             } finally {
@@ -54,7 +66,8 @@ object WalletSync {
 
     private fun mime(what: String) = if (what == "pass") "application/vnd.apple.pkpass" else "image/jpeg"
 
-    private fun syncOnce(context: Context) {
+    /** One sync. Returns a card the server turned down, in plain words (the rest still went), or null. */
+    private fun syncOnce(context: Context): String? {
         val client = Connect.client(context)
         val store = WalletStore.get(context)
         // 0. your own cards from an old install or an old phone, taken over (before anything is sent). If it can't be
@@ -81,7 +94,7 @@ object WalletSync {
             if (front != null || back != null || pass != null) store.setHashes(i.id, front, back, pass)
         }
         // 2. the cards
-        sendCards(context, client, store)
+        var problem = sendCards(context, client, store)
         // 3. from your other phones and the household
         val me = client.personId
         ConnectPull(context, client, "wallet").pull(listOf(WALLET)) { changes ->
@@ -102,11 +115,27 @@ object WalletSync {
             }
         }
         // an ID card that came down in this sync, now complete: off the server straight away (not a minute later)
-        if (store.sweepIdsPhoneOnly()) sendCards(context, client, store)
+        if (store.sweepIdsPhoneOnly()) problem = sendCards(context, client, store) ?: problem
+        return problem
     }
 
-    /** Your changes up to the server. Cards kept on this phone only never go up (one that was up before is taken off). */
-    private fun sendCards(context: Context, client: org.plentysoftware.connect.ConnectClient, store: WalletStore) {
+    /** What the server says when it turns a card down (Plenty Connect 0.20.0 and later), in plain words. */
+    fun refusal(context: Context, code: String?): String? = when (code) {
+        null, "" -> null
+        "too-big" -> context.getString(R.string.w_sync_too_big)
+        "full" -> context.getString(R.string.w_sync_full)
+        "private-only" -> context.getString(R.string.w_sync_private_only)
+        "taken" -> context.getString(R.string.w_sync_taken)
+        "conflict", "not-allowed", "forbidden" -> null
+        else -> context.getString(R.string.w_sync_refused)
+    }
+
+    /**
+     * Your changes up to the server. Cards kept on this phone only never go up (one that was up before is taken off).
+     * Returns why a card of yours was turned down, if one was (it stays waiting, and is tried again next time).
+     */
+    private fun sendCards(context: Context, client: org.plentysoftware.connect.ConnectClient, store: WalletStore): String? {
+        var problem: String? = null
         store.allRaw().filter { it.dirty && !(it.local && it.rev == 0L) }.chunked(200).forEach { batch ->
             val body = buildJsonObject {
                 put("lastWins", true)
@@ -130,9 +159,12 @@ object WalletSync {
                 else if (!i.isMine) {
                     store.refused(i.id)
                     ConnectPull(context, client, "wallet").reset()
+                } else if (problem == null) {
+                    problem = refusal(context, o["error"]?.jsonPrimitive?.contentOrNull)
                 }
             }
         }
+        return problem
     }
 
     fun forget(context: Context) {
@@ -204,16 +236,72 @@ object WalletData : PlentyDataSource {
     @Volatile
     var only: Set<String>? = null
 
+    /**
+     * The cards an export takes: all of yours, or just [pick]. With Keep ID cards on this phone only, an ID card goes
+     * only when it was ticked by hand (it's in [pick]): never in Export everything or Move to a new phone.
+     */
+    fun exported(context: Context, pick: Set<String>?): List<WalletItem> {
+        val idsStay = WalletPrefs(context).idsPhoneOnly
+        return WalletStore.get(context).all().filter { it.isMine && (pick == null || it.id in pick) && !(it.isId && idsStay && pick == null) }
+    }
+
     override fun export(context: Context): PlentyExport {
-        val pick = only
-        val mine = WalletStore.get(context).all().filter { it.isMine && (pick == null || it.id in pick) }
+        val mine = exported(context, only)
         return PlentyExport("plenty-wallet-" + SimpleDateFormat("yyyy-MM-dd-HHmm", Locale.US).format(Date()) + ".zip", "application/zip",
             WalletBackup.write(outgoing(context, mine)))
+    }
+
+    override fun partLine(context: Context, part: String): String? {
+        val n = exported(context, null).size
+        return context.resources.getQuantityString(R.plurals.w_n_cards, n, n)
+    }
+
+    /** Choose what to export opens Wallet's own picker (the file type, each card, settings, Plenty Connect details). */
+    override fun pickExport(activity: android.app.Activity): Boolean {
+        activity.startActivity(android.content.Intent(activity, ExportPickActivity::class.java))
+        return true
     }
 
     override fun import(context: Context, bytes: ByteArray, name: String?): String {
         val added = WalletImport.read(context, bytes, name, null, null).let { WalletStore.get(context).addAll(it) }
         WalletSync.maybeSync(context, force = true)
+        return context.resources.getQuantityString(R.plurals.w_imported, added, added)
+    }
+
+    /** What starts a card sent with Send once (the rest is the card as Plenty Wallet's own file, in base64). */
+    const val SEND_PREFIX = "PLENTYWALLET1:"
+
+    /**
+     * A card for Send once: the card, its photos and pass, as Plenty Wallet's own file inside the QR code (or over
+     * Wi-Fi, when it's too big for one). Never an ID card. Who it's shared with on your server doesn't go.
+     */
+    fun sendText(context: Context, i: WalletItem): String {
+        require(!i.isId)
+        val clean = i.copy(share = "private", local = false, used = 0, uses = 0)
+        val zip = WalletBackup.write(outgoing(context, listOf(clean)))
+        return SEND_PREFIX + android.util.Base64.encodeToString(zip, android.util.Base64.NO_WRAP)
+    }
+
+    /** The words "Send another way" shares: the card's name and number (never an ID card's). */
+    fun plainText(i: WalletItem): String = listOf(i.name, i.caption.takeIf { !i.isId }).filterNotNull().filter { it.isNotEmpty() }.joinToString("\n")
+
+    /** A card sent with Send once from another phone (scanned on Move to a new phone > Receive). ID cards are refused. */
+    override fun importText(context: Context, text: String): String? {
+        val t = text.trim()
+        if (!t.startsWith(SEND_PREFIX)) {
+            // a plain card number someone sent: a new card with it, to name and save
+            return null
+        }
+        val bytes = try {
+            android.util.Base64.decode(t.removePrefix(SEND_PREFIX), android.util.Base64.NO_WRAP)
+        } catch (_: Exception) {
+            return null
+        }
+        if (bytes.size > org.plentysoftware.share.PlentyFiles.MAX_BYTES) return null
+        val incoming = WalletImport.read(context, bytes, "card.zip", "application/zip", null).filter { !it.item.isId }
+            .map { Incoming(it.item.copy(share = "private", local = false, owner = ""), it.front, it.back, it.pass) }
+        val added = WalletStore.get(context).addAll(incoming)
+        WalletSync.soon(context)
         return context.resources.getQuantityString(R.plurals.w_imported, added, added)
     }
 }
@@ -222,11 +310,22 @@ class WalletApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = WalletData
+        // Wallet's own settings go in settings files, Move to a new phone and Choose what to export, and Reset puts them back
+        org.plentysoftware.settings.PlentySettingsFile.addFile(WalletPrefs.FILE)
+        // what Wallet asks Android for, in its own words (Settings > Permissions)
+        org.plentysoftware.settings.PlentyPermissions.why = mapOf(
+            org.plentysoftware.settings.PlentyPermissions.CAMERA to getString(R.string.w_perm_camera_why),
+            org.plentysoftware.settings.PlentyPermissions.NOTIFICATIONS to getString(R.string.w_perm_notifications_why),
+        )
+        // the widget, the Quick Settings tile and the shortcuts, under Make it yours
+        org.plentysoftware.settings.SharedPages.makeItYoursExtras = { c -> WalletWidgets.sections(c) }
         org.plentysoftware.bin.PlentyBin.restorers[WalletStore.BIN] = { c, e -> WalletStore.get(c).restoreFromBin(e.data) }
         ensureBackgroundThread { WalletStore.get(this).tidyBin() }
         org.plentysoftware.connect.ConnectSync.register(this) { c, force, done -> WalletSync.maybeSync(c, force, done) }
         org.plentysoftware.connect.Connect.onLeft = { c -> WalletSync.forget(c) }
         org.plentysoftware.welcome.PlentyWelcome.connectKinds = listOf(WalletSync.WALLET to getString(R.string.w_sync_kind))
+        // Other ways to sync: your other phone (QR-paired, over Wi-Fi) and a folder, cards and passes with their files
+        org.plentysoftware.sync.PlentySync.register(this, WalletSyncSource)
         WalletWork.schedule(this)
         // a pass added, changed or moved: its on-the-day reminder is set for the right time
         WalletStore.get(this).onChange { ensureBackgroundThread { PassAlarms.schedule(this) } }

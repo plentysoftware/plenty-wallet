@@ -52,10 +52,13 @@ abstract class WalletBaseActivity : BaseSimpleActivity() {
         val bg = if (on) bar else soft
         setTextColor(if (on) PlentyTheme.onColor(bg) else softInk)
         background = ripple(bg, 18)
-        minHeight = dp(40)
+        minHeight = dp(48)
         setPadding(dp(16), 0, dp(16), 0)
         isClickable = true
         contentDescription = label
+        // screen readers say which one is picked
+        isSelected = on
+        if (on) androidx.core.view.ViewCompat.setStateDescription(this, getString(org.fossify.commons.R.string.plenty_selected))
         setOnClickListener { onClick() }
     }
 
@@ -194,15 +197,15 @@ object CardFace {
         }
     }
 
-    /** "Today 7:05 pm", "Tomorrow 7:05 am", "Fri 5 Dec, 7:05 am". */
+    /** "Today 7:05 pm", "Tomorrow 7:05 am", "Fri 5 Dec, 7:05 am" (12- or 24-hour as set in Format). */
     fun whenText(context: Context, at: Long): String {
-        val time = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(at))
+        val time = WalletFormat.time(context, at)
         val days = dayDiff(at)
         return when (days) {
             0 -> context.getString(R.string.w_today_at, time)
             1 -> context.getString(R.string.w_tomorrow_at, time)
             else -> android.text.format.DateUtils.formatDateTime(context, at, android.text.format.DateUtils.FORMAT_SHOW_DATE or android.text.format.DateUtils.FORMAT_SHOW_WEEKDAY or
-                android.text.format.DateUtils.FORMAT_ABBREV_ALL or android.text.format.DateUtils.FORMAT_SHOW_TIME)
+                android.text.format.DateUtils.FORMAT_ABBREV_ALL) + ", " + time
         }
     }
 
@@ -212,7 +215,26 @@ object CardFace {
         return java.time.temporal.ChronoUnit.DAYS.between(java.time.LocalDate.now(zone), then).toInt()
     }
 
-    fun date(context: Context, at: Long): String = android.text.format.DateFormat.getMediumDateFormat(context).format(java.util.Date(at))
+    fun date(context: Context, at: Long): String = WalletFormat.date(context, at)
+}
+
+/** Dates, times and money the way Settings > Format says (each defaults from the region, and can be changed there). */
+object WalletFormat {
+    fun date(context: Context, at: Long): String = try {
+        java.text.SimpleDateFormat(org.plentysoftware.theme.PlentyRegion.dateFormat(context), java.util.Locale.getDefault()).format(java.util.Date(at))
+    } catch (_: Exception) {
+        android.text.format.DateFormat.getMediumDateFormat(context).format(java.util.Date(at))
+    }
+
+    fun time(context: Context, at: Long): String =
+        java.text.SimpleDateFormat(if (org.plentysoftware.theme.PlentyRegion.use24Hour(context)) "HH:mm" else "h:mm a", java.util.Locale.getDefault()).format(java.util.Date(at))
+
+    /** A whole amount in the money chosen in Format ("$10"). */
+    fun money(context: Context, amount: Int): String =
+        java.text.NumberFormat.getCurrencyInstance().apply { currency = org.plentysoftware.theme.PlentyRegion.currency(context); maximumFractionDigits = 0 }.format(amount)
+
+    /** The money a new gift card's balance is in: the one chosen in Format, or the region's. */
+    fun currencyCode(context: Context): String = org.plentysoftware.theme.PlentyRegion.currencyCode(context)
 }
 
 /** Opening a card's screen, and the home-screen shortcuts to your most used cards. */

@@ -285,6 +285,52 @@ class WalletStore private constructor(context: Context) {
     }
 
     /**
+     * A photo or pass that came from your other phone (or a sync folder), for every card of yours still waiting for
+     * the file with this [hash] in that place. Its hash is cleared so Plenty Connect gets a copy too at the next sync.
+     * True if a card took it.
+     */
+    fun syncedFile(hash: String, bytes: ByteArray): Boolean {
+        val waiting = synchronized(this) {
+            items.values.filter { !it.deleted }.flatMap { i ->
+                listOfNotNull(
+                    "front".takeIf { i.front.isEmpty() && i.frontHash == hash },
+                    "back".takeIf { i.back.isEmpty() && i.backHash == hash },
+                    "pass".takeIf { i.pass.isEmpty() && i.passHash == hash },
+                ).map { i.id to it }
+            }
+        }
+        if (waiting.isEmpty()) return false
+        waiting.forEach { (id, what) ->
+            val name = saveFile(id, what, bytes)
+            synchronized(this) {
+                val i = items[id] ?: return@synchronized
+                items[id] = when (what) {
+                    "front" -> i.copy(front = name, frontHash = "", dirty = true)
+                    "back" -> i.copy(back = name, backHash = "", dirty = true)
+                    else -> i.copy(pass = name, passHash = "", dirty = true)
+                }
+            }
+        }
+        save()
+        return true
+    }
+
+    /** The SHA-256 of a file of a card (base64url, the name Plenty Connect gives a file), worked out once per file. */
+    fun contentHash(name: String): String? {
+        if (name.isEmpty()) return null
+        hashes[name]?.let { return it }
+        val f = file(name) ?: return null
+        return try {
+            org.plentysoftware.sync.FileRef.hashOf(f).also { hashes[name] = it }
+        } catch (_: Exception) {
+            null
+        }
+    }
+
+    /** File names never change what's in them (a new photo or pass gets a new name), so a file's hash can be kept. */
+    private val hashes = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    /**
      * Keep ID cards on this phone only, turned on or off. On: every ID card of yours becomes "on this phone only", so
      * the next sync takes its copy (and its photos) off the server and nothing about it is sent again. Off: the ones
      * the setting made phone-only go back to your account (sent again, photos and all); one you'd set to this phone
@@ -386,7 +432,12 @@ class WalletStore private constructor(context: Context) {
 
 /** Plenty Wallet's own settings. */
 class WalletPrefs(context: Context) {
-    private val p = context.getSharedPreferences("plenty_wallet", Context.MODE_PRIVATE)
+    private val p = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+
+    companion object {
+        /** The settings file (also in settings files and Move to a new phone: see PlentySettingsFile.addFile). */
+        const val FILE = "plenty_wallet"
+    }
 
     var brightness: Boolean
         get() = p.getBoolean("brightness", true)

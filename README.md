@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/plentysoftware/plenty-wallet/releases"><img alt="Testing version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-wallet?include_prereleases&label=testing&color=ffcd00"></a>
+  <a href="https://github.com/plentysoftware/plenty-wallet/releases"><img alt="Beta version" src="https://img.shields.io/github/v/release/plentysoftware/plenty-wallet?include_prereleases&label=beta&color=ffcd00"></a>
   <img alt="Android 8.0 or newer" src="https://img.shields.io/badge/Android-8.0%2B-0B6E4F">
   <img alt="Licence: GPL-3.0" src="https://img.shields.io/badge/licence-GPL--3.0-0F1F3A">
   <img alt="No account, no ads, no tracking" src="https://img.shields.io/badge/no%20account%20·%20no%20ads%20·%20no%20tracking-grey">
@@ -42,7 +42,7 @@
 
 Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one place, ready to scan at the till or the gate. It opens Apple Wallet passes (.pkpass) for flights, games and events, keeps ID cards locked behind your fingerprint, and can save everything to your own Plenty Connect server.
 
-> **Testing.** Plenty Wallet is in testing (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(testing)" may not have been tried on a phone yet.
+> **Beta.** Plenty Wallet is in beta (versions 0.x; the badge above shows the newest). It works, but expect rough edges, and back up anything important. Releases marked "(beta)" may not have been tried on a phone yet.
 
 ## What it does
 
@@ -50,11 +50,13 @@ Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one p
 - **Every barcode**: QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.
 - **Passes**: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them (on any connection), and a reminder on the day: 3 hours before a flight, 2 hours before anything else.
 - **Gift cards**: Say how much is on it when you add it. **Update balance** takes what's left or what you spent, and works out the other. Reminders when it's low or about to run out with money on it, if you turn them on.
-- **Add to calendar**: A pass's day and time, or the day a card runs out, into any calendar app on your phone (Plenty Calendar puts it on your Plenty Connect calendar).
+- **Add to calendar**: A pass's day and time, or the day a card runs out. With Plenty Connect it goes straight onto your own calendar on your server (a card running out gets a reminder two weeks before); without it, into any calendar app on your phone. Never a card's number or barcode.
 - **Quick Settings tile**: Swipe down, tap Wallet, and the card you need opens: a pass on the day, otherwise your starred card.
 - **ID cards**: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.
-- **Move in, move out**: Imports Catima, FossWallet and PassAndroid backups, spreadsheets, PDF tickets and pictures of barcodes; **Export a selection** lets you tick exactly which cards go to Plenty Wallet's own file, Catima, .pkpass or .csv.
+- **Move in, move out**: Imports Catima, FossWallet and PassAndroid backups, spreadsheets, PDF tickets and pictures of barcodes; **Choose what to export** lets you tick exactly which cards go to Plenty Wallet's own file, Catima, .pkpass or .csv.
 - **Plenty Connect**: Your cards on your household server, each shared with the household or just some people if you like. ID cards are never shared.
+- **Share with someone**: send a card or pass to a phone nearby with a QR code (photos and pass included, straight from phone to phone), or through any app. Never an ID card.
+- **Sync with your other phone**: no server needed. Pair two phones once with a QR code and your cards and passes (with their photos) stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Plenty Connect › Other ways to sync). ID cards kept on this phone only stay out of it.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
@@ -135,7 +137,7 @@ Yes, passes (.pkpass) from airlines and venues update their gate, seat and time 
 <details>
 <summary><b>How do I move my cards out?</b></summary>
 
-Settings › Your data › **Export a selection**: choose the file (Plenty Wallet's own, Catima, Apple Wallet passes or a spreadsheet) and tick the cards. **Export everything** makes one file with photos, passes and settings.
+Settings › Your data › **Choose what to export**: choose the file (Plenty Wallet's own, Catima, Apple Wallet passes or a spreadsheet) and tick the cards. **Move to a new phone** takes everything, photos, passes and settings included. With **Keep ID cards on this phone only** on, ID cards only go when you tick them yourself (it asks for your fingerprint).
 
 </details>
 
@@ -174,9 +176,9 @@ If you installed from the [Plenty F-Droid repo](https://apps.plentysoftware.org/
 </details>
 
 <details>
-<summary><b>Why is it called "testing"?</b></summary>
+<summary><b>Why is it called "beta"?</b></summary>
 
-Versions starting with 0 (like 0.9.0) are testing releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
+Versions starting with 0 (like 0.20.0) are beta releases: they work, and people use them every day, but expect the odd rough edge and keep a backup of anything important. Version 1.0 means the app is finished and checked on real phones.
 
 </details>
 
@@ -206,7 +208,7 @@ On your phone. It only leaves when you send it: to your own Plenty Connect serve
 <details>
 <summary><b>How do I back up?</b></summary>
 
-Open **Settings › Backups and moving**. **Export everything** saves one file with all your data, settings and look, locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
+Open **Settings › Your data**. **Choose what to export** saves one file with all your data, settings and look (or just the parts you tick), locked with a password if you like: keep it somewhere safe, like a USB stick or a cloud folder. Some apps (Notes, To Do and others) also make automatic backups to a folder you pick. With Plenty Connect, your things are on your server too, and the server backs itself up every night.
 
 </details>
 
@@ -215,14 +217,14 @@ Open **Settings › Backups and moving**. **Export everything** saves one file w
 
 **With Plenty Connect:** install the apps on the new phone and join (scan the QR code in the Plenty Connect app and tap **Join all my apps**, or answer **Use Plenty Connect?** when an app starts for the first time). Everything of yours comes straight down.
 
-**Without a server:** on the old phone, open **Settings › Backups and moving › Move your data › Send to a phone nearby**. On the new phone, open the same app, then **Move your data › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
+**Without a server:** on the old phone, open **Settings › Your data › Move to a new phone › Send to a phone nearby**. On the new phone, open the same app, then **Move to a new phone › Scan another phone's code**. Both phones need the same Wi-Fi (or one phone's hotspot). It's encrypted and goes straight from phone to phone. Or save a file on the old phone and bring it in on the new one.
 
 </details>
 
 <details>
 <summary><b>Does bringing something in replace what I have?</b></summary>
 
-No. Bringing things in always adds: anything with the same name is kept twice rather than written over, and nothing you have is removed. With **Export everything**, you tick exactly what comes back.
+No. Bringing things in always adds: anything with the same name is kept twice rather than written over, and nothing you have is removed. With **Choose what to import**, you tick exactly what comes back.
 
 </details>
 
@@ -296,14 +298,14 @@ Open **Settings › Privacy and security › App lock** and choose fingerprint o
 <details>
 <summary><b>Every app's settings are in the same order</b></summary>
 
-On purpose: **Search settings**, then the app's own settings, **Make it yours** (colours, dark mode, text size), **Notifications**, **Plenty Connect**, **Backups and moving**, **Privacy and security**, and **Help and About**.
+On purpose: **Plenty Connect** (and **Other ways to sync**), **Your data**, **Backups** and **Recycle bin**, then the app's own settings, **Notifications**, **Permissions**, **Make it yours** (widgets too), **Accessibility**, **Language and region**, **Format**, **Privacy and security**, and **Help**, **Send feedback** and **About**.
 
 </details>
 
 <details>
 <summary><b>Can I copy my look and settings to another app or phone?</b></summary>
 
-Yes: **Settings › Backups and moving › Save my settings to a file**, then bring the file in on the other phone. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset settings** puts every setting back without touching your data or app lock.
+Yes: **Settings › Your data › Choose what to export**, tick only **Settings**, then bring the file in on the other phone with **Choose what to import**. It holds settings only (colours, layout, accessibility), never your data or anything secret. **Reset all settings** (Your data › On this phone) puts every setting back without touching your data or app lock.
 
 </details>
 
@@ -359,7 +361,7 @@ And the libraries in every Plenty app (Android Jetpack, Material Components, Gli
 
 ## Privacy
 
-No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one.
+No ads, no account, no analytics, no tracking. Your data stays on your phone, and on your own Plenty Connect server if you join one. Plenty Wallet only ever connects to: your Plenty Connect server (if you join one), your other phone on your own Wi-Fi (if you pair them), a pass's issuer when it checks for a new gate or time (over https only; you can turn this off in Settings › Pass updates), and a phone nearby you send a card to. ID cards are never shared, and with **Keep ID cards on this phone only** they never leave this phone unless you export them yourself.
 
 ## Part of Plenty Apps
 

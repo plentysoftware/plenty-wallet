@@ -31,7 +31,21 @@ can check it against the code.
 - Your Plenty Connect server can read the household's data (that's how its web page shows it). It's encrypted on
   the server's disk, so a copied disk or backup can't be read without its key. See plenty-connect's SECURITY.md.
 
-Home Assistant tokens are kept only in the app's private storage and never go into settings files.
+## Plenty Wallet in particular
+
+- **ID cards** ask for your fingerprint, face or PIN before they show, change or leave the app; they're kept out of
+  screenshots and the recent-apps preview (their photos too), out of shortcuts, the widget and the Quick Settings
+  tile, and are never shared with anyone (not on the server, not with Send to a phone nearby). With **Keep ID cards
+  on this phone only** they're also left out of Plenty Connect, phone-to-phone sync, folder sync, Export everything
+  and Move to a new phone: they only leave when you tick them yourself in Choose what to export, after your
+  fingerprint.
+- **Pass updates** go only to the address inside the pass, over https (a redirect to plain http is refused), and
+  only the pass's own sign-in is sent.
+- **Add to calendar** sends a card's name, dates and place, never its number or barcode.
+- **Files for other apps** (Catima, .pkpass, spreadsheets) can't be locked with your backup password: the app says
+  so before it makes one.
+- **Files opened from other apps** are read through Android's file picker or the sending app; Wallet refuses to read
+  its own private files when another app points it at them.
 
 ## Reporting a problem
 

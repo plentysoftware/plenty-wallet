@@ -22,11 +22,14 @@ import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.appcompat.app.AlertDialog
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.PlentyListItem
+import org.plentysoftware.ui.PlentyMenu
+import org.plentysoftware.ui.choose
+import org.plentysoftware.ui.list
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -160,12 +163,12 @@ class CardActivity : WalletBaseActivity() {
         bar.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_arrow_left_vector, getString(org.fossify.commons.R.string.back), fg) { finish() })
         bar.addView(View(this), LinearLayout.LayoutParams(0, 1, 1f))
         bar.addView(PlentyUi.iconButton(this, if (i.starred) R.drawable.w_ic_star else R.drawable.w_ic_star_outline,
-            getString(if (i.starred) R.string.w_unstar else R.string.w_star), fg) { store.put(i.copy(starred = !i.starred)); org.plentysoftware.connect.ConnectSync.soon(this) })
+            getString(if (i.starred) R.string.w_unstar else R.string.w_star), fg) { store.put(i.copy(starred = !i.starred)); WalletSync.soon(this) })
         // a card shared with you to view only can't be changed; a locked ID card asks for your fingerprint first
         if (WalletShare.canEdit(this, i)) bar.addView(PlentyUi.iconButton(this, R.drawable.w_ic_edit, getString(R.string.w_edit), fg) {
             if (locked(i)) IdLock.ask(this, i) { unlocked = true; EditActivity.startEdit(this, i.id) } else EditActivity.startEdit(this, i.id)
         })
-        bar.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.w_more), fg) { CardMenu.show(this, i, unlocked = !locked(i)) })
+        bar.addView(PlentyUi.iconButton(this, org.fossify.commons.R.drawable.ic_three_dots_vector, getString(R.string.w_more), fg) { v -> CardMenu.show(this, i, unlocked = !locked(i), anchor = v) })
         box.addView(bar)
         val title = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(10), dp(8), dp(10), 0) }
         title.addView(CardFace.tile(this, i.copy(colour = colour), 48))
@@ -275,9 +278,11 @@ class CardActivity : WalletBaseActivity() {
                     setTextColor(if (on) dark else PlentyTheme.readableAccent(bar, 0xFFFFFFFF.toInt(), true))
                     background = if (on) PlentyUi.rounded(this@CardActivity, 0xFFFFFFFF.toInt(), 12) else null
                     gravity = Gravity.CENTER
-                    minHeight = dp(40)
+                    minHeight = dp(48)
                     setPadding(dp(16), 0, dp(16), 0)
                     isClickable = true
+                    isSelected = on
+                    if (on) ViewCompat.setStateDescription(this, getString(org.fossify.commons.R.string.plenty_selected))
                     setOnClickListener { side = s; draw() }
                 })
             }
@@ -350,7 +355,7 @@ class CardActivity : WalletBaseActivity() {
             }
             val head = text(getString(R.string.w_pass_back), 1f, textAccent, bold = true).apply {
                 isClickable = true
-                minHeight = dp(44)
+                minHeight = dp(48)
                 gravity = Gravity.CENTER_VERTICAL
                 setOnClickListener {
                     open = !open
@@ -395,20 +400,21 @@ class CardActivity : WalletBaseActivity() {
 
     private fun actions(body: LinearLayout, i: WalletItem) {
         val row = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        row.addView(button(getString(R.string.w_share), R.drawable.w_ic_share, true) { CardMenu.share(this, i) }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        fun weight() = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { if (row.childCount > 0) marginStart = dp(10) }
+        // an ID card is never shared with anyone, in any way
+        if (!i.isId) row.addView(button(getString(R.string.w_share), R.drawable.w_ic_share, true) { CardMenu.share(this, i) }, weight())
         val joined = org.plentysoftware.connect.Connect.client(this).isJoined
         if (i.isMine && !i.isId) {
             row.addView(button(getString(if (i.shared) R.string.w_household_on else R.string.w_household_off), R.drawable.w_ic_people, false) {
                 WalletShare.pick(this, i) { share, local ->
                     store.setPlace(i.id, share, local)
-                    org.plentysoftware.connect.ConnectSync.soon(this)
+                    WalletSync.soon(this)
                 }
-            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(10) })
+            }, weight())
         } else if (pass?.canUpdate == true) {
-            row.addView(button(getString(R.string.w_update_pass), R.drawable.w_ic_refresh, false) { updatePass(i) },
-                LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply { marginStart = dp(10) })
+            row.addView(button(getString(R.string.w_update_pass), R.drawable.w_ic_refresh, false) { updatePass(i) }, weight())
         }
-        body.addView(row, lp(top = dp(16)))
+        if (row.childCount > 0) body.addView(row, lp(top = dp(16)))
         if (pass?.canUpdate == true && i.isMine && !i.isId && joined) {
             body.addView(button(getString(R.string.w_update_pass), R.drawable.w_ic_refresh, false) { updatePass(i) }, lp(top = dp(10)))
         }
@@ -430,7 +436,7 @@ class CardActivity : WalletBaseActivity() {
         BalanceDialog.show(this, i) { v ->
             val now = store.get(i.id) ?: return@show
             store.put(now.copy(balance = v, unit = now.unit.ifEmpty { if (i.isMoney) i.unit else "" }))
-            org.plentysoftware.connect.ConnectSync.soon(this)
+            WalletSync.soon(this)
         }
     }
 
@@ -444,7 +450,7 @@ class CardActivity : WalletBaseActivity() {
                     PassUpdates.Outcome.SAME -> R.string.w_pass_same
                     PassUpdates.Outcome.CANT -> R.string.w_pass_cant_update
                 })
-                if (r == PassUpdates.Outcome.UPDATED) org.plentysoftware.connect.ConnectSync.soon(this)
+                if (r == PassUpdates.Outcome.UPDATED) WalletSync.soon(this)
             }
         }
     }
@@ -463,9 +469,12 @@ class CardActivity : WalletBaseActivity() {
 object IdLock {
     fun needed(context: Context, i: WalletItem) = i.isId && WalletPrefs(context).lockIds
 
-    /** Asks, then [go]es. Straight to [go] when the card isn't a locked ID card. Returns the prompt, if one showed. */
-    fun ask(a: androidx.fragment.app.FragmentActivity, i: WalletItem, go: () -> Unit): BiometricPrompt? {
-        if (!needed(a, i)) {
+    /**
+     * Asks, then [go]es. Straight to [go] when the card isn't a locked ID card ([always]: any ID card, locked or not:
+     * an ID card leaving the phone while they're kept on this phone only). Returns the prompt, if one showed.
+     */
+    fun ask(a: androidx.fragment.app.FragmentActivity, i: WalletItem, always: Boolean = false, go: () -> Unit): BiometricPrompt? {
+        if (!needed(a, i) && !(always && i.isId)) {
             go()
             return null
         }
@@ -496,80 +505,86 @@ object IdLock {
 
 /** What you can do with a card: from its screen's ⋮, or a long press on it in your wallet. */
 object CardMenu {
-    /** [unlocked]: an ID card already unlocked on its screen (its number can show without asking again). */
-    fun show(a: WalletBaseActivity, i: WalletItem, unlocked: Boolean = false) {
+    /**
+     * [unlocked]: an ID card already unlocked on its screen (its number can show without asking again). [anchor]: the
+     * ⋮ button (the menu opens under it, in the family's menu card); without one (a long press) it opens as a list.
+     */
+    fun show(a: WalletBaseActivity, i: WalletItem, unlocked: Boolean = false, anchor: View? = null) {
         val store = WalletStore.get(a)
-        val options = ArrayList<Pair<String, () -> Unit>>()
-        // what shows or sends an ID card's number asks first, unless it's open already
-        fun guarded(go: () -> Unit): () -> Unit = { if (unlocked) go() else IdLock.ask(a, i, go) }
-        if (WalletShare.canEdit(a, i)) options += a.getString(R.string.w_edit) to guarded({ EditActivity.startEdit(a, i.id) })
-        options += a.getString(if (i.starred) R.string.w_unstar else R.string.w_star) to { store.put(i.copy(starred = !i.starred)); sync(a) }
-        options += a.getString(R.string.w_move_to_group) to { pickGroup(a, i) }
-        options += a.getString(R.string.w_share) to guarded({ share(a, i) })
-        if (!i.isId) options += a.getString(R.string.w_add_to_home) to { if (!Shortcuts.pin(a, i)) a.toast(R.string.w_cant_pin) }
-        if (WalletCalendar.choices(i).isNotEmpty()) options += a.getString(R.string.w_add_to_calendar) to { WalletCalendar.add(a, i) }
-        options += a.getString(if (i.archived) R.string.w_unarchive else R.string.w_archive) to { store.put(i.copy(archived = !i.archived)); sync(a) }
-        options += a.getString(if (i.isMine) R.string.w_delete else R.string.w_remove_shared) to {
+        val items = ArrayList<PlentyListItem>()
+        // what shows an ID card's number asks first, unless it's open already
+        fun guarded(go: () -> Unit): () -> Unit = { if (unlocked) go() else IdLock.ask(a, i, go = go) }
+        fun add(label: Int, icon: Int, danger: Boolean = false, go: () -> Unit) { items += PlentyListItem(a.getString(label), icon = icon, danger = danger, onPick = go) }
+        if (WalletShare.canEdit(a, i)) add(R.string.w_edit, R.drawable.w_ic_edit, go = guarded { EditActivity.startEdit(a, i.id) })
+        add(if (i.starred) R.string.w_unstar else R.string.w_star, if (i.starred) R.drawable.w_ic_star else R.drawable.w_ic_star_outline) { store.put(i.copy(starred = !i.starred)); sync(a) }
+        add(R.string.w_move_to_group, R.drawable.w_ic_folder) { pickGroup(a, i) }
+        // an ID card is never shared, in any way
+        if (!i.isId) add(R.string.w_share, R.drawable.w_ic_share) { share(a, i) }
+        if (!i.isId) add(R.string.w_add_to_home, R.drawable.w_ic_widget) { if (!Shortcuts.pin(a, i)) a.toast(R.string.w_cant_pin) }
+        if (WalletCalendar.choices(i).isNotEmpty()) add(R.string.w_add_to_calendar, R.drawable.w_ic_calendar) { WalletCalendar.add(a, i) }
+        add(if (i.archived) R.string.w_unarchive else R.string.w_archive, R.drawable.w_ic_folder) { store.put(i.copy(archived = !i.archived)); sync(a) }
+        add(if (i.isMine) R.string.w_delete else R.string.w_remove_shared, R.drawable.w_ic_bin, danger = true) {
             PlentyDialogs.show(a, a.getString(R.string.w_delete_title, i.name), a.getString(if (i.isMine) R.string.w_delete_bin else R.string.w_remove_shared_text),
                 a.getString(R.string.w_delete), {
                     store.delete(i.id)
                     sync(a)
                     if (a is CardActivity) a.finish()
                 }, a.getString(android.R.string.cancel))
-            Unit
         }
-        AlertDialog.Builder(a).setTitle(i.name).setItems(options.map { it.first }.toTypedArray()) { _, n -> options[n].second() }.showPlenty(a)
+        if (anchor != null && PlentyMenu.show(anchor, items) != null) return
+        PlentyDialogs.list(a, i.name, null, items)
     }
 
-    private fun sync(a: WalletBaseActivity) = org.plentysoftware.connect.ConnectSync.soon(a)
+    private fun sync(a: WalletBaseActivity) = WalletSync.soon(a)
 
     fun pickGroup(a: WalletBaseActivity, i: WalletItem) {
         val store = WalletStore.get(a)
         val groups = store.groups()
         val names = listOf(a.getString(R.string.w_no_group)) + groups + a.getString(R.string.w_new_group)
-        AlertDialog.Builder(a).setTitle(R.string.w_move_to_group).setItems(names.toTypedArray()) { _, n ->
-            when (n) {
-                0 -> store.put(i.copy(group = ""))
-                names.lastIndex -> newGroup(a) { g -> store.put(i.copy(group = g)); sync(a) }
-                else -> store.put(i.copy(group = groups[n - 1]))
+        val picked = if (i.group.isEmpty()) 0 else groups.indexOf(i.group).let { if (it < 0) -1 else it + 1 }
+        PlentyDialogs.choose(a, a.getString(R.string.w_move_to_group), null, names.mapIndexed { n, name ->
+            PlentyChoice(name, null, false, if (n == names.lastIndex) R.drawable.w_ic_add else null) {
+                when (n) {
+                    0 -> store.put(i.copy(group = ""))
+                    names.lastIndex -> newGroup(a) { g -> store.put(i.copy(group = g)); sync(a) }
+                    else -> store.put(i.copy(group = groups[n - 1]))
+                }
+                sync(a)
             }
-            sync(a)
-        }.showPlenty(a)
+        }, picked = picked)
     }
 
     fun newGroup(a: WalletBaseActivity, done: (String) -> Unit) {
-        val field = android.widget.EditText(a).apply {
-            hint = a.getString(R.string.w_group_name)
-            setSingleLine()
-            setTextColor(a.ink)
-            setHintTextColor(a.muted)
-        }
-        val box = FrameLayout(a).apply { setPadding(a.dp(20), a.dp(8), a.dp(20), 0); addView(field) }
-        AlertDialog.Builder(a).setTitle(R.string.w_new_group).setView(box)
-            .setPositiveButton(R.string.w_save) { _, _ ->
-                val g = field.text.toString().trim().take(30)
-                if (g.isNotEmpty()) {
-                    val prefs = WalletPrefs(a)
-                    if (g !in prefs.groups) prefs.groups = prefs.groups + g
-                    done(g)
-                }
+        PlentyDialogs.ask(a, a.getString(R.string.w_new_group), a.getString(R.string.w_group_name), yes = a.getString(R.string.w_save)) { typed ->
+            val g = typed.trim().take(30)
+            if (g.isNotEmpty()) {
+                val prefs = WalletPrefs(a)
+                if (g !in prefs.groups) prefs.groups = prefs.groups + g
+                done(g)
             }
-            .setNegativeButton(android.R.string.cancel, null).showPlenty(a)
+        }
     }
 
-    /** Sharing a card: its pass file, or a picture of its barcode with the number, or just the words. */
+    /**
+     * Sharing a card with someone (never an ID card): straight to their phone with a QR code (the card, its photos
+     * and pass; over Wi-Fi when it's too big for the code), or through another app: its pass file, a picture of its
+     * barcode with the number, or just the words. Sharing with people on your Plenty Connect server is the card's
+     * Sharing button.
+     */
     fun share(a: WalletBaseActivity, i: WalletItem) {
+        if (i.isId) return
         val store = WalletStore.get(a)
-        val options = ArrayList<Pair<String, () -> Unit>>()
+        val options = ArrayList<PlentyChoice>()
+        options += PlentyChoice(a.getString(R.string.w_send_once), a.getString(R.string.w_send_once_info), false, R.drawable.w_ic_scan) { sendOnce(a, i) }
         store.file(i.pass)?.let { f ->
-            options += a.getString(R.string.w_share_pass) to {
+            options += PlentyChoice(a.getString(R.string.w_share_pass), null, false, R.drawable.w_ic_ticket) {
                 val dir = java.io.File(a.cacheDir, "share").apply { mkdirs(); listFiles()?.forEach { it.delete() } }
                 val copy = java.io.File(dir, safe(i.name) + ".pkpass")
                 f.copyTo(copy, overwrite = true)
                 send(a, copy, "application/vnd.apple.pkpass")
             }
         }
-        if (i.hasBarcode) options += a.getString(R.string.w_share_picture) to {
+        if (i.hasBarcode) options += PlentyChoice(a.getString(R.string.w_share_picture), null, false, R.drawable.w_ic_photo) {
             ensureBackgroundThread {
                 val square = Barcodes.isSquare(i.format)
                 val code = BarcodeImages.draw(i.number, i.format, if (square) 600 else 1000, if (square) 600 else 360) ?: return@ensureBackgroundThread
@@ -586,12 +601,24 @@ object CardMenu {
                 a.runOnUiThread { send(a, f, "image/png") }
             }
         }
-        options += a.getString(R.string.w_share_text) to {
-            val words = listOf(i.name, i.caption.takeIf { !i.isId }, i.note.takeIf { it.isNotBlank() }).filterNotNull().filter { it.isNotEmpty() }.joinToString("\n")
+        options += PlentyChoice(a.getString(R.string.w_share_text), null, false, R.drawable.w_ic_file) {
+            val words = listOf(i.name, i.caption, i.note.takeIf { it.isNotBlank() }).filterNotNull().filter { it.isNotEmpty() }.joinToString("\n")
             a.startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, words), a.getString(R.string.w_share)))
         }
-        if (options.size == 1) options[0].second() else
-            AlertDialog.Builder(a).setTitle(R.string.w_share).setItems(options.map { it.first }.toTypedArray()) { _, n -> options[n].second() }.showPlenty(a)
+        PlentyDialogs.choose(a, a.getString(R.string.w_share), null, options)
+    }
+
+    /** Send once: the card (photos and pass too) to someone nearby, as a QR code their Plenty Wallet scans. */
+    private fun sendOnce(a: WalletBaseActivity, i: WalletItem) {
+        a.toast(R.string.w_preparing)
+        ensureBackgroundThread {
+            val text = try { WalletData.sendText(a, i) } catch (_: Exception) { null }
+            a.runOnUiThread {
+                if (a.isDestroyed) return@runOnUiThread
+                if (text == null) a.toast(R.string.w_cant_save)
+                else org.plentysoftware.share.SendOnce(a, i.name, text, shareText = WalletData.plainText(i))
+            }
+        }
     }
 
     private fun safe(name: String) = name.replace(Regex("[\\\\/:*?\"<>|]"), "_").take(60).ifBlank { "Card" }
@@ -605,9 +632,20 @@ object CardMenu {
 
 /** A card's photo, full screen. */
 class PhotoActivity : WalletBaseActivity() {
+    /** An ID card's photo stays out of screenshots and the recent-apps preview, like the card's own screen. */
+    private var secure = false
+
+    override fun onResume() {
+        super.onResume()
+        // the shared code sets the screenshot setting on every resume: an ID card's photo stays hidden whatever it is
+        if (secure || PlentyTheme.secureScreen(this)) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val f = WalletStore.get(this).file(intent.getStringExtra("file").orEmpty()) ?: run { finish(); return }
+        val name = intent.getStringExtra("file").orEmpty()
+        val f = WalletStore.get(this).file(name) ?: run { finish(); return }
+        secure = WalletStore.get(this).all().any { it.isId && (it.front == name || it.back == name) }
         val img = ImageView(this).apply {
             scaleType = ImageView.ScaleType.FIT_CENTER
             setBackgroundColor(0xFF000000.toInt())
@@ -615,6 +653,7 @@ class PhotoActivity : WalletBaseActivity() {
             setOnClickListener { finish() }
         }
         setContentView(img)
+        if (secure) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         window.setStatusBarAppearance(0xFF000000.toInt())
         window.setNavigationBarAppearance(0xFF000000.toInt())
         window.attributes = window.attributes.apply { screenBrightness = WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_FULL }

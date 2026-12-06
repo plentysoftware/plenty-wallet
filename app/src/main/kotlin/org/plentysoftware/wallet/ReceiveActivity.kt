@@ -6,9 +6,8 @@ import android.os.Bundle
 import android.text.InputType
 import android.widget.EditText
 import android.widget.FrameLayout
-import androidx.appcompat.app.AlertDialog
 import org.plentysoftware.ui.PlentyDialogs
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
 import org.fossify.commons.extensions.toast
 import org.fossify.commons.helpers.ensureBackgroundThread
 
@@ -78,7 +77,7 @@ class ReceiveActivity : WalletBaseActivity() {
                     val store = WalletStore.get(a)
                     val before = store.all().map { it.id }.toSet()
                     val added = store.addAll(Tickets.incoming(a, list, title))
-                    org.plentysoftware.connect.ConnectSync.soon(a)
+                    WalletSync.soon(a)
                     a.runOnUiThread {
                         val new = store.all().filter { it.id !in before }
                         when {
@@ -94,7 +93,7 @@ class ReceiveActivity : WalletBaseActivity() {
             val names = tickets.mapIndexed { n, t -> a.getString(R.string.w_ticket_pick_row, n + 1, t.pageNumber) }.toTypedArray()
             val on = BooleanArray(tickets.size) { true }
             var answered = false
-            AlertDialog.Builder(a).setTitle(a.resources.getQuantityString(R.plurals.w_found_tickets, tickets.size, tickets.size))
+            PlentyAlertBuilder(a).setTitle(a.resources.getQuantityString(R.plurals.w_found_tickets, tickets.size, tickets.size))
                 .setMultiChoiceItems(names, on) { _, n, c -> on[n] = c }
                 .setPositiveButton(R.string.w_add) { _, _ ->
                     answered = true
@@ -103,7 +102,7 @@ class ReceiveActivity : WalletBaseActivity() {
                 }
                 .setNegativeButton(android.R.string.cancel, null)
                 .setOnDismissListener { if (!answered) done() }
-                .showPlenty(a)
+                .show()
         }
 
         /** A photo or screenshot: its barcode goes to a new card; with several on it, you pick which. */
@@ -118,9 +117,9 @@ class ReceiveActivity : WalletBaseActivity() {
                 else -> {
                     var answered = false
                     val names = found.map { "${Barcodes.label(it.format)} · ${it.text.take(28)}${if (it.text.length > 28) "…" else ""}" }.toTypedArray()
-                    AlertDialog.Builder(a).setTitle(R.string.w_which_barcode).setItems(names) { _, n -> answered = true; start(found[n]) }
+                    PlentyAlertBuilder(a).setTitle(R.string.w_which_barcode).setItems(names) { _, n -> answered = true; start(found[n]) }
                         .setOnDismissListener { if (!answered) done() }
-                        .showPlenty(a)
+                        .show()
                 }
             }
         }
@@ -133,7 +132,7 @@ class ReceiveActivity : WalletBaseActivity() {
                     val single = incoming.singleOrNull()
                     val before = WalletStore.get(a).all().map { it.id }.toSet()
                     val added = WalletStore.get(a).addAll(incoming)
-                    org.plentysoftware.connect.ConnectSync.soon(a)
+                    WalletSync.soon(a)
                     a.runOnUiThread {
                         val new = WalletStore.get(a).all().firstOrNull { it.id !in before }
                         when {
@@ -157,16 +156,20 @@ class ReceiveActivity : WalletBaseActivity() {
             val field = EditText(a).apply {
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
                 hint = a.getString(R.string.w_password)
+                contentDescription = a.getString(R.string.w_password)
                 setTextColor(a.ink)
-                setHintTextColor(a.muted)
+                org.plentysoftware.ui.PlentyUi.readableHint(this)
+                isSingleLine = true
+                minHeight = a.dp(48)
+                imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
             }
             val box = FrameLayout(a).apply { setPadding(a.dp(20), a.dp(8), a.dp(20), 0); addView(field) }
             var answered = false
-            AlertDialog.Builder(a).setTitle(if (wrong) R.string.w_password_wrong else R.string.w_password_title).setMessage(R.string.w_password_text).setView(box)
+            PlentyAlertBuilder(a).setTitle(if (wrong) R.string.w_password_wrong else R.string.w_password_title).setMessage(R.string.w_password_text).setView(box)
                 .setPositiveButton(R.string.w_open) { _, _ -> answered = true; done(field.text.toString().toCharArray()) }
                 .setNegativeButton(android.R.string.cancel, null)
                 .setOnDismissListener { if (!answered) done(null) }
-                .showPlenty(a)
+                .show()
         }
     }
 }

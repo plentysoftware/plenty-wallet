@@ -58,3 +58,36 @@ class WalletWidget : AppWidgetProvider() {
         }
     }
 }
+
+/**
+ * The widget, the Quick Settings tile and the shortcuts: under Settings > Make it yours, where every Plenty app keeps
+ * its widgets.
+ */
+object WalletWidgets {
+    fun sections(context: Context): List<org.plentysoftware.settings.SettingsSection> = listOf(
+        org.plentysoftware.settings.SettingsSection(context.getString(R.string.w_p_widget), listOf(
+            org.plentysoftware.settings.SettingsRow.Note(context.getString(R.string.w_widget_note)),
+            org.plentysoftware.settings.SettingsRow.Action(context.getString(R.string.w_widget_add), icon = R.drawable.w_ic_widget) { a ->
+                val mgr = AppWidgetManager.getInstance(a)
+                if (mgr.isRequestPinAppWidgetSupported) mgr.requestPinAppWidget(ComponentName(a, WalletWidget::class.java), null, null)
+                else android.widget.Toast.makeText(a, R.string.w_widget_by_hand, android.widget.Toast.LENGTH_LONG).show()
+            },
+            org.plentysoftware.settings.SettingsRow.Action(context.getString(R.string.w_tile_add), context.getString(R.string.w_tile_info), icon = R.drawable.w_ic_tile) { a -> addTile(a) },
+            org.plentysoftware.settings.SettingsRow.Note(context.getString(R.string.w_shortcuts_note)),
+        )),
+    )
+
+    /** Quick Settings tile: Android 13 and later add it with one tap; before that it's added by hand. */
+    private fun addTile(a: android.app.Activity) {
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            try {
+                val sbm = a.getSystemService(android.app.StatusBarManager::class.java)
+                sbm.requestAddTileService(ComponentName(a, WalletTile::class.java), a.getString(R.string.w_tile_label),
+                    android.graphics.drawable.Icon.createWithResource(a, R.drawable.w_ic_tile), a.mainExecutor) { }
+                return
+            } catch (_: Exception) {
+            }
+        }
+        org.plentysoftware.ui.PlentyDialogs.show(a, a.getString(R.string.w_tile_add), a.getString(R.string.w_tile_by_hand), a.getString(android.R.string.ok), {})
+    }
+}

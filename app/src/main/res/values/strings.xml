@@ -70,7 +70,6 @@
     <string name="w_edit">Edit</string>
     <string name="w_more">More</string>
     <string name="w_notes">Notes</string>
-    <string name="w_shared_by_household">Someone in your household shared this card. Changes you make show on their phones too.</string>
     <string name="w_barcode_of">%1$s barcode: %2$s</string>
     <string name="w_bright">Screen turned up to full brightness</string>
     <string name="w_no_number">No number</string>
@@ -93,8 +92,6 @@
     <string name="w_share">Share</string>
     <string name="w_household_on">Shared</string>
     <string name="w_household_off">Who sees it</string>
-    <string name="w_now_shared">Everyone in your household can use this card now</string>
-    <string name="w_now_private">Only you have this card now</string>
     <string name="w_update_pass">Check for updates</string>
     <string name="w_checking">Checking…</string>
     <string name="w_pass_updated">Updated with the latest from whoever issued it</string>
@@ -152,19 +149,16 @@
     <string name="w_found_on_photo">Found the barcode on the photo</string>
     <string name="w_f_note_hint">Anything to remember</string>
     <string name="w_s_sharing">Sharing</string>
-    <string name="w_f_share">Share with the household</string>
-    <string name="w_f_share_info">Everyone on your Plenty Connect server can use it (a shared supermarket card, say).</string>
     <string name="w_ids_phone_only">Keep ID cards on this phone only</string>
-    <string name="w_ids_phone_only_info">ID cards are never sent to Plenty Connect, and any copies already there are taken off.</string>
-    <string name="w_ids_phone_only_confirm">Your ID cards will stay on this phone and nowhere else. Their copies on Plenty Connect are taken off at the next sync, so a new phone or a reinstall won\'t get them back. To move them, use Export everything.\n\nYour other phones will put their copies in their recycle bins, where you can bring them back within 30 days.</string>
+    <string name="w_ids_phone_only_info">ID cards are never sent to Plenty Connect, your other phone or a sync folder, and any copies already on Plenty Connect are taken off. Exports leave them out unless you tick them yourself.</string>
+    <string name="w_ids_phone_only_confirm">Your ID cards will stay on this phone and nowhere else. Their copies on Plenty Connect are taken off at the next sync, and they aren\'t sent to your other phone or a sync folder, so a new phone or a reinstall won\'t get them back. Export everything and Move to a new phone leave them out too: to take them with you, use Choose what to export and tick them (it asks for your fingerprint).\n\nYour other phones will put their copies in their recycle bins, where you can bring them back within 30 days.</string>
     <string name="w_ids_phone_only_yes">Keep them here</string>
-    <string name="w_id_private_phone">ID cards are only ever yours, and they stay on this phone: they\'re never sent to your server or shared.</string>
-    <string name="w_id_private">ID cards are only ever yours. They save to your server like everything else, but they\'re never shared.</string>
+    <string name="w_id_private_phone">ID cards are only ever yours, and they stay on this phone: they\'re never sent to your server, your other phone or a sync folder, and never shared.</string>
+    <string name="w_id_private">ID cards are only ever yours. They save to your server and your other phone like everything else, but they\'re never shared with anyone.</string>
     <string name="w_cant_draw">This number can\'t be drawn as %1$s. Check the number, or pick another barcode.</string>
     <string name="w_cant_draw_title">That barcode won\'t work</string>
     <string name="w_use_code128">Use Code 128</string>
     <string name="w_needs_name">Give it a name first</string>
-    <string name="w_import_export">Import and export</string>
     <string name="w_import">Import</string>
     <string name="w_export">Export</string>
     <string name="w_export_as">Export as</string>
@@ -211,7 +205,7 @@
     <string name="w_rename">Rename</string>
     <string name="w_remove_group">Remove the group</string>
     <string name="w_reminders">Reminders</string>
-    <string name="w_reminders_desc">What Wallet reminds you about, and Android\'s settings for its notifications.</string>
+    <string name="w_reminders_desc">What Wallet reminds you about, then Android\'s settings for its notifications.</string>
     <string name="w_remind_passes">On the day of a pass</string>
     <string name="w_remind_passes_info">A reminder a few hours before a flight, a game or a show.</string>
     <string name="w_remind_expiry_row">Before a card runs out</string>
@@ -222,7 +216,6 @@
     <string name="w_month_before">A month before</string>
     <string name="w_allow_notifications">Allow notifications</string>
     <string name="w_allow_notifications_info">Reminders need notifications turned on for Plenty Wallet.</string>
-    <string name="w_remind_pass">%1$s · %2$s</string>
     <string name="w_remind_expiry">Runs out on %1$s</string>
     <string name="w_p_updates">Pass updates</string>
     <string name="w_p_updates_desc">New gates and times from the airline or venue.</string>
@@ -234,7 +227,6 @@
     <string name="w_update_now_info">Asks for updates to all your passes now.</string>
     <string name="w_updates_privacy">Checking a pass contacts whoever issued it (the airline or venue), just as Apple Wallet does. Nothing else is sent.</string>
     <string name="w_p_widget">Widget and shortcuts</string>
-    <string name="w_p_widget_desc">Your cards from the home screen.</string>
     <string name="w_widget_note">The Wallet widget shows your four most used cards. Tap one to show it.</string>
     <string name="w_widget_add">Add the widget</string>
     <string name="w_widget_by_hand">Long-press your home screen, choose Widgets, then Plenty Wallet.</string>
@@ -244,14 +236,6 @@
     <string name="w_lock_ids">Lock ID cards</string>
     <string name="w_lock_ids_info">ID cards ask for your fingerprint, face or phone PIN before they show, change or leave the app. Turning this off asks first too.</string>
     <string name="w_sync_kind">Cards, passes and tickets</string>
-    <string name="w_about">About</string>
-    <string name="w_about_desc">Plenty Wallet: your cards, passes and tickets. Free and open source, by Plenty Software.</string>
-    <string name="w_version">Version</string>
-    <string name="w_licence">Licence</string>
-    <string name="w_source">Source code</string>
-    <string name="w_thanks">Thanks</string>
-    <string name="w_thanks_text">Plenty Wallet borrows ideas and code from Catima (Sylvia van Os and others) and FossWallet (SeineEloquenz), both GPL-3.0. Barcodes by ZXing.</string>
-    <string name="w_privacy">No ads, no account, no tracking. Your cards stay on your phone, and on your own Plenty Connect server if you join one. Pass updates talk only to whoever issued the pass. Add to calendar hands just the name, date and place to the calendar app you pick.</string>
     <plurals name="w_imported">
         <item quantity="one">Added %d card</item>
         <item quantity="other">Added %d cards</item>
@@ -273,14 +257,9 @@
     <string name="w_shared_by_view">%1$s shared this card with you to view: you can use it, not change it.</string>
 
     <!-- 0.6.0 -->
-    <string name="w_notifications">Notifications</string>
-    <string name="w_notifications_on">Reminders on</string>
-    <string name="w_notifications_none">No reminders</string>
-    <string name="w_notifications_off">Turned off in Android</string>
     <string name="w_s_passes">Passes and tickets</string>
     <string name="w_s_cards">Cards</string>
     <string name="w_s_gift_cards">Gift cards</string>
-    <string name="w_s_android">Android</string>
     <string name="w_lead_flight">Before a flight</string>
     <string name="w_lead_flight_info">How early the reminder comes for a boarding pass. Long enough to get to the airport and through security.</string>
     <string name="w_lead_event">Before anything else</string>
@@ -351,11 +330,10 @@
     <string name="w_tile_info">Swipe down from the top of the screen and tap Wallet: the card you need opens (a pass on the day, otherwise your starred card).</string>
     <string name="w_tile_by_hand">Swipe down twice from the top of the screen, tap the pencil to edit your tiles, and drag Wallet up into place.</string>
 
-    <string name="w_data_apps_note">Import above also takes files from Catima, FossWallet, PassAndroid and Apple Wallet, a spreadsheet, a PDF ticket or a picture of a barcode. Export a selection saves them for those apps too.</string>
+    <string name="w_data_apps_note">Choose what to import also takes files from Catima, FossWallet, PassAndroid and Apple Wallet, a spreadsheet, a PDF ticket or a picture of a barcode. Choose what to export saves them for those apps too.</string>
     <string name="w_data_apps_row">Other apps and files</string>
     <string name="w_data_apps_row_info">Which apps and files Plenty Wallet reads and writes, and the barcodes it handles.</string>
-    <string name="w_export_pick_info">Choose the file (Plenty Wallet\'s own, Catima, Apple Wallet passes or a spreadsheet), then tick exactly which cards go in.</string>
-    <string name="w_export_pick_title">Export a selection</string>
+    <string name="w_export_pick_title">Choose what to export</string>
     <string name="w_export_pick_intro">Choose the kind of file, then tick what goes in.</string>
     <string name="w_export_what">What goes in</string>
     <string name="w_export_also">Also put in</string>
@@ -377,9 +355,25 @@
     </plurals>
     <string name="w_export_none_ticked">Tick something to export</string>
     <string name="w_export_only_settings">Export settings only</string>
-    <string name="w_support">Email support</string>
-    <string name="w_support_info">Writes to support@plentysoftware.org from your email app. No GitHub account needed.</string>
-    <string name="w_report">Report a problem on GitHub</string>
     <string name="w_s_leaves">What leaves your phone</string>
-    <string name="w_leaves_text">Only what you send: to your own Plenty Connect server if you join one, to a pass\'s issuer when it checks for a new gate or time, and to the app you choose when you share, export or add to your calendar. A calendar gets a card\'s name and dates, never its number or barcode. ID cards stay out of shortcuts and the Quick Settings tile, and ask for your fingerprint before they\'re exported.</string>
+    <string name="w_leaves_text">Only what you send: to your own Plenty Connect server if you join one, to your other phone or a folder if you set that up, to a pass\'s issuer when it checks for a new gate or time, and to the app or person you choose when you share or export. Add to calendar puts a card\'s name and dates on your own calendar on Plenty Connect (or hands them to the calendar app you pick), never its number or barcode. ID cards are never shared, stay out of shortcuts, the widget and the Quick Settings tile, and ask for your fingerprint before they\'re exported.</string>
+    <!-- 0.20.0 -->
+    <string name="w_credit_catima">Catima (Sylvia van Os and others, GPL-3.0): ideas and its backup format</string>
+    <string name="w_credit_fosswallet">FossWallet (SeineEloquenz, GPL-3.0): reading Apple Wallet passes</string>
+    <string name="w_credit_zxing">ZXing (Apache-2.0): drawing and reading barcodes</string>
+    <string name="w_remove_group_info">Its cards stay, just without a group.</string>
+    <string name="w_send_once">Send to a phone nearby</string>
+    <string name="w_send_once_info">A QR code their Plenty Wallet scans (Settings, Your data, Move to a new phone, Receive), photos and pass included. Nothing goes through a server.</string>
+    <string name="w_cal_added">Added to your calendar on Plenty Connect.</string>
+    <string name="w_cal_added_reminder">Added to your calendar on Plenty Connect, with a reminder two weeks before.</string>
+    <string name="w_export_id_opt_in">only if you tick it</string>
+    <string name="w_export_unlocked_title">This file won\'t be locked</string>
+    <string name="w_export_unlocked_text">You have a backup password, but files for other apps can\'t use it: anyone with this file can read the cards in it. (A Catima file can have a password of its own.) Only Plenty Wallet\'s own file is locked with your backup password.</string>
+    <string name="w_sync_too_big">A card\'s photo or pass is too big for your Plenty Connect server. The card stays on this phone and is tried again later.</string>
+    <string name="w_sync_full">Your space on Plenty Connect is full, so a card couldn\'t be saved there. Ask whoever runs your server for more room.</string>
+    <string name="w_sync_private_only">Your server only keeps this kind of card private, so it couldn\'t be shared. It stays yours.</string>
+    <string name="w_sync_taken">A card couldn\'t be saved because another one already has its name on the server. It\'s tried again at the next sync.</string>
+    <string name="w_sync_refused">Your Plenty Connect server didn\'t take a card. It stays on this phone and is tried again at the next sync.</string>
+    <string name="w_perm_camera_why">To scan a card\'s barcode, and to take photos of the front and back of a card.</string>
+    <string name="w_perm_notifications_why">For reminders: a pass on the day, a card about to run out, and a gift card running low.</string>
 </resources>

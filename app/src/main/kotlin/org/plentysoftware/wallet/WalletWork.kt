@@ -100,7 +100,7 @@ class WalletWork(context: Context, params: WorkerParameters) : Worker(context, p
                     val key = "expiry-${i.id}-$ex"
                     if (!prefs.reminded(key)) {
                         prefs.setReminded(key)
-                        val date = android.text.format.DateFormat.getMediumDateFormat(context).format(java.util.Date(ex))
+                        val date = WalletFormat.date(context, ex)
                         notify(context, key, i.name, context.getString(R.string.w_remind_expiry, date), i)
                     }
                 }
@@ -119,7 +119,7 @@ class WalletWork(context: Context, params: WorkerParameters) : Worker(context, p
                         val key = "giftexp-${i.id}-$ex"
                         if (!prefs.reminded(key)) {
                             prefs.setReminded(key)
-                            val date = android.text.format.DateFormat.getMediumDateFormat(context).format(java.util.Date(ex))
+                            val date = WalletFormat.date(context, ex)
                             notify(context, key, i.name, context.getString(R.string.w_remind_gift_expiry, CardFace.balanceText(i), date), i)
                         }
                     }
@@ -134,7 +134,7 @@ class WalletWork(context: Context, params: WorkerParameters) : Worker(context, p
 object Reminders {
     /** "Flight in 3 hours · 11:41 AM · Gate 4" */
     fun passText(context: Context, i: WalletItem, at: Long, now: Long): String {
-        val time = android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(at))
+        val time = WalletFormat.time(context, at)
         val mins = ((at - now + 59_999) / 60_000).toInt().coerceAtLeast(0)
         val inWords = when {
             mins >= 90 -> context.resources.getQuantityString(R.plurals.w_in_hours, (mins + 30) / 60, (mins + 30) / 60)
