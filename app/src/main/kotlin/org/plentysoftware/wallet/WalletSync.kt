@@ -2,6 +2,7 @@ package org.plentysoftware.wallet
 
 import android.content.Context
 import org.plentysoftware.connect.Connect
+import org.plentysoftware.connect.ConnectProblem
 import org.plentysoftware.connect.ConnectPull
 import org.plentysoftware.share.PlentyDataSource
 import org.plentysoftware.share.PlentyExport
@@ -119,15 +120,32 @@ object WalletSync {
         return problem
     }
 
-    /** What the server says when it turns a card down (Plenty Connect 0.20.0 and later), in plain words. */
-    fun refusal(context: Context, code: String?): String? = when (code) {
+    /**
+     * What the server says when it turns a card down (Plenty Connect 0.20.0 and later), in plain words. A reason
+     * Wallet doesn't know yet comes in the server's own words when it gave some ([message]).
+     */
+    fun refusal(context: Context, code: String?, message: String? = null): String? = when (code) {
         null, "" -> null
         "too-big" -> context.getString(R.string.w_sync_too_big)
         "full" -> context.getString(R.string.w_sync_full)
         "private-only" -> context.getString(R.string.w_sync_private_only)
         "taken" -> context.getString(R.string.w_sync_taken)
         "conflict", "not-allowed", "forbidden" -> null
-        else -> context.getString(R.string.w_sync_refused)
+        else -> message?.trim()?.takeIf { it.isNotEmpty() && it.length <= 300 }?.let { context.getString(R.string.w_sync_refused_said, it) }
+            ?: context.getString(R.string.w_sync_refused)
+    }
+
+    /**
+     * The words the Plenty Connect page shows for the cards the server turned down in one sync: the first one's
+     * reason with the card's name, and how many more there were.
+     */
+    fun refusals(context: Context, turnedDown: List<Pair<WalletItem, ConnectProblem>>): String? {
+        val said = turnedDown.mapNotNull { (i, p) -> refusal(context, p.code, p.message)?.let { i to it } }
+        val (card, why) = said.firstOrNull() ?: return null
+        val name = card.name.trim().ifEmpty { WalletStore.kindName(context, card) }
+        val first = context.getString(R.string.w_sync_card_said, name, why)
+        val more = said.size - 1
+        return if (more > 0) first + " " + context.resources.getQuantityString(R.plurals.w_sync_more, more, more) else first
     }
 
     /**
@@ -135,7 +153,7 @@ object WalletSync {
      * Returns why a card of yours was turned down, if one was (it stays waiting, and is tried again next time).
      */
     private fun sendCards(context: Context, client: org.plentysoftware.connect.ConnectClient, store: WalletStore): String? {
-        var problem: String? = null
+        val turnedDown = ArrayList<Pair<WalletItem, ConnectProblem>>()
         store.allRaw().filter { it.dirty && !(it.local && it.rev == 0L) }.chunked(200).forEach { batch ->
             val body = buildJsonObject {
                 put("lastWins", true)
@@ -159,12 +177,12 @@ object WalletSync {
                 else if (!i.isMine) {
                     store.refused(i.id)
                     ConnectPull(context, client, "wallet").reset()
-                } else if (problem == null) {
-                    problem = refusal(context, o["error"]?.jsonPrimitive?.contentOrNull)
+                } else {
+                    ConnectProblem.of(o, i.id, WALLET, "")?.let { turnedDown.add(i to it) }
                 }
             }
         }
-        return problem
+        return refusals(context, turnedDown)
     }
 
     fun forget(context: Context) {
@@ -310,8 +328,9 @@ class WalletApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = WalletData
-        // Wallet's own settings go in settings files, Move to a new phone and Choose what to export, and Reset puts them back
-        org.plentysoftware.settings.PlentySettingsFile.addFile(WalletPrefs.FILE)
+        // Wallet's own settings go in settings files, Move to a new phone and Choose what to export (every one, with its
+        // default), Reset puts them back, and a file can only turn the ID card settings on
+        WalletPrefs.register()
         // what Wallet asks Android for, in its own words (Settings > Permissions)
         org.plentysoftware.settings.PlentyPermissions.why = mapOf(
             org.plentysoftware.settings.PlentyPermissions.CAMERA to getString(R.string.w_perm_camera_why),
@@ -330,5 +349,13 @@ class WalletApp : org.fossify.commons.FossifyApp() {
         // a pass added, changed or moved: its on-the-day reminder is set for the right time
         WalletStore.get(this).onChange { ensureBackgroundThread { PassAlarms.schedule(this) } }
         ensureBackgroundThread { PassAlarms.schedule(this) }
+        // pass reminder settings that came from a settings file, Move to a new phone or your other phone: the
+        // reminders move to match straight away (Settings sets them itself)
+        getSharedPreferences(WalletPrefs.FILE, MODE_PRIVATE).registerOnSharedPreferenceChangeListener(remindersFollow)
+    }
+
+    /** Kept here: Android only holds on to a settings listener loosely. */
+    private val remindersFollow = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key in WalletPrefs.PASS_REMINDER_KEYS) ensureBackgroundThread { PassAlarms.schedule(this) }
     }
 }

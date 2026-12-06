@@ -435,8 +435,67 @@ class WalletPrefs(context: Context) {
     private val p = context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
 
     companion object {
-        /** The settings file (also in settings files and Move to a new phone: see PlentySettingsFile.addFile). */
+        /** The settings file (also in settings files and Move to a new phone: see [register]). */
         const val FILE = "plenty_wallet"
+
+        const val LOCK_IDS = "lock_ids"
+        const val IDS_PHONE_ONLY = "ids_phone_only"
+
+        /** Choices a text setting may have (anything else in a file is left out). */
+        val SORTS = setOf("used", "name", "added")
+        val LOOKS = setOf("stack", "list")
+        val PASS_UPDATES = setOf("off", "wifi", "any")
+
+        /**
+         * Every setting you can change, with its default (the same as the getters below), so Move to a new phone, a
+         * settings file and phone sync give a new phone all of them, not only the ones it has set already.
+         */
+        val DEFAULTS: Map<String, Any> = mapOf(
+            "brightness" to true,
+            "screen_on" to true,
+            IDS_PHONE_ONLY to false,
+            LOCK_IDS to true,
+            "sort" to "used",
+            "look" to "stack",
+            "groups" to "Shopping\nTickets\nID\nFuel",
+            "pass_reminders" to true,
+            "expiry_days" to 14,
+            "pass_updates" to "any",
+            "flight_lead" to 180,
+            "event_lead" to 120,
+            "gift_reminders" to false,
+            "gift_low" to 10,
+        )
+
+        /** The settings the on-the-day pass reminders are set from. */
+        val PASS_REMINDER_KEYS = setOf("pass_reminders", "flight_lead", "event_lead")
+
+        /**
+         * This phone's own: the group the main screen is showing now, which ID cards this phone made phone-only (the
+         * cards are this phone's to put back), and which reminders this phone has already shown.
+         */
+        val THIS_PHONE_ONLY = arrayOf("filter", "ids_made_local", "reminded_*")
+
+        /**
+         * Wallet's settings file in settings files, Move to a new phone, Choose what to export and phone sync, with
+         * every setting's default. Lock ID cards and Keep ID cards on this phone only keep you safe, so a file can
+         * only turn them on, never off (turning the lock off asks for your fingerprint, face or PIN). Called when the
+         * app starts.
+         */
+        fun register() {
+            val f = org.plentysoftware.settings.PlentySettingsFile
+            f.addFile(FILE, defaults = DEFAULTS)
+            f.protect(FILE, LOCK_IDS, safeValue = true)
+            f.protect(FILE, IDS_PHONE_ONLY, safeValue = true)
+            f.phoneOnly(FILE, *THIS_PHONE_ONLY)
+            val rules = org.plentysoftware.settings.PlentySettingsRules
+            rules.appTextRules = rules.appTextRules + mapOf(
+                "sort" to { v: String -> v in SORTS },
+                "look" to { v: String -> v in LOOKS },
+                "pass_updates" to { v: String -> v in PASS_UPDATES },
+                "groups" to { v: String -> v.length <= 4000 && v.split('\n').all { it.length <= 100 } },
+            )
+        }
     }
 
     var brightness: Boolean
@@ -464,12 +523,12 @@ class WalletPrefs(context: Context) {
 
     /** "used" (most used first), "name" or "added". */
     var sort: String
-        get() = p.getString("sort", "used") ?: "used"
+        get() = p.getString("sort", "used")?.takeIf { it in SORTS } ?: "used"
         set(v) = p.edit().putString("sort", v).apply()
 
     /** "stack" (cards overlapping, like a wallet) or "list". */
     var look: String
-        get() = p.getString("look", "stack") ?: "stack"
+        get() = p.getString("look", "stack")?.takeIf { it in LOOKS } ?: "stack"
         set(v) = p.edit().putString("look", v).apply()
 
     var filter: String
@@ -487,7 +546,7 @@ class WalletPrefs(context: Context) {
 
     /** Days before a card or ID runs out to remind you (0: never). */
     var expiryDays: Int
-        get() = p.getInt("expiry_days", 14)
+        get() = p.getInt("expiry_days", 14).coerceIn(0, 365)
         set(v) = p.edit().putInt("expiry_days", v).apply()
 
     /**
@@ -495,17 +554,17 @@ class WalletPrefs(context: Context) {
      * matters most at the airport or the stadium, away from home Wi-Fi.
      */
     var passUpdates: String
-        get() = p.getString("pass_updates", "any") ?: "any"
+        get() = p.getString("pass_updates", "any")?.takeIf { it in PASS_UPDATES } ?: "any"
         set(v) = p.edit().putString("pass_updates", v).apply()
 
     /** How long before a flight the on-the-day reminder comes, in minutes. */
     var flightLead: Int
-        get() = p.getInt("flight_lead", 180)
+        get() = p.getInt("flight_lead", 180).coerceIn(0, 24 * 60)
         set(v) = p.edit().putInt("flight_lead", v).apply()
 
     /** How long before anything else (a game, a show, a train) the on-the-day reminder comes, in minutes. */
     var eventLead: Int
-        get() = p.getInt("event_lead", 120)
+        get() = p.getInt("event_lead", 120).coerceIn(0, 24 * 60)
         set(v) = p.edit().putInt("event_lead", v).apply()
 
     /**
@@ -518,7 +577,7 @@ class WalletPrefs(context: Context) {
 
     /** "Low" for a gift card: at or under this much (in the card's own money). */
     var giftLow: Int
-        get() = p.getInt("gift_low", 10)
+        get() = p.getInt("gift_low", 10).coerceIn(0, 100_000)
         set(v) = p.edit().putInt("gift_low", v).apply()
 
     fun reminded(key: String) = p.getBoolean("reminded_$key", false)

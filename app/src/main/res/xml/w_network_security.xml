@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Plain (unencrypted) http: allowed by Android, because your own network needs it: Move to a new phone receives over
+  your Wi-Fi, and a Plenty Connect server at home may not have https. Android can't list "addresses on your own
+  network" here, so Wallet checks every address itself before it connects, and plain http only ever goes to a
+  private, local or Tailscale address:
+  - Move to a new phone and Send once (PlentyLan): only to an address on your own network.
+  - Plenty Connect (ConnectClient, PlentyNet.safeToConnect): https, or plain http only to your own network.
+  - Pass updates from the airline or venue (PassUpdates): https only, redirects too.
+  Wallet talks to nothing else on the internet.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

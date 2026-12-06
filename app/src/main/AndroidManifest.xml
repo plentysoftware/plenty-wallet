@@ -17,6 +17,7 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/plenty_data_extraction_rules"
         android:fullBackupContent="@xml/plenty_backup_rules"
+        android:networkSecurityConfig="@xml/w_network_security"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_launcher_name"
         android:roundIcon="@mipmap/ic_launcher"

@@ -1,29 +1,20 @@
-**What's new**
+**What's fixed**
 
-- **Sync with your other phone, no server needed**: pair two phones once with a QR code (Settings › Plenty Connect › Other ways to sync) and your cards and passes, with their photos and pass files, stay in step over your Wi-Fi, encrypted. Or keep them in step through a folder you pick. Deleting a card on one phone puts it in the other phone's recycle bin.
-- **Send a card to someone nearby**: on a card, tap **Share › Send to a phone nearby**. It shows a QR code their Plenty Wallet scans (Settings › Your data › Move to a new phone › Receive), photos and pass included, straight from your phone to theirs. ID cards can't be shared at all.
-- **Add to calendar goes straight onto your calendar** when you've joined Plenty Connect: a pass becomes a two-hour event with its place, and a card running out becomes an all-day event with a reminder two weeks before. Without Plenty Connect it opens your phone's calendar chooser as before. A card's number or barcode never goes in.
-- **Keep ID cards on this phone only** now really means this phone: they're also left out of syncing with your other phone, folder sync, and Move to a new phone. To take one with you, tick it yourself in **Choose what to export** (it asks for your fingerprint).
-- **Send feedback** gives you a choice: email Plenty Software, or report it on GitHub.
+- **Your settings reach a new phone.** Move to a new phone, a settings file and syncing with your other phone now bring every Wallet setting (how your wallet looks and is sorted, your groups, screen brightness, reminders and pass updates), not only the ones the new phone had already changed.
+- **ID card safety can't be switched off by a file.** Bringing in settings can turn **Lock ID cards** and **Keep ID cards on this phone only** on, but never off. Turning the lock off is only ever done by you, in Settings, with your fingerprint, face or PIN.
+- **Move to a new phone over Wi-Fi works.** Receiving on the new phone was blocked by Android; it now goes through on your own Wi-Fi (or a phone's hotspot). Plain, unencrypted links are still only ever used on your own network: a Plenty Connect server at home works over one, and nothing on the internet does.
+- **Things that belong to this phone stay on it**: the group you're looking at, the reminders it has already shown you, and which ID cards it keeps to itself.
+- **Pass reminders move straight away** when your reminder settings come from another phone or a file.
+- **When your server turns a card down**, Settings › Plenty Connect says which card and why, in plain words, and how many more there were.
 
-**Changes**
+**Smaller fixes**
 
-- **Settings** are in the same order as every Plenty app: Plenty Connect, Your data, Backups and Recycle bin, then Wallet's own settings, Notifications, Permissions, Make it yours, Accessibility, Language and region, Format, Privacy and security, and Help, Send feedback and About.
-- **Your data**: **Choose what to export** opens Wallet's own picker (Plenty Wallet's file, Catima, Apple Wallet passes or a spreadsheet, card by card). **Choose what to import** and **Move to a new phone** sit beside it.
-- **Widget, Quick Settings tile and shortcuts** moved to **Make it yours**.
-- **Permissions** has its own page: what the camera and notifications are for, whether they're allowed, and a tap to allow them.
-- **Dates, times and money** follow **Settings › Format** (12- or 24-hour, date order, first day of the week, and the money a new gift card is in).
-- **Menus and pickers** (⋮, groups, barcode type, sort) look like the rest of the Plenty apps, with a tick on the one in use. There's a **sort** button at the top of your wallet.
-- **About** is the same page as every Plenty app's, with credits to Catima, FossWallet and ZXing.
-- If you have a backup password, Wallet now tells you before it makes a file for another app (Catima, a pass or a spreadsheet), because those can't be locked with it.
-- Easier to read hints in text boxes, bigger touch targets, and screen readers say which choice is picked.
-- An ID card's photo, opened full screen, is kept out of screenshots too.
-
-**Plenty Connect**
-
-- Update your server to **0.20.0** for everything here: Add to calendar straight onto your calendar, and dates you take off a card staying off. If the server turns a card down (it's full, or a photo is too big), Settings › Plenty Connect now says why in plain words.
-- Phones that joined Plenty Connect before 0.2.0 need to join again.
+- **Sync now** on the Plenty Connect page shows how it's going on the page itself, and the **Encrypted link** line no longer looks like a button.
+- **About**: tapping the version to copy it now says "Version copied".
+- Long settings values wrap onto a second line instead of being cut off at large text sizes, and a setting's name never breaks in the middle of a word.
+- On tablets, the last settings row stays clear of the taskbar.
+- Easier to read hints in more text boxes.
 
 **What it does to your data**
 
-- Nothing is changed or removed. A date you take off a card is now taken off on your server too.
+- Nothing is changed or removed. Works with Plenty Connect 0.20.0 and later.
