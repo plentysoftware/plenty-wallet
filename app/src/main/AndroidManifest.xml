@@ -56,18 +56,27 @@
 
         <activity
             android:name=".ExportPickActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".WalletSettingsActivity"
+            android:exported="false"
+            android:label="@string/w_settings"
+            android:parentActivityName=".MainActivity"
+            android:windowSoftInputMode="adjustResize" />
+
+        <!-- Android's "App settings" link opens Settings through this alias (the activity itself isn't exported) -->
+        <activity-alias
+            android:name=".SettingsEntry"
             android:exported="true"
             android:label="@string/w_settings"
-            android:parentActivityName=".MainActivity">
+            android:targetActivity=".WalletSettingsActivity">
             <intent-filter>
                 <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
-        </activity>
+        </activity-alias>
 
         <!-- Passes, tickets and backups opened or shared from other apps -->
         <activity

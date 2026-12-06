@@ -4,16 +4,19 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.provider.CalendarContract
-import androidx.appcompat.app.AlertDialog
 import org.fossify.commons.extensions.toast
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.PlentyDialogs
+import org.plentysoftware.ui.choose
 import java.util.Calendar
 import java.util.TimeZone
 
 /**
- * Add to calendar: a pass's day and time (a flight, a game), or the day a card runs out. It goes through Android's
- * usual "add an event" chooser, which lists every calendar app on the phone (Plenty Calendar, Google Calendar,
- * Outlook...); in Plenty Calendar it lands on your Plenty Connect calendar like anything else you add there.
+ * Add to calendar: a pass's day and time (a flight, a game), or the day a card runs out. With Plenty Connect it goes
+ * straight onto your own calendar on your server (PlentyCalendarBridge), reminder included; without it (or if the
+ * server can't take it just now) it goes through Android's usual "add an event" chooser, which lists every calendar
+ * app on the phone (Plenty Calendar, Google Calendar, Outlook...). Never a card's number or barcode.
  */
 object WalletCalendar {
     enum class What { EVENT, EXPIRY }
@@ -54,29 +57,65 @@ object WalletCalendar {
                     .putExtra(CalendarContract.EXTRA_EVENT_ALL_DAY, true)
                     .putExtra(CalendarContract.EXTRA_EVENT_BEGIN_TIME, day)
                     .putExtra(CalendarContract.EXTRA_EVENT_END_TIME, day + 24 * 60 * 60 * 1000L)
-                val money = i.balanceValue?.takeIf { i.isMoney && it.signum() > 0 }
-                intent.putExtra(CalendarContract.Events.DESCRIPTION,
-                    if (money != null) context.getString(R.string.w_cal_expiry_money, CardFace.balanceText(i)) else context.getString(R.string.w_cal_expiry_note))
+                intent.putExtra(CalendarContract.Events.DESCRIPTION, expiryNote(context, i))
             }
         }
         // nothing private goes in: never an ID card's number, never a barcode
         return intent.putExtra(CalendarContract.Events.AVAILABILITY, if (what == What.EXPIRY) CalendarContract.Events.AVAILABILITY_FREE else CalendarContract.Events.AVAILABILITY_BUSY)
     }
 
-    /** Add to calendar: straight to the chooser, or first which date when [i] has both. */
+    /** Remind me 14 days before a card or ID runs out (only the Plenty Connect way can carry a reminder). */
+    const val EXPIRY_REMINDER_MINUTES = 14 * 24 * 60
+
+    /** What goes to Plenty Calendar for [what] of [i]: never a number or a barcode. */
+    class Event(val title: String, val start: Long, val end: Long, val allDay: Boolean, val location: String?, val notes: String, val reminderMinutes: Int?)
+
+    fun event(context: Context, i: WalletItem, what: What): Event = when (what) {
+        // a pass: its time and place, two hours long, no reminder (Wallet has its own on-the-day reminder)
+        What.EVENT -> (i.whenAt ?: 0L).let { at ->
+            Event(i.name, at, at + EVENT_LENGTH, false, i.where.takeIf { it.isNotBlank() }, context.getString(R.string.w_cal_event_note), null)
+        }
+        // a card running out: all day, with a reminder two weeks before
+        What.EXPIRY -> (i.expiry ?: 0L).let { at ->
+            Event(context.getString(R.string.w_cal_expiry_title, i.name), at, at, true, null, expiryNote(context, i), EXPIRY_REMINDER_MINUTES)
+        }
+    }
+
+    private fun expiryNote(context: Context, i: WalletItem): String {
+        val money = i.balanceValue?.takeIf { i.isMoney && it.signum() > 0 }
+        return if (money != null) context.getString(R.string.w_cal_expiry_money, CardFace.balanceText(i)) else context.getString(R.string.w_cal_expiry_note)
+    }
+
+    /** Add to calendar: straight on, or first which date when [i] has both. */
     fun add(a: Activity, i: WalletItem) {
         val c = choices(i)
         when (c.size) {
             0 -> a.toast(R.string.w_cal_nothing)
             1 -> open(a, i, c[0])
-            else -> {
-                val names = c.map { a.getString(if (it == What.EVENT) R.string.w_cal_pick_event else R.string.w_cal_pick_expiry) }
-                AlertDialog.Builder(a).setTitle(R.string.w_add_to_calendar).setItems(names.toTypedArray()) { _, n -> open(a, i, c[n]) }.showPlenty(a)
-            }
+            else -> PlentyDialogs.choose(a, a.getString(R.string.w_add_to_calendar), null, c.map { w ->
+                PlentyChoice(a.getString(if (w == What.EVENT) R.string.w_cal_pick_event else R.string.w_cal_pick_expiry)) { open(a, i, w) }
+            })
         }
     }
 
     private fun open(a: Activity, i: WalletItem, what: What) {
+        if (!org.plentysoftware.connect.PlentyCalendarBridge.canAdd(a)) return chooser(a, i, what)
+        val e = event(a, i, what)
+        // the server is asked away from the screen; if it can't take it, the chooser opens instead
+        org.fossify.commons.helpers.ensureBackgroundThread {
+            val ok = try {
+                org.plentysoftware.connect.PlentyCalendarBridge.add(a, e.title, e.start, e.end, e.allDay, e.location, e.notes, e.reminderMinutes)
+            } catch (_: Exception) {
+                false
+            }
+            a.runOnUiThread {
+                if (a.isFinishing || a.isDestroyed) return@runOnUiThread
+                if (ok) a.toast(if (e.reminderMinutes != null) R.string.w_cal_added_reminder else R.string.w_cal_added) else chooser(a, i, what)
+            }
+        }
+    }
+
+    private fun chooser(a: Activity, i: WalletItem, what: What) {
         try {
             a.startActivity(Intent.createChooser(intent(a, i, what), a.getString(R.string.w_add_to_calendar)))
         } catch (_: Exception) {
@@ -95,18 +134,19 @@ object BalanceDialog {
         val money = i.isMoney
         val box = android.widget.LinearLayout(a).apply { orientation = android.widget.LinearLayout.VERTICAL; setPadding(a.dp(22), a.dp(4), a.dp(22), 0) }
         box.addView(a.text(a.getString(R.string.w_balance_now, CardFace.balanceText(i).ifEmpty { "0" }), 0.9f, a.muted))
-        fun field(hint: String) = android.widget.EditText(a).apply {
+        fun field(hint: String, label: String) = android.widget.EditText(a).apply {
             this.hint = hint
+            contentDescription = label
             inputType = android.text.InputType.TYPE_CLASS_NUMBER or android.text.InputType.TYPE_NUMBER_FLAG_DECIMAL
             setTextColor(a.ink)
-            setHintTextColor(a.muted)
+            org.plentysoftware.ui.PlentyUi.readableHint(this)
             isSingleLine = true
             minHeight = a.dp(48)
         }
         val leftLabel = a.text(a.getString(if (money) R.string.w_balance_left else R.string.w_points_left), 0.85f, a.textAccent, bold = true).apply { setPadding(0, a.dp(14), 0, 0) }
-        val left = field(a.getString(R.string.w_balance_left_hint))
+        val left = field(a.getString(R.string.w_balance_left_hint), leftLabel.text.toString()).apply { imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_NEXT }
         val spentLabel = a.text(a.getString(if (money) R.string.w_balance_spent else R.string.w_points_used), 0.85f, a.textAccent, bold = true).apply { setPadding(0, a.dp(10), 0, 0) }
-        val spent = field(a.getString(R.string.w_balance_spent_hint))
+        val spent = field(a.getString(R.string.w_balance_spent_hint), spentLabel.text.toString()).apply { imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE }
         box.addView(leftLabel); box.addView(left); box.addView(spentLabel); box.addView(spent)
         // typing in one box fills the other; a box filled in by the app doesn't start the other one off again
         var filling = false
@@ -123,13 +163,13 @@ object BalanceDialog {
         }
         left.addTextChangedListener(watcher(left, spent) { Balance.spentFor(was, it) })
         spent.addTextChangedListener(watcher(spent, left) { Balance.leftAfter(was, it) })
-        AlertDialog.Builder(a).setTitle(R.string.w_update_balance).setView(box)
+        PlentyAlertBuilder(a).setTitle(R.string.w_update_balance).setView(box)
             .setPositiveButton(R.string.w_save) { _, _ ->
                 val v = Balance.parse(left.text.toString()) ?: Balance.parse(spent.text.toString())?.let { Balance.leftAfter(was, it) }
                 if (v != null) done(Balance.write(v, money))
             }
             .setNegativeButton(android.R.string.cancel, null)
-            .showPlenty(a)
+            .show()
         left.requestFocus()
     }
 }

@@ -20,7 +20,6 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.FileProvider
 import com.journeyapps.barcodescanner.ScanContract
 import com.journeyapps.barcodescanner.ScanOptions
@@ -28,7 +27,9 @@ import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyDialogs
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyChoice
+import org.plentysoftware.ui.choose
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -89,7 +90,7 @@ class EditActivity : WalletBaseActivity() {
             group = if (intent.getStringExtra(EXTRA_KIND) == WalletItem.ID) "ID" else "",
             colour = WalletItem.COLOURS.random(),
             // a gift card holds money: its balance is in the phone's own currency
-            unit = if (intent.getBooleanExtra(EXTRA_GIFT, false)) localCurrency() else "",
+            unit = if (intent.getBooleanExtra(EXTRA_GIFT, false)) WalletFormat.currencyCode(this) else "",
         )
         autoFormat = isNew && intent.getStringExtra(EXTRA_FORMAT).isNullOrEmpty()
         // turned sideways, or Android closed the app while the camera was open: everything typed so far comes back
@@ -192,10 +193,17 @@ class EditActivity : WalletBaseActivity() {
             inputType = if (lines > 1) type or InputType.TYPE_TEXT_FLAG_MULTI_LINE else type
             if (lines > 1) minLines = lines else setSingleLine()
             setTextColor(ink)
-            setHintTextColor(PlentyTheme.mix(muted, page, 0.3f))
+            // hint words readable on the card behind them (4.5:1)
+            PlentyUi.readableHint(this, card)
             background = null
             setPadding(0, dp(4), 0, dp(6))
+            minHeight = dp(48)
+            // the field's name is read out with it (and stays when the hint goes)
             contentDescription = label
+            // Next moves on through the form; the notes box keeps Enter for new lines
+            if (lines == 1) imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_NEXT
+            // an ID card's details aren't learned by the keyboard
+            if (item.isId) imeOptions = imeOptions or android.view.inputmethod.EditorInfo.IME_FLAG_NO_PERSONALIZED_LEARNING
             addTextChangedListener(object : TextWatcher {
                 override fun beforeTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
                 override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
@@ -267,7 +275,8 @@ class EditActivity : WalletBaseActivity() {
         val isId = item.isId
         group(null,
             field(getString(if (item.isPass) R.string.w_f_pass_name else if (isId) R.string.w_f_id_name else R.string.w_f_name), item.name,
-                getString(if (item.isPass) R.string.w_f_pass_name_hint else if (isId) R.string.w_f_id_name_hint else R.string.w_f_name_hint)) { item = item.copy(name = it) },
+                getString(if (item.isPass) R.string.w_f_pass_name_hint else if (isId) R.string.w_f_id_name_hint else R.string.w_f_name_hint),
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_CAP_WORDS) { item = item.copy(name = it) },
         )
         // the number and its barcode
         val numberRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
@@ -290,12 +299,14 @@ class EditActivity : WalletBaseActivity() {
         WalletItem.COLOURS.forEach { c ->
             val on = c == item.colour
             swatches.addView(FrameLayout(this).apply {
-                background = PlentyUi.rounded(this@EditActivity, c, 22, stroke = if (on) ink else 0)
+                background = PlentyUi.rounded(this@EditActivity, c, 24, stroke = if (on) ink else 0)
                 isClickable = true
+                isSelected = on
                 contentDescription = getString(R.string.w_colour_n, WalletItem.hex(c))
+                if (on) androidx.core.view.ViewCompat.setStateDescription(this, getString(org.fossify.commons.R.string.plenty_selected))
                 setOnClickListener { item = item.copy(colour = c); build() }
                 if (on) addView(icon(R.drawable.w_ic_tick, CardFace.on(c), 20), FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
-            }, LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(8) })
+            }, LinearLayout.LayoutParams(dp(48), dp(48)).apply { marginEnd = dp(8) })
         }
         form.addView(HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false; addView(swatches) })
 
@@ -341,7 +352,7 @@ class EditActivity : WalletBaseActivity() {
         if (!isNew) form.addView(button(getString(R.string.w_delete), R.drawable.w_ic_bin, false) {
             PlentyDialogs.show(this, getString(R.string.w_delete_title, item.name), getString(R.string.w_delete_bin), getString(R.string.w_delete), {
                 store.delete(item.id)
-                org.plentysoftware.connect.ConnectSync.soon(this)
+                WalletSync.soon(this)
                 setResult(Activity.RESULT_OK)
                 finish()
             }, getString(android.R.string.cancel))
@@ -372,14 +383,14 @@ class EditActivity : WalletBaseActivity() {
         val has = if (newPhotos.containsKey(which)) newPhotos[which] != null else store.file(if (which == "front") item.front else item.back) != null
         return tapRow(getString(if (which == "front") R.string.w_front else R.string.w_back), getString(if (has) R.string.w_photo_change else R.string.w_photo_add), {
             photoTarget = which
-            val opts = listOf(getString(R.string.w_photo_take), getString(R.string.w_photo_choose))
-            AlertDialog.Builder(this).setTitle(if (which == "front") R.string.w_front else R.string.w_back).setItems(opts.toTypedArray()) { _, n ->
-                if (n == 0) {
+            PlentyDialogs.choose(this, getString(if (which == "front") R.string.w_front else R.string.w_back), null, listOf(
+                PlentyChoice(getString(R.string.w_photo_take), null, false, R.drawable.w_ic_photo) {
                     // the app has the camera permission (for scanning), so taking a photo needs it granted too
                     if (checkSelfPermission(android.Manifest.permission.CAMERA) == android.content.pm.PackageManager.PERMISSION_GRANTED) launchCamera()
                     else askCamera.launch(android.Manifest.permission.CAMERA)
-                } else pickPhoto.launch("image/*")
-            }.showPlenty(this)
+                },
+                PlentyChoice(getString(R.string.w_photo_choose), null, false, R.drawable.w_ic_folder) { pickPhoto.launch("image/*") },
+            ))
         }, if (has) ({ newPhotos[which] = null; build() }) else null)
     }
 
@@ -431,12 +442,13 @@ class EditActivity : WalletBaseActivity() {
 
     private fun pickFormat() {
         val keys = Barcodes.FORMATS.keys.toList()
-        AlertDialog.Builder(this).setTitle(R.string.w_f_format).setSingleChoiceItems(keys.map { Barcodes.label(it) }.toTypedArray(), keys.indexOf(item.format)) { d, n ->
-            item = item.copy(format = keys[n])
-            autoFormat = false
-            d.dismiss()
-            build()
-        }.showPlenty(this)
+        PlentyDialogs.choose(this, getString(R.string.w_f_format), null, keys.map { k ->
+            PlentyChoice(Barcodes.label(k)) {
+                item = item.copy(format = k)
+                autoFormat = false
+                build()
+            }
+        }, picked = keys.indexOf(item.format))
     }
 
     private fun unitLabel(u: String) = when {
@@ -449,39 +461,47 @@ class EditActivity : WalletBaseActivity() {
         val field = android.widget.EditText(this).apply {
             inputType = InputType.TYPE_CLASS_NUMBER or InputType.TYPE_NUMBER_FLAG_DECIMAL
             hint = "50.00"
+            contentDescription = getString(R.string.w_gift_how_much)
             setTextColor(ink)
-            setHintTextColor(muted)
+            PlentyUi.readableHint(this)
             isSingleLine = true
+            minHeight = dp(48)
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
         }
         val box = android.widget.FrameLayout(this).apply { setPadding(dp(22), dp(6), dp(22), 0); addView(field) }
-        AlertDialog.Builder(this).setTitle(R.string.w_gift_how_much).setMessage(R.string.w_gift_how_much_text).setView(box)
+        PlentyAlertBuilder(this).setTitle(R.string.w_gift_how_much).setMessage(R.string.w_gift_how_much_text).setView(box)
             .setPositiveButton(R.string.w_save) { _, _ ->
                 Balance.parse(field.text.toString())?.let { item = item.copy(balance = Balance.write(it, true)); build() }
             }
             .setNegativeButton(R.string.w_later, null)
-            .showPlenty(this)
+            .show()
         field.requestFocus()
     }
 
     private fun pickUnit() {
-        val local = localCurrency()
+        val local = WalletFormat.currencyCode(this)
         val units = listOf("", "points", local) + listOf("AUD", "NZD", "USD", "EUR", "GBP").filter { it != local }
-        AlertDialog.Builder(this).setTitle(R.string.w_f_unit).setItems(units.map { unitLabel(it) }.toTypedArray()) { _, n ->
-            item = item.copy(unit = units[n])
-            build()
-        }.showPlenty(this)
+        PlentyDialogs.choose(this, getString(R.string.w_f_unit), null, units.map { u ->
+            PlentyChoice(unitLabel(u)) {
+                item = item.copy(unit = u)
+                build()
+            }
+        }, picked = units.indexOf(item.unit))
     }
 
     private fun chooseGroup() {
         val groups = store.groups()
         val names = listOf(getString(R.string.w_no_group)) + groups + getString(R.string.w_new_group)
-        AlertDialog.Builder(this).setTitle(R.string.w_f_group).setItems(names.toTypedArray()) { _, n ->
-            when (n) {
-                0 -> { item = item.copy(group = ""); build() }
-                names.lastIndex -> CardMenu.newGroup(this) { g -> item = item.copy(group = g); build() }
-                else -> { item = item.copy(group = groups[n - 1]); build() }
+        val picked = if (item.group.isEmpty()) 0 else groups.indexOf(item.group).let { if (it < 0) -1 else it + 1 }
+        PlentyDialogs.choose(this, getString(R.string.w_f_group), null, names.mapIndexed { n, name ->
+            PlentyChoice(name, null, false, if (n == names.lastIndex) R.drawable.w_ic_add else null) {
+                when (n) {
+                    0 -> { item = item.copy(group = ""); build() }
+                    names.lastIndex -> CardMenu.newGroup(this) { g -> item = item.copy(group = g); build() }
+                    else -> { item = item.copy(group = groups[n - 1]); build() }
+                }
             }
-        }.showPlenty(this)
+        }, picked = picked)
     }
 
     private fun pickDate(start: Long?, done: (Long) -> Unit) {
@@ -489,7 +509,7 @@ class EditActivity : WalletBaseActivity() {
         DatePickerDialog(this, { _, y, m, d ->
             val out = Calendar.getInstance().apply { clear(); set(y, m, d, 12, 0) }
             done(out.timeInMillis)
-        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show()
+        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).apply { weekStart(this) }.show()
     }
 
     private fun pickWhen() {
@@ -499,8 +519,16 @@ class EditActivity : WalletBaseActivity() {
                 val out = Calendar.getInstance().apply { clear(); set(y, m, d, h, min) }
                 item = item.copy(whenAt = out.timeInMillis)
                 build()
-            }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), android.text.format.DateFormat.is24HourFormat(this)).show()
-        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).show()
+            }, c.get(Calendar.HOUR_OF_DAY), c.get(Calendar.MINUTE), org.plentysoftware.theme.PlentyRegion.use24Hour(this)).show()
+        }, c.get(Calendar.YEAR), c.get(Calendar.MONTH), c.get(Calendar.DAY_OF_MONTH)).apply { weekStart(this) }.show()
+    }
+
+    /** The calendar's weeks start on the day set in Format. */
+    private fun weekStart(d: DatePickerDialog) {
+        try {
+            d.datePicker.firstDayOfWeek = org.plentysoftware.theme.PlentyRegion.firstDayOfWeek(this)
+        } catch (_: Exception) {
+        }
     }
 
     private fun save() {
@@ -527,7 +555,7 @@ class EditActivity : WalletBaseActivity() {
             if (old.front != i.front) store.dropFile(old.front)
             if (old.back != i.back) store.dropFile(old.back)
         }
-        org.plentysoftware.connect.ConnectSync.soon(this)
+        WalletSync.soon(this)
         if (isNew) startActivity(CardActivity.intent(this, i.id))
         setResult(Activity.RESULT_OK)
         finish()
@@ -556,6 +584,5 @@ class EditActivity : WalletBaseActivity() {
             a.startActivity(Intent(a, EditActivity::class.java).putExtra(EXTRA_NUMBER, number).putExtra(EXTRA_FORMAT, format.takeIf { it != WalletItem.NO_BARCODE } ?: "")
                 .putExtra(EXTRA_KIND, kind).putExtra(EXTRA_NAME, name).putExtra(EXTRA_GIFT, gift))
 
-        fun localCurrency(): String = try { java.util.Currency.getInstance(java.util.Locale.getDefault()).currencyCode } catch (_: Exception) { "AUD" }
     }
 }

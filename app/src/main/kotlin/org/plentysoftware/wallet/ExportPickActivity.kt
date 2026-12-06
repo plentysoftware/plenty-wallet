@@ -13,8 +13,8 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.RadioButton
 import android.widget.ScrollView
+import androidx.core.view.ViewCompat
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.appcompat.app.AlertDialog
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -24,7 +24,8 @@ import org.plentysoftware.share.PlentyExport
 import org.plentysoftware.share.PlentyProtect
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyTopBar
-import org.plentysoftware.ui.showPlenty
+import org.plentysoftware.ui.PlentyAlertBuilder
+import org.plentysoftware.ui.PlentyUi
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -50,7 +51,7 @@ class ExportPickActivity : WalletBaseActivity() {
         if (uri == null) return@registerForActivityResult
         ensureBackgroundThread {
             val ok = try {
-                contentResolver.openOutputStream(uri, "wt")?.use { it.write(e.bytes) } != null
+                contentResolver.openOutputStream(uri, "wt")?.use { e.writeTo(it) } != null
             } catch (_: Exception) {
                 false
             }
@@ -65,7 +66,8 @@ class ExportPickActivity : WalletBaseActivity() {
         super.onCreate(savedInstanceState)
         format = savedInstanceState?.getString("format") ?: intent.getStringExtra(EXTRA_FORMAT) ?: PLENTY
         val mine = store.all().filter { it.isMine }
-        savedInstanceState?.getStringArrayList("chosen")?.let { chosen.addAll(it) } ?: chosen.addAll(mine.map { it.id })
+        // with Keep ID cards on this phone only, ID cards go in only when you tick them yourself
+        savedInstanceState?.getStringArrayList("chosen")?.let { chosen.addAll(it) } ?: chosen.addAll(mine.filter { !idsOptIn(it) }.map { it.id })
         withSettings = savedInstanceState?.getBoolean("settings") ?: true
         withConnect = savedInstanceState?.getBoolean("connect") ?: false
 
@@ -101,6 +103,9 @@ class ExportPickActivity : WalletBaseActivity() {
 
     private fun mine() = store.all().filter { it.isMine }
 
+    /** An ID card that only goes in when ticked by hand (Keep ID cards on this phone only is on). */
+    private fun idsOptIn(i: WalletItem) = i.isId && WalletPrefs(this).idsPhoneOnly
+
     /** Why [i] can't go in the chosen file, or null if it can. */
     private fun whyNot(i: WalletItem): String? = when (format) {
         CATIMA -> if (i.isPass) getString(R.string.w_why_not_catima) else null
@@ -132,12 +137,22 @@ class ExportPickActivity : WalletBaseActivity() {
         val all = mine()
         val head = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.BOTTOM }
         head.addView(label(getString(R.string.w_export_what)), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-        val able = all.filter { whyNot(it) == null }
+        // Select all leaves out ID cards kept on this phone only: each of those is ticked on its own
+        val able = all.filter { whyNot(it) == null && !idsOptIn(it) }
         if (able.isNotEmpty()) {
             val allOn = able.all { it.id in chosen }
             head.addView(text(getString(if (allOn) R.string.w_select_none else R.string.w_select_all), 0.88f, textAccent, bold = true).apply {
                 setPadding(dp(10), dp(10), dp(6), dp(8))
+                minHeight = dp(48)
+                gravity = Gravity.CENTER_VERTICAL
                 isClickable = true
+                isFocusable = true
+                ViewCompat.setAccessibilityDelegate(this, object : androidx.core.view.AccessibilityDelegateCompat() {
+                    override fun onInitializeAccessibilityNodeInfo(host: View, info: androidx.core.view.accessibility.AccessibilityNodeInfoCompat) {
+                        super.onInitializeAccessibilityNodeInfo(host, info)
+                        info.className = "android.widget.Button"
+                    }
+                })
                 setOnClickListener {
                     if (allOn) chosen.removeAll(able.map { it.id }.toSet()) else chosen.addAll(able.map { it.id })
                     draw()
@@ -258,7 +273,7 @@ class ExportPickActivity : WalletBaseActivity() {
 
     private fun cardRow(i: WalletItem): View {
         val why = whyNot(i)
-        val sub = listOfNotNull(WalletStore.kindName(this, i), why).joinToString(" · ")
+        val sub = listOfNotNull(WalletStore.kindName(this, i), why, if (why == null && idsOptIn(i)) getString(R.string.w_export_id_opt_in) else null).joinToString(" · ")
         return checkRow(i.name, sub, i.id in chosen, why == null) { on -> if (on) chosen.add(i.id) else chosen.remove(i.id); draw() }
     }
 
@@ -267,9 +282,21 @@ class ExportPickActivity : WalletBaseActivity() {
     private fun export() {
         val items = picked()
         if (items.isEmpty() && !(format == PLENTY && (withSettings || withConnect))) return
-        // an ID card leaving the app asks for your fingerprint first, like showing it does
-        val id = items.firstOrNull { IdLock.needed(this, it) }
-        if (id != null) IdLock.ask(this, id) { write(items) } else write(items)
+        // an ID card leaving the app asks for your fingerprint first, like showing it does (always, when ID cards are
+        // kept on this phone only)
+        val id = items.firstOrNull { IdLock.needed(this, it) || idsOptIn(it) }
+        val go = { warnUnlocked { write(items) } }
+        if (id != null) IdLock.ask(this, id, always = true, go = go) else go()
+    }
+
+    /**
+     * Another app's file (Catima's, a pass, a spreadsheet) can't be locked with your backup password: when one is set,
+     * it says so before the file is made, so nothing leaves unlocked without you knowing.
+     */
+    private fun warnUnlocked(go: () -> Unit) {
+        if (format == PLENTY || !org.plentysoftware.share.PlentyBackupLock.isSet(this)) return go()
+        org.plentysoftware.ui.PlentyDialogs.show(this, getString(R.string.w_export_unlocked_title), getString(R.string.w_export_unlocked_text),
+            getString(R.string.w_export), go, getString(android.R.string.cancel))
     }
 
     private fun write(items: List<WalletItem>) {
@@ -316,16 +343,20 @@ class ExportPickActivity : WalletBaseActivity() {
         val field = EditText(this).apply {
             inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
             hint = getString(R.string.w_password_optional)
+            contentDescription = getString(R.string.w_password_optional)
             setTextColor(ink)
-            setHintTextColor(muted)
+            PlentyUi.readableHint(this)
+            isSingleLine = true
+            minHeight = dp(48)
+            imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_DONE
         }
         val box = FrameLayout(this).apply { setPadding(dp(20), dp(8), dp(20), 0); addView(field) }
-        AlertDialog.Builder(this).setTitle(R.string.w_fmt_catima).setMessage(R.string.w_catima_password_text).setView(box)
+        PlentyAlertBuilder(this).setTitle(R.string.w_fmt_catima).setMessage(R.string.w_catima_password_text).setView(box)
             .setPositiveButton(R.string.w_export) { _, _ ->
                 val pw = field.text.toString().takeIf { it.isNotEmpty() }?.toCharArray()
                 make("catima-${stamp()}.zip") { CatimaFormat.write(WalletData.outgoing(this, cards), pw) }
             }
-            .setNegativeButton(android.R.string.cancel, null).showPlenty(this)
+            .setNegativeButton(android.R.string.cancel, null).show()
     }
 
     private fun make(name: String, build: () -> ByteArray) {

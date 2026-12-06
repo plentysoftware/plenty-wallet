@@ -22,6 +22,7 @@ import com.journeyapps.barcodescanner.ScanOptions
 import org.plentysoftware.theme.PlentyTheme
 import org.plentysoftware.ui.PlentyTopBar
 import org.plentysoftware.ui.PlentyUi
+import org.plentysoftware.ui.choose
 import org.fossify.commons.extensions.setNavigationBarAppearance
 import org.fossify.commons.extensions.setStatusBarAppearance
 import org.fossify.commons.extensions.toast
@@ -57,6 +58,8 @@ class MainActivity : WalletBaseActivity() {
         val column = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         top = PlentyTopBar(this)
         top.setTitle(getString(R.string.w_wallet))
+        // sort, then the settings cog at the far right, like every Plenty app
+        top.addAction(org.fossify.commons.R.drawable.plenty_ic_sort, getString(R.string.w_sort_change)) { sortPicker() }
         top.addAction(org.fossify.commons.R.drawable.ic_settings_cog_vector, getString(R.string.w_settings)) {
             startActivity(Intent(this, WalletSettingsActivity::class.java))
         }
@@ -184,12 +187,11 @@ class MainActivity : WalletBaseActivity() {
         head.addView(label(getString(if (archivedView) R.string.w_archived else R.string.w_cards)), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         head.addView(text(getString(when (prefs.sort) { "name" -> R.string.w_sort_name; "added" -> R.string.w_sort_added; else -> R.string.w_sort_used }), 0.82f, muted).apply {
             setPadding(dp(8), 0, dp(4), dp(8))
+            minHeight = dp(48)
+            gravity = Gravity.BOTTOM
             isClickable = true
-            contentDescription = getString(R.string.w_sort_change)
-            setOnClickListener {
-                prefs.sort = when (prefs.sort) { "used" -> "name"; "name" -> "added"; else -> "used" }
-                draw()
-            }
+            contentDescription = getString(R.string.w_sort_change) + ". " + text
+            setOnClickListener { sortPicker() }
         })
         list.addView(head)
         if (prefs.look == "list" || query.isNotBlank()) rest.forEach { list.addView(row(it), lp(top = dp(8))) } else stack(rest)
@@ -331,6 +333,14 @@ class MainActivity : WalletBaseActivity() {
     }
 
     private fun open(i: WalletItem) = startActivity(CardActivity.intent(this, i.id))
+
+    /** Sort: the shared picker, a tick on the one in use. */
+    private fun sortPicker() {
+        val sorts = listOf("used" to R.string.w_sort_used, "name" to R.string.w_sort_name, "added" to R.string.w_sort_added)
+        org.plentysoftware.ui.PlentyDialogs.choose(this, getString(R.string.w_sort), null, sorts.map { (key, name) ->
+            org.plentysoftware.ui.PlentyChoice(getString(name)) { prefs.sort = key; draw() }
+        }, picked = sorts.indexOfFirst { it.first == prefs.sort })
+    }
 
     // ---------------------------------------------------------------- adding
 
