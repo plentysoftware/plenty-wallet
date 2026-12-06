@@ -1,12 +1,12 @@
 name: Household
 # Joins this app to a test Plenty Connect household on an Android emulator and goes through every screen, joined
 # (the shared workflow and its test household are in plentysoftware/plenty-apps). Runs on every push to main and the
-# round's work branches (p1-..., p2-...), or by hand. Screenshots and a report go to the ci-results branch (folder
+# round's work branches (p1-..., p2-..., p3-...), or by hand. Screenshots and a report go to the ci-results branch (folder
 # "household", or "household-<branch>" for a work branch; "-release" after it for the release build).
 on:
   workflow_dispatch:
   push:
-    branches: [main, 'p1-*', 'p2-*']
+    branches: [main, 'p1-*', 'p2-*', 'p3-*']
 concurrency:
   group: household-${{ github.ref }}
   cancel-in-progress: true

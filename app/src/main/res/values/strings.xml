@@ -374,6 +374,12 @@
     <string name="w_sync_private_only">Your server only keeps this kind of card private, so it couldn\'t be shared. It stays yours.</string>
     <string name="w_sync_taken">A card couldn\'t be saved because another one already has its name on the server. It\'s tried again at the next sync.</string>
     <string name="w_sync_refused">Your Plenty Connect server didn\'t take a card. It stays on this phone and is tried again at the next sync.</string>
+    <string name="w_sync_refused_said">Your Plenty Connect server didn\'t take a card (it said “%1$s”). The card stays on this phone and is tried again at the next sync.</string>
+    <string name="w_sync_card_said">%1$s: %2$s</string>
+    <plurals name="w_sync_more">
+        <item quantity="one">%d more card wasn\'t saved there either.</item>
+        <item quantity="other">%d more cards weren\'t saved there either.</item>
+    </plurals>
     <string name="w_perm_camera_why">To scan a card\'s barcode, and to take photos of the front and back of a card.</string>
     <string name="w_perm_notifications_why">For reminders: a pass on the day, a card about to run out, and a gift card running low.</string>
 </resources>

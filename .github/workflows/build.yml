@@ -1,5 +1,5 @@
 name: Build
-# Builds Plenty Wallet and runs its tests on every push. On the round's work branches (p1-..., p2-...) the result,
+# Builds Plenty Wallet and runs its tests on every push. On the round's work branches (p1-..., p2-..., p3-...) the result,
 # errors included, also goes to the ci-results branch (folder build-<branch>, latest.md).
 permissions:
   contents: write
@@ -30,7 +30,7 @@ jobs:
           path: app/build/outputs/apk/foss/debug/*.apk
       # the result on the ci-results branch (only for pushes to work branches; main keeps its checks)
       - name: Save the report
-        if: always() && github.event_name == 'push' && (startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-'))
+        if: always() && github.event_name == 'push' && (startsWith(github.ref_name, 'p1-') || startsWith(github.ref_name, 'p2-') || startsWith(github.ref_name, 'p3-'))
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
