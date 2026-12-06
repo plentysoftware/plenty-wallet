@@ -358,9 +358,9 @@
     <string name="w_s_leaves">What leaves your phone</string>
     <string name="w_leaves_text">Only what you send: to your own Plenty Connect server if you join one, to your other phone or a folder if you set that up, to a pass\'s issuer when it checks for a new gate or time, and to the app or person you choose when you share or export. Add to calendar puts a card\'s name and dates on your own calendar on Plenty Connect (or hands them to the calendar app you pick), never its number or barcode. ID cards are never shared, stay out of shortcuts, the widget and the Quick Settings tile, and ask for your fingerprint before they\'re exported.</string>
     <!-- 0.20.0 -->
-    <string name="w_credit_catima">Catima (Sylvia van Os and others, GPL-3.0): ideas and its backup format</string>
-    <string name="w_credit_fosswallet">FossWallet (SeineEloquenz, GPL-3.0): reading Apple Wallet passes</string>
-    <string name="w_credit_zxing">ZXing (Apache-2.0): drawing and reading barcodes</string>
+    <string name="w_credit_catima">Catima (GPL-3.0)</string>
+    <string name="w_credit_fosswallet">FossWallet (GPL-3.0)</string>
+    <string name="w_credit_zxing">ZXing (Apache-2.0)</string>
     <string name="w_remove_group_info">Its cards stay, just without a group.</string>
     <string name="w_send_once">Send to a phone nearby</string>
     <string name="w_send_once_info">A QR code their Plenty Wallet scans (Settings, Your data, Move to a new phone, Receive), photos and pass included. Nothing goes through a server.</string>

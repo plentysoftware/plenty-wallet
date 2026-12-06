@@ -214,9 +214,10 @@ class ExportPickActivity : WalletBaseActivity() {
         gravity = Gravity.CENTER_VERTICAL
         setPadding(dp(10), dp(10), dp(16), dp(10))
         minimumHeight = dp(56)
-        isClickable = true
         background = ripple(card, 0)
-        setOnClickListener { onClick() }
+        // the chosen one is already chosen: only the others can be tapped
+        if (!on) setOnClickListener { onClick() }
+        isClickable = !on
         addView(RadioButton(this@ExportPickActivity).apply {
             isChecked = on
             isClickable = false

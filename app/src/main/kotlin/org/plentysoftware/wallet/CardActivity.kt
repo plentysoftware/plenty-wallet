@@ -523,7 +523,7 @@ object CardMenu {
         if (!i.isId) add(R.string.w_share, R.drawable.w_ic_share) { share(a, i) }
         if (!i.isId) add(R.string.w_add_to_home, R.drawable.w_ic_widget) { if (!Shortcuts.pin(a, i)) a.toast(R.string.w_cant_pin) }
         if (WalletCalendar.choices(i).isNotEmpty()) add(R.string.w_add_to_calendar, R.drawable.w_ic_calendar) { WalletCalendar.add(a, i) }
-        add(if (i.archived) R.string.w_unarchive else R.string.w_archive, R.drawable.w_ic_folder) { store.put(i.copy(archived = !i.archived)); sync(a) }
+        add(if (i.archived) R.string.w_unarchive else R.string.w_archive, org.fossify.commons.R.drawable.plenty_ic_archive) { store.put(i.copy(archived = !i.archived)); sync(a) }
         add(if (i.isMine) R.string.w_delete else R.string.w_remove_shared, R.drawable.w_ic_bin, danger = true) {
             PlentyDialogs.show(a, a.getString(R.string.w_delete_title, i.name), a.getString(if (i.isMine) R.string.w_delete_bin else R.string.w_remove_shared_text),
                 a.getString(R.string.w_delete), {

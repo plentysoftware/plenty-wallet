@@ -258,7 +258,10 @@ class WalletSettingsActivity : WalletBaseActivity() {
                     // asked for now: check whatever the connection
                     prefs.passUpdates = "any"
                     val n = try { PassUpdates.updateAll(this, quiet = true) } finally { prefs.passUpdates = was }
-                    runOnUiThread { toast(resources.getQuantityString(R.plurals.w_n_updated, n, n)) }
+                    // said in a box that stays (a toast is easy to miss)
+                    runOnUiThread {
+                        if (!isDestroyed) PlentyDialogs.show(this, s(R.string.w_update_now), resources.getQuantityString(R.plurals.w_n_updated, n, n), s(android.R.string.ok), {})
+                    }
                 }
             },
             SettingsRow.Note(s(R.string.w_updates_privacy)),
