@@ -2,7 +2,8 @@
 
 ## Problems
 
-None found.
+- Nothing happened after tapping **Settings > Plenty Connect > Sync now**
+- Nothing happened after tapping **Settings > Plenty Connect > Encrypted link, On**
 Screen: normal, 1080x2400
 
 
@@ -61,122 +62,174 @@ light: main screen: From your other phone (card), Card > More (changed)
 ![light: tab Add](shots/014-light-tab-add.png)  
 light: tab Add
 
-![light: top bar Most used first](shots/015-light-top-bar-most-used-first.png)  
+![light: top bar Change the order](shots/015-light-top-bar-change-the-order.png)  
+light: top bar Change the order
+
+![light: top bar Most used first](shots/016-light-top-bar-most-used-first.png)  
 light: top bar Most used first
 
-![light: top bar From your old phone (card), Card](shots/016-light-top-bar-from-your-old-phone-card-card.png)  
+![light: top bar From your old phone (card), Card](shots/017-light-top-bar-from-your-old-phone-card-card.png)  
 light: top bar From your old phone (card), Card
 
-![light: settings](shots/017-light-settings.png)  
+![light: settings](shots/018-light-settings.png)  
 light: settings
 
-![Settings > Showing a card, Stacked like a wallet](shots/018-settings-showing-a-card-stacked-like-a-wallet.png)  
-Settings > Showing a card, Stacked like a wallet
-
-- Settings > Showing a card, Stacked like a wallet: opened a new screen or dialog
-
-![Settings > Groups, Shopping, Tickets, ID, Fuel](shots/019-settings-groups-shopping-tickets-id-fuel.png)  
-Settings > Groups, Shopping, Tickets, ID, Fuel
-
-- Settings > Groups, Shopping, Tickets, ID, Fuel: opened a new screen or dialog
-
-![Settings > Pass updates, Any connection](shots/020-settings-pass-updates-any-connection.png)  
-Settings > Pass updates, Any connection
-
-- Settings > Pass updates, Any connection: opened a new screen or dialog
-
-![Settings > Widget and shortcuts](shots/021-settings-widget-and-shortcuts.png)  
-Settings > Widget and shortcuts
-
-- Settings > Widget and shortcuts: opened a new screen or dialog
-
-![Settings > Make it yours](shots/022-settings-make-it-yours.png)  
-Settings > Make it yours
-
-- Settings > Make it yours: opened a new screen or dialog
-
-![Settings > Accessibility](shots/023-settings-accessibility.png)  
-Settings > Accessibility
-
-- Settings > Accessibility: opened a new screen or dialog
-
-![Settings > Language and region](shots/024-settings-language-and-region.png)  
-Settings > Language and region
-
-- Settings > Language and region: opened a new screen or dialog
-
-![Settings > Notifications, Reminders on](shots/025-settings-notifications-reminders-on.png)  
-Settings > Notifications, Reminders on
-
-- Settings > Notifications, Reminders on: opened a new screen or dialog
-
-![Settings > Plenty Connect](shots/026-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/019-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen or dialog
 
-![Settings > Your data](shots/027-settings-your-data.png)  
+- Settings > Plenty Connect > Sync now: **nothing happened**
+
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes
+
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen or dialog
+
+![Settings > Plenty Connect > About Sync in the background](shots/021-settings-plenty-connect-about-sync-in-the-background.png)  
+Settings > Plenty Connect > About Sync in the background
+
+- Settings > Plenty Connect > About Sync in the background: opened a new screen or dialog
+
+- Settings > Plenty Connect > Encrypted link, On: **nothing happened**
+
+![Settings > Plenty Connect > About Encrypted link](shots/022-settings-plenty-connect-about-encrypted-link.png)  
+Settings > Plenty Connect > About Encrypted link
+
+- Settings > Plenty Connect > About Encrypted link: opened a new screen or dialog
+
+- Settings > Plenty Connect > Cards, passes and tickets: changed something on the page
+
+![Settings > Plenty Connect > Cards, passes and tickets (changed)](shots/023-settings-plenty-connect-cards-passes-and-tickets-changed.png)  
+Settings > Plenty Connect > Cards, passes and tickets (changed)
+
+![Settings > Other ways to sync](shots/024-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
+
+- Settings > Other ways to sync: opened a new screen or dialog
+
+![Settings > Other ways to sync > Sync with your other phone, Off](shots/025-settings-other-ways-to-sync-sync-with-your-other-phone-off.png)  
+Settings > Other ways to sync > Sync with your other phone, Off
+
+- Settings > Other ways to sync > Sync with your other phone, Off: opened a new screen or dialog
+
+![Settings > Other ways to sync > About Sync with your other phone](shots/026-settings-other-ways-to-sync-about-sync-with-your-other-phone.png)  
+Settings > Other ways to sync > About Sync with your other phone
+
+- Settings > Other ways to sync > About Sync with your other phone: opened a new screen or dialog
+
+![Settings > Other ways to sync > Sync through a folder, Off](shots/027-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
+
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen or dialog
+
+![Settings > Other ways to sync > About Sync through a folder](shots/028-settings-other-ways-to-sync-about-sync-through-a-folder.png)  
+Settings > Other ways to sync > About Sync through a folder
+
+- Settings > Other ways to sync > About Sync through a folder: opened a new screen or dialog
+
+![Settings > Your data](shots/029-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/028-settings-recycle-bin.png)  
-Settings > Recycle bin
+![Settings > Your data > Choose what to export](shots/030-settings-your-data-choose-what-to-export.png)  
+Settings > Your data > Choose what to export
 
-- Settings > Recycle bin: opened a new screen or dialog
+- Settings > Your data > Choose what to export: opened a new screen or dialog
 
-![Settings > About Recycle bin](shots/029-settings-about-recycle-bin.png)  
-Settings > About Recycle bin
+![Settings > Your data > Choose what to export > Catima. For Catima: your cards, not passes (.zip)](shots/031-settings-your-data-choose-what-to-export-catima-for-catima-y.png)  
+Settings > Your data > Choose what to export > Catima. For Catima: your cards, not passes (.zip)
 
-- Settings > About Recycle bin: opened a new screen or dialog
+- Settings > Your data > Choose what to export > Catima. For Catima: your cards, not passes (.zip): opened a new screen or dialog
 
-![Settings > Privacy and security](shots/030-settings-privacy-and-security.png)  
-Settings > Privacy and security
+![Settings > Your data > Choose what to export > Showing a card](shots/032-settings-your-data-choose-what-to-export-showing-a-card.png)  
+Settings > Your data > Choose what to export > Showing a card
 
-- Settings > Privacy and security: opened a new screen or dialog
+- Settings > Your data > Choose what to export > Showing a card: opened a new screen or dialog
 
-![Settings > Advanced](shots/031-settings-advanced.png)  
-Settings > Advanced
+![Settings > Your data > Choose what to export > Groups](shots/033-settings-your-data-choose-what-to-export-groups.png)  
+Settings > Your data > Choose what to export > Groups
 
-- Settings > Advanced: opened a new screen or dialog
+- Settings > Your data > Choose what to export > Groups: opened a new screen or dialog
 
-- Settings > Help: opened another app (com.android.chrome)
+![Settings > Your data > Choose what to export > Pass updates](shots/034-settings-your-data-choose-what-to-export-pass-updates.png)  
+Settings > Your data > Choose what to export > Pass updates
 
-![Settings > About](shots/032-settings-about.png)  
-Settings > About
+- Settings > Your data > Choose what to export > Pass updates: opened a new screen or dialog
 
-- Settings > About: opened a new screen or dialog
+![Settings > Your data > Choose what to export > Notifications](shots/035-settings-your-data-choose-what-to-export-notifications.png)  
+Settings > Your data > Choose what to export > Notifications
+
+- Settings > Your data > Choose what to export > Notifications: opened a new screen or dialog
+
+![Settings > Your data > Choose what to export > Permissions](shots/036-settings-your-data-choose-what-to-export-permissions.png)  
+Settings > Your data > Choose what to export > Permissions
+
+- Settings > Your data > Choose what to export > Permissions: opened a new screen or dialog
+
+![Settings > Your data > Choose what to export > Make it yours](shots/037-settings-your-data-choose-what-to-export-make-it-yours.png)  
+Settings > Your data > Choose what to export > Make it yours
+
+- Settings > Your data > Choose what to export > Make it yours: opened a new screen or dialog
+
+![Settings > Your data > Choose what to export > Accessibility](shots/038-settings-your-data-choose-what-to-export-accessibility.png)  
+Settings > Your data > Choose what to export > Accessibility
+
+- Settings > Your data > Choose what to export > Accessibility: opened a new screen or dialog
+
+![Settings > Your data > Choose what to export > Language and region](shots/039-settings-your-data-choose-what-to-export-language-and-region.png)  
+Settings > Your data > Choose what to export > Language and region
+
+- Settings > Your data > Choose what to export > Language and region: opened a new screen or dialog
+
+![Settings > Your data > Choose what to export > Format](shots/040-settings-your-data-choose-what-to-export-format.png)  
+Settings > Your data > Choose what to export > Format
+
+- Settings > Your data > Choose what to export > Format: opened a new screen or dialog
+
+![Settings > Your data > Choose what to export > Privacy and security](shots/041-settings-your-data-choose-what-to-export-privacy-and-securit.png)  
+Settings > Your data > Choose what to export > Privacy and security
+
+- Settings > Your data > Choose what to export > Privacy and security: opened a new screen or dialog
+
+- Settings > Your data > Choose what to export > Help: opened another app (com.android.chrome)
+
+![Settings > Your data > Choose what to export > About](shots/042-settings-your-data-choose-what-to-export-about.png)  
+Settings > Your data > Choose what to export > About
+
+- Settings > Your data > Choose what to export > About: opened a new screen or dialog
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["Old Pixel", "dev_NEwTH-UH.", "removed", null], ["Work phone", "dev_yTXGU2za.", "on", null], ["Google sdk_gphone64_x86_64", "dev_1G5a5waT.", "on", null]], "records": {"wallet": {"dev_1G5a5waT.": 1, "dev_yTXGU2za.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:XSYQygzd59fNWjiNP3QSuXjNmc8NB6bGi8lszXoc9uKgYqgmBA", "dev_RjxoGSz5.", "removed", null], ["s1:ZF5aYXaZVkHsXWFeR055NuTr7IIPupZwI495KqxtaIBwYv3mTG0", "dev_JnR53mbD.", "on", null], ["s1:iyNuRwhbRd4asKRzHpl4s7_69MAltA9DRwDQXN4fkPemCcqPn5FWjrHhgvBPA8HplEEElKFb", "dev_rUhQ8Wj-.", "on", null]], "records": {"wallet": {"dev_JnR53mbD.": 1, "dev_rUhQ8Wj-.": 1}}}
 
-![reinstalled: first open 1](shots/033-reinstalled-first-open-1.png)  
+![reinstalled: first open 1](shots/043-reinstalled-first-open-1.png)  
 reinstalled: first open 1
 
-![reinstalled: first open 2](shots/034-reinstalled-first-open-2.png)  
+![reinstalled: first open 2](shots/044-reinstalled-first-open-2.png)  
 reinstalled: first open 2
 
-![reinstalled: first open 3](shots/035-reinstalled-first-open-3.png)  
+![reinstalled: first open 3](shots/045-reinstalled-first-open-3.png)  
 reinstalled: first open 3
 
-![reinstalled: after Use Plenty Connect](shots/036-reinstalled-after-use-plenty-connect.png)  
+![reinstalled: after Use Plenty Connect](shots/046-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["Old Pixel", "dev_NEwTH-UH.", "removed", null], ["Work phone", "dev_yTXGU2za.", "on", null], ["Google sdk_gphone64_x86_64", "dev_1G5a5waT.", "removed", "dev_dwVRAHiR1tbl"], ["Google sdk_gphone64_x86_64", "dev_dwVRAHiR.", "on", null]], "records": {"wallet": {"dev_dwVRAHiR.": 1, "dev_yTXGU2za.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:XSYQygzd59fNWjiNP3QSuXjNmc8NB6bGi8lszXoc9uKgYqgmBA", "dev_RjxoGSz5.", "removed", null], ["s1:ZF5aYXaZVkHsXWFeR055NuTr7IIPupZwI495KqxtaIBwYv3mTG0", "dev_JnR53mbD.", "on", null], ["s1:iyNuRwhbRd4asKRzHpl4s7_69MAltA9DRwDQXN4fkPemCcqPn5FWjrHhgvBPA8HplEEElKFb", "dev_rUhQ8Wj-.", "removed", "dev_Axy-RGztXrKs"], ["s1:iyNuRwhbRd4asKRzHpl4s7_69MAltA9DRwDQXN4fkPemCcqPn5FWjrHhgvBPA8HplEEElKFb", "dev_Axy-RGzt.", "on", null]], "records": {"wallet": {"dev_Axy-RGzt.": 1, "dev_JnR53mbD.": 1}}}
 
-![reinstalled: main screen](shots/037-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/047-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/038-plenty-connect-page.png)  
+![Plenty Connect page](shots/048-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/039-left-plenty-connect.png)  
+![left Plenty Connect](shots/049-left-plenty-connect.png)  
 left Plenty Connect
 
-- left and joined again: {"devices": [["Old Pixel", "dev_NEwTH-UH.", "removed", null], ["Work phone", "dev_yTXGU2za.", "on", null], ["Google sdk_gphone64_x86_64", "dev_1G5a5waT.", "removed", "dev_dwVRAHiR1tbl"], ["Google sdk_gphone64_x86_64", "dev_dwVRAHiR.", "on", null]], "records": {"wallet": {"dev_dwVRAHiR.": 1, "dev_yTXGU2za.": 1}}}
+- left and joined again: {"devices": [["s1:XSYQygzd59fNWjiNP3QSuXjNmc8NB6bGi8lszXoc9uKgYqgmBA", "dev_RjxoGSz5.", "removed", null], ["s1:ZF5aYXaZVkHsXWFeR055NuTr7IIPupZwI495KqxtaIBwYv3mTG0", "dev_JnR53mbD.", "on", null], ["s1:iyNuRwhbRd4asKRzHpl4s7_69MAltA9DRwDQXN4fkPemCcqPn5FWjrHhgvBPA8HplEEElKFb", "dev_rUhQ8Wj-.", "removed", "dev_Axy-RGztXrKs"], ["s1:iyNuRwhbRd4asKRzHpl4s7_69MAltA9DRwDQXN4fkPemCcqPn5FWjrHhgvBPA8HplEEElKFb", "dev_Axy-RGzt.", "on", null]], "records": {"wallet": {"dev_Axy-RGzt.": 1, "dev_JnR53mbD.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -186,12 +239,13 @@ left Plenty Connect
   Groceries list, a Wi-Fi note (view only), Aunty May (a family contact), a library card in Wallet.
 - Declan's old phone (removed from the server): one of each thing for every app, "From your old phone (…)". They must come back.
 - Declan's work phone (still on the server): one of each, "From your other phone (…)". They stay that phone's.
-- Recordings (with their audio): one from the old phone, one from the work phone, and "Sam's voice memo" shared with Declan, view only.
+- Recordings (with their audio): from the old phone, a plain one, a WAV meeting with a description, transcript and markers, a FLAC
+  song idea and a 41 MB WAV lecture (sent in pieces); one from the work phone; and "Sam's voice memo" shared with Declan, view only.
 - Recipes: a meal on the plan with each recipe. Warranty: a warranty. Plants: a home with a plant in it. Files: Declan's settings with two clouds, from the old phone.
 - Talk: a contact, a call and a text from each phone (and the same for Contacts, Phone and Messages on their own).
 
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.16.0 on port 8787, data in /tmp/household-qEL0a6
+Plenty Connect 0.20.0 on port 8787, data in /tmp/household-egrk4D
 ```
