@@ -1,9 +1,9 @@
 # build-p2-wallet: success
 
-- commit: e3d4988813b21fafae9c8df30fa1c2cf9d8e32dc
+- commit: 43fae34b5054bf702051c865544ddedc57c4901e
 - ref: p2-wallet
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47591683397
-- time: 2026-12-06T01:23:55Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47594960299
+- time: 2026-12-06T01:54:39Z
 
 ## Errors
 ```
@@ -88,16 +88,16 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
 
 > Task :app:compileFossDebugKotlin
-w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/ExportPickActivity.kt:237:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/ExportPickActivity.kt:268:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/ExportPickActivity.kt:238:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/ExportPickActivity.kt:269:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/MainActivity.kt:233:84 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Long'.
 
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
-> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:bundleFossDebugClassesToRuntimeJar
+> Task :app:bundleFossDebugClassesToCompileJar
 > Task :app:mergeProjectDexFossDebug
 
 > Task :app:compileFossDebugUnitTestKotlin
@@ -113,7 +113,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/test/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796520098110.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796521897740.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/build/reports/problems/problems-report.html
 
@@ -123,11 +123,11 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 18s
+BUILD SUCCESSFUL in 2m 59s
 74 actionable tasks: 74 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-<testsuite name="org.plentysoftware.wallet.IdsPhoneOnlyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T01:23:38.929Z" hostname="runnervm5g69j" time="7.272">
-<testsuite name="org.plentysoftware.wallet.Wallet020Test" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T01:23:46.212Z" hostname="runnervm5g69j" time="0.709">
-<testsuite name="org.plentysoftware.wallet.Wallet060Test" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-06T01:23:46.945Z" hostname="runnervm5g69j" time="1.453">
-<testsuite name="org.plentysoftware.wallet.WalletCoreTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-06T01:23:48.402Z" hostname="runnervm5g69j" time="1.178">
+<testsuite name="org.plentysoftware.wallet.IdsPhoneOnlyTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-06T01:54:19.487Z" hostname="runnervm5g69j" time="6.822">
+<testsuite name="org.plentysoftware.wallet.Wallet020Test" tests="11" skipped="0" failures="0" errors="0" timestamp="2026-12-06T01:54:26.323Z" hostname="runnervm5g69j" time="0.864">
+<testsuite name="org.plentysoftware.wallet.Wallet060Test" tests="16" skipped="0" failures="0" errors="0" timestamp="2026-12-06T01:54:27.203Z" hostname="runnervm5g69j" time="1.284">
+<testsuite name="org.plentysoftware.wallet.WalletCoreTest" tests="23" skipped="0" failures="0" errors="0" timestamp="2026-12-06T01:54:28.492Z" hostname="runnervm5g69j" time="1.568">
 ```
