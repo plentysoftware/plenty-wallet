@@ -1,9 +1,9 @@
 # screens-p2-wallet: success
 
-- commit: e3d4988813b21fafae9c8df30fa1c2cf9d8e32dc
+- commit: 43fae34b5054bf702051c865544ddedc57c4901e
 - ref: p2-wallet
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47591683391
-- time: 2026-12-06T01:47:24Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47594960246
+- time: 2026-12-06T02:23:05Z
 
 ## Errors
 ```
@@ -104,9 +104,9 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a new screen or dialog
-- Settings > About > Catima (Sylvia van Os and others, GPL-3.0): ideas and its backup format: opened another app (com.android.chrome)
-- Settings > About > FossWallet (SeineEloquenz, GPL-3.0): reading Apple Wallet passes: **nothing happened**
-- Settings > About > ZXing (Apache-2.0): drawing and reading barcodes: opened another app (com.android.chrome)
+- Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
+- Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
+- Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
 ## dark (true black)
 
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-3 problems
+1 problems
 ```

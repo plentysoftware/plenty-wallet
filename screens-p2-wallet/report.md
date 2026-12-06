@@ -2,9 +2,7 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Pass updates > Check now**
 - Nothing happened after tapping **Settings > About > Version, 0.20.0 (12)**
-- Nothing happened after tapping **Settings > About > FossWallet (SeineEloquenz, GPL-3.0): reading Apple Wallet passes**
 Screen: normal, 1080x2400
 
 
@@ -112,117 +110,117 @@ Settings > Your data > About Move to a new phone
 
 - Settings > Your data > About Move to a new phone: opened a new screen or dialog
 
-![Settings > Your data > Other apps and files](shots/024-settings-your-data-other-apps-and-files.png)  
-Settings > Your data > Other apps and files
+- Settings > Your data > Other apps and files: opened another app (com.google.android.apps.nexuslauncher)
 
-- Settings > Your data > Other apps and files: opened a new screen or dialog
-
-![Settings > Your data > About Other apps and files](shots/025-settings-your-data-about-other-apps-and-files.png)  
+![Settings > Your data > About Other apps and files](shots/024-settings-your-data-about-other-apps-and-files.png)  
 Settings > Your data > About Other apps and files
 
 - Settings > Your data > About Other apps and files: opened a new screen or dialog
 
-![Settings > Your data > What's stored](shots/026-settings-your-data-what-s-stored.png)  
+![Settings > Your data > What's stored](shots/025-settings-your-data-what-s-stored.png)  
 Settings > Your data > What's stored
 
 - Settings > Your data > What's stored: opened a new screen or dialog
 
-![Settings > Your data > About What's stored](shots/027-settings-your-data-about-what-s-stored.png)  
+![Settings > Your data > About What's stored](shots/026-settings-your-data-about-what-s-stored.png)  
 Settings > Your data > About What's stored
 
 - Settings > Your data > About What's stored: opened a new screen or dialog
 
-![Settings > Recycle bin](shots/028-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/027-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen or dialog
 
-![Settings > Showing a card](shots/029-settings-showing-a-card.png)  
+![Settings > Showing a card](shots/028-settings-showing-a-card.png)  
 Settings > Showing a card
 
 - Settings > Showing a card: opened a new screen or dialog
 
 - Settings > Showing a card > Full brightness: changed something on the page
 
-![Settings > Showing a card > Full brightness (changed)](shots/030-settings-showing-a-card-full-brightness-changed.png)  
+![Settings > Showing a card > Full brightness (changed)](shots/029-settings-showing-a-card-full-brightness-changed.png)  
 Settings > Showing a card > Full brightness (changed)
 
-![Settings > Showing a card > About Full brightness](shots/031-settings-showing-a-card-about-full-brightness.png)  
+![Settings > Showing a card > About Full brightness](shots/030-settings-showing-a-card-about-full-brightness.png)  
 Settings > Showing a card > About Full brightness
 
 - Settings > Showing a card > About Full brightness: opened a new screen or dialog
 
 - Settings > Showing a card > Keep the screen on: changed something on the page
 
-![Settings > Showing a card > Keep the screen on (changed)](shots/032-settings-showing-a-card-keep-the-screen-on-changed.png)  
+![Settings > Showing a card > Keep the screen on (changed)](shots/031-settings-showing-a-card-keep-the-screen-on-changed.png)  
 Settings > Showing a card > Keep the screen on (changed)
 
-![Settings > Showing a card > About Keep the screen on](shots/033-settings-showing-a-card-about-keep-the-screen-on.png)  
+![Settings > Showing a card > About Keep the screen on](shots/032-settings-showing-a-card-about-keep-the-screen-on.png)  
 Settings > Showing a card > About Keep the screen on
 
 - Settings > Showing a card > About Keep the screen on: opened a new screen or dialog
 
-![Settings > Showing a card > Look, Stacked like a wallet](shots/034-settings-showing-a-card-look-stacked-like-a-wallet.png)  
+![Settings > Showing a card > Look, Stacked like a wallet](shots/033-settings-showing-a-card-look-stacked-like-a-wallet.png)  
 Settings > Showing a card > Look, Stacked like a wallet
 
 - Settings > Showing a card > Look, Stacked like a wallet: opened a new screen or dialog
 
-![Settings > Showing a card > About Look](shots/035-settings-showing-a-card-about-look.png)  
+![Settings > Showing a card > About Look](shots/034-settings-showing-a-card-about-look.png)  
 Settings > Showing a card > About Look
 
 - Settings > Showing a card > About Look: opened a new screen or dialog
 
-![Settings > Showing a card > Order, Most used first](shots/036-settings-showing-a-card-order-most-used-first.png)  
+![Settings > Showing a card > Order, Most used first](shots/035-settings-showing-a-card-order-most-used-first.png)  
 Settings > Showing a card > Order, Most used first
 
 - Settings > Showing a card > Order, Most used first: opened a new screen or dialog
 
-![Settings > Groups](shots/037-settings-groups.png)  
+![Settings > Groups](shots/036-settings-groups.png)  
 Settings > Groups
 
 - Settings > Groups: opened a new screen or dialog
 
-![Settings > Groups > Shopping, 0 cards](shots/038-settings-groups-shopping-0-cards.png)  
+![Settings > Groups > Shopping, 0 cards](shots/037-settings-groups-shopping-0-cards.png)  
 Settings > Groups > Shopping, 0 cards
 
 - Settings > Groups > Shopping, 0 cards: opened a new screen or dialog
 
-![Settings > Groups > Tickets, 0 cards](shots/039-settings-groups-tickets-0-cards.png)  
+![Settings > Groups > Tickets, 0 cards](shots/038-settings-groups-tickets-0-cards.png)  
 Settings > Groups > Tickets, 0 cards
 
 - Settings > Groups > Tickets, 0 cards: opened a new screen or dialog
 
-![Settings > Groups > ID, 0 cards](shots/040-settings-groups-id-0-cards.png)  
+![Settings > Groups > ID, 0 cards](shots/039-settings-groups-id-0-cards.png)  
 Settings > Groups > ID, 0 cards
 
 - Settings > Groups > ID, 0 cards: opened a new screen or dialog
 
-![Settings > Groups > Fuel, 0 cards](shots/041-settings-groups-fuel-0-cards.png)  
+![Settings > Groups > Fuel, 0 cards](shots/040-settings-groups-fuel-0-cards.png)  
 Settings > Groups > Fuel, 0 cards
 
 - Settings > Groups > Fuel, 0 cards: opened a new screen or dialog
 
-![Settings > Groups > New group](shots/042-settings-groups-new-group.png)  
+![Settings > Groups > New group](shots/041-settings-groups-new-group.png)  
 Settings > Groups > New group
 
 - Settings > Groups > New group: opened a new screen or dialog
 
-![Settings > Pass updates](shots/043-settings-pass-updates.png)  
+![Settings > Pass updates](shots/042-settings-pass-updates.png)  
 Settings > Pass updates
 
 - Settings > Pass updates: opened a new screen or dialog
 
-![Settings > Pass updates > Pass updates, Any connection](shots/044-settings-pass-updates-pass-updates-any-connection.png)  
+![Settings > Pass updates > Pass updates, Any connection](shots/043-settings-pass-updates-pass-updates-any-connection.png)  
 Settings > Pass updates > Pass updates, Any connection
 
 - Settings > Pass updates > Pass updates, Any connection: opened a new screen or dialog
 
-![Settings > Pass updates > About Pass updates](shots/045-settings-pass-updates-about-pass-updates.png)  
+![Settings > Pass updates > About Pass updates](shots/044-settings-pass-updates-about-pass-updates.png)  
 Settings > Pass updates > About Pass updates
 
 - Settings > Pass updates > About Pass updates: opened a new screen or dialog
 
-- Settings > Pass updates > Check now: **nothing happened**
+![Settings > Pass updates > Check now](shots/045-settings-pass-updates-check-now.png)  
+Settings > Pass updates > Check now
+
+- Settings > Pass updates > Check now: opened a new screen or dialog
 
 ![Settings > Pass updates > About Check now](shots/046-settings-pass-updates-about-check-now.png)  
 Settings > Pass updates > About Check now
@@ -676,11 +674,11 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a new screen or dialog
 
-- Settings > About > Catima (Sylvia van Os and others, GPL-3.0): ideas and its backup format: opened another app (com.android.chrome)
+- Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
 
-- Settings > About > FossWallet (SeineEloquenz, GPL-3.0): reading Apple Wallet passes: **nothing happened**
+- Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 
-- Settings > About > ZXing (Apache-2.0): drawing and reading barcodes: opened another app (com.android.chrome)
+- Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
 
 ## dark (true black)
