@@ -3,7 +3,6 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Make it yours > About Spacing**
-- Nothing happened after tapping **Settings > Make it yours > Names under the tabs, Always**
 Screen: tablet, 1600x2560, text 1x
 
 
@@ -398,7 +397,7 @@ Settings > Make it yours > About Corners
 
 - Settings > Make it yours > About Spacing: **nothing happened**
 
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 
 ![Settings > Make it yours > About Names under the tabs](shots/079-settings-make-it-yours-about-names-under-the-tabs.png)  
 Settings > Make it yours > About Names under the tabs
@@ -569,10 +568,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/07/2026](shots/112-settings-format-date-format-region-default-12-07-2026.png)  
-Settings > Format > Date format, Region default: 12/07/2026
+![Settings > Format > Date format, Region default: 12/08/2026](shots/112-settings-format-date-format-region-default-12-08-2026.png)  
+Settings > Format > Date format, Region default: 12/08/2026
 
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/113-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -651,10 +650,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.1 (13): changed something on the page
+- Settings > About > Version, 0.20.3 (14): changed something on the page
 
-![Settings > About > Version, 0.20.1 (13) (changed)](shots/128-settings-about-version-0-20-1-13-changed.png)  
-Settings > About > Version, 0.20.1 (13) (changed)
+![Settings > About > Version, 0.20.3 (14) (changed)](shots/128-settings-about-version-0-20-3-14-changed.png)  
+Settings > About > Version, 0.20.3 (14) (changed)
 
 ![Settings > About > About Version](shots/129-settings-about-about-version.png)  
 Settings > About > About Version

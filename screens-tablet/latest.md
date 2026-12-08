@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: 0caacc7ba729febb69b4e4e0e004b85c0f3c4feb
+- commit: f6f8c019f8afde1aa5b5d59303afafc23df35078
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47693523323
-- time: 2026-12-07T00:12:49Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48148058188
+- time: 2026-12-08T23:13:12Z
 
 ## Errors
 ```
@@ -45,7 +45,7 @@
 - Settings > Make it yours > About Corners: opened a dialog
 - Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Add the widget: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > Add the Quick Settings tile: opened a dialog
@@ -81,7 +81,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/07/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -98,7 +98,7 @@
 - Settings > Privacy and security > About Keep ID cards on this phone only: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (13): changed something on the page
+- Settings > About > Version, 0.20.3 (14): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-2 problems
+1 problems
 ```
