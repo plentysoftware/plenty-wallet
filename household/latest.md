@@ -1,9 +1,9 @@
 # household: success
 
-- commit: 0caacc7ba729febb69b4e4e0e004b85c0f3c4feb
+- commit: f6f8c019f8afde1aa5b5d59303afafc23df35078
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/47693523412
-- time: 2026-12-06T21:50:25Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48148058052
+- time: 2026-12-08T21:34:58Z
 
 ## Errors
 ```
@@ -84,7 +84,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -97,7 +97,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/06/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -114,7 +114,7 @@
 - Settings > Privacy and security > About Keep ID cards on this phone only: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.1 (13): changed something on the page
+- Settings > About > Version, 0.20.3 (14): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > What's new: opened another app (com.android.chrome)
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:MVhVLoWAolsgIq21uZyVMbaUA2RPLhj2G__sTqzIAzzFMKeFnQ", "dev_bQvXj4vC.", "removed", null], ["s1:e6Q146HiJ_eAPyS9zYk--5o4vSb29QYC7db8MkiVAzEhF9gvnWI", "dev_x-hQC26Y.", "on", null], ["s1:MVAB40K1n0UCkGZAt6QWJslbZiSA3Oxay9KcrX4I0VtauvcBKbBPkZ5lznjEmdDfITCsZsaf", "dev_WrvteoZh.", "on", null]], "records": {"wallet": {"dev_WrvteoZh.": 1, "dev_x-hQC26Y.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:MVhVLoWAolsgIq21uZyVMbaUA2RPLhj2G__sTqzIAzzFMKeFnQ", "dev_bQvXj4vC.", "removed", null], ["s1:e6Q146HiJ_eAPyS9zYk--5o4vSb29QYC7db8MkiVAzEhF9gvnWI", "dev_x-hQC26Y.", "on", null], ["s1:MVAB40K1n0UCkGZAt6QWJslbZiSA3Oxay9KcrX4I0VtauvcBKbBPkZ5lznjEmdDfITCsZsaf", "dev_WrvteoZh.", "removed", "dev_KBO3fhQE-d3Q"], ["s1:MVAB40K1n0UCkGZAt6QWJslbZiSA3Oxay9KcrX4I0VtauvcBKbBPkZ5lznjEmdDfITCsZsaf", "dev_KBO3fhQE.", "on", null]], "records": {"wallet": {"dev_KBO3fhQE.": 1, "dev_x-hQC26Y.": 1}}}
-- left and joined again: {"devices": [["s1:MVhVLoWAolsgIq21uZyVMbaUA2RPLhj2G__sTqzIAzzFMKeFnQ", "dev_bQvXj4vC.", "removed", null], ["s1:e6Q146HiJ_eAPyS9zYk--5o4vSb29QYC7db8MkiVAzEhF9gvnWI", "dev_x-hQC26Y.", "on", null], ["s1:MVAB40K1n0UCkGZAt6QWJslbZiSA3Oxay9KcrX4I0VtauvcBKbBPkZ5lznjEmdDfITCsZsaf", "dev_WrvteoZh.", "removed", "dev_KBO3fhQE-d3Q"], ["s1:MVAB40K1n0UCkGZAt6QWJslbZiSA3Oxay9KcrX4I0VtauvcBKbBPkZ5lznjEmdDfITCsZsaf", "dev_KBO3fhQE.", "on", null]], "records": {"wallet": {"dev_KBO3fhQE.": 1, "dev_x-hQC26Y.": 1}}}
-1 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:bCRJGtgvBQtJoK1-RbT983rk_YDuZjFfn01yaM4A-GxRZ_20UQ", "dev_ftUxUaKn.", "removed", null], ["s1:ypPj4fnMgYPpEhrQdepjZdZQ_ZVd8trlezDKoQbnkFVjkgi6oKU", "dev_y-JTJBNP.", "on", null], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_B9db60XU.", "on", null]], "records": {"wallet": {"dev_B9db60XU.": 1, "dev_y-JTJBNP.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:bCRJGtgvBQtJoK1-RbT983rk_YDuZjFfn01yaM4A-GxRZ_20UQ", "dev_ftUxUaKn.", "removed", null], ["s1:ypPj4fnMgYPpEhrQdepjZdZQ_ZVd8trlezDKoQbnkFVjkgi6oKU", "dev_y-JTJBNP.", "on", null], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_B9db60XU.", "removed", "dev_4niCJknoktEU"], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_4niCJkno.", "on", null]], "records": {"wallet": {"dev_4niCJkno.": 1, "dev_y-JTJBNP.": 1}}}
+- left and joined again: {"devices": [["s1:bCRJGtgvBQtJoK1-RbT983rk_YDuZjFfn01yaM4A-GxRZ_20UQ", "dev_ftUxUaKn.", "removed", null], ["s1:ypPj4fnMgYPpEhrQdepjZdZQ_ZVd8trlezDKoQbnkFVjkgi6oKU", "dev_y-JTJBNP.", "on", null], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_B9db60XU.", "removed", "dev_4niCJknoktEU"], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_4niCJkno.", "on", null]], "records": {"wallet": {"dev_4niCJkno.": 1, "dev_y-JTJBNP.": 1}}}
+0 problems
 ```
