@@ -328,6 +328,8 @@ class WalletApp : org.fossify.commons.FossifyApp() {
     override fun onCreate() {
         super.onCreate()
         org.plentysoftware.share.PlentyData.app = WalletData
+        // scheduled backups (Settings › Backups): the same export as Your data's
+        org.plentysoftware.share.PlentyBackups.schedule(this)
         // Wallet's own settings go in settings files, Move to a new phone and Choose what to export (every one, with its
         // default), Reset puts them back, and a file can only turn the ID card settings on
         WalletPrefs.register()
