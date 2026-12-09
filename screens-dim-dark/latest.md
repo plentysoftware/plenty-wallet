@@ -1,16 +1,15 @@
 # screens-dim-dark: success
 
-- commit: f6f8c019f8afde1aa5b5d59303afafc23df35078
+- commit: 35eede33745a17ada20c3ae4d01f9f10bc6a0c46
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48148058188
-- time: 2026-12-08T22:08:19Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48389493635
+- time: 2026-12-09T20:39:59Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:47 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/ContactsHelper.kt:1345:50 'static field CUSTOM_PROTOCOL: String' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/Converters.kt:41:34 Condition is always 'false'.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/LocalContactsHelper.kt:21:97 Unchecked cast of 'MutableList<Contact?>' to 'ArrayList<Contact>'.
@@ -59,7 +58,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:55:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:56:13 'lateinit' is unnecessary: definitely initialized in constructors.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ColourDialog.kt:57:13 'lateinit' is unnecessary: definitely initialized in constructors.
-w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:218:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/ConnectPage.kt:221:37 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsFile.kt:247:25 'when' expression over a subject of type 'Any?' is not exhaustive. Add a 'null' or 'else' branch.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:489:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/main/kotlin/org/plentysoftware/settings/PlentySettingsScreen.kt:574:13 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
@@ -82,7 +81,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/ExportPickActivity.kt:238:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/ExportPickActivity.kt:269:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/MainActivity.kt:233:84 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Long'.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/MainActivity.kt:235:84 Unnecessary non-null assertion (!!) on a non-null receiver of type 'Long'.
 
 > Task :app:compileFossDebugJavaWithJavac
 > Task :app:compressFossDebugJavaRes
@@ -93,7 +92,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796760224060.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796845749269.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/build/reports/problems/problems-report.html
 
@@ -103,7 +102,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 54s
+BUILD SUCCESSFUL in 2m 35s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -113,6 +112,7 @@ Screen: dim-dark, 1080x2400, text 1x
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Showing a card: opened a new screen
 - Settings > Groups: opened a new screen
@@ -124,7 +124,7 @@ Screen: dim-dark, 1080x2400, text 1x
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 - Settings > About: opened a new screen
 
 ## The icon on the home screen

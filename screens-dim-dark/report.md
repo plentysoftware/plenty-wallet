@@ -24,29 +24,31 @@ dark (not true black): first open 4
 ![dark (not true black): main screen](shots/005-dark-not-true-black-main-screen.png)  
 dark (not true black): main screen
 
-![dark (not true black): tab Add](shots/006-dark-not-true-black-tab-add.png)  
-dark (not true black): tab Add
-
-![dark (not true black): top bar Change the order](shots/007-dark-not-true-black-top-bar-change-the-order.png)  
+![dark (not true black): top bar Change the order](shots/006-dark-not-true-black-top-bar-change-the-order.png)  
 dark (not true black): top bar Change the order
 
-![dark (not true black): settings](shots/008-dark-not-true-black-settings.png)  
+![dark (not true black): settings](shots/007-dark-not-true-black-settings.png)  
 dark (not true black): settings
 
-![Settings > Plenty Connect](shots/009-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/008-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/010-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/009-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/011-settings-your-data.png)  
+![Settings > Your data](shots/010-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
+
+![Settings > Backups](shots/011-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
 
 ![Settings > Recycle bin](shots/012-settings-recycle-bin.png)  
 Settings > Recycle bin
@@ -103,7 +105,7 @@ Settings > Privacy and security
 
 - Settings > Privacy and security: opened a new screen
 
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 
 ![Settings > About](shots/023-settings-about.png)  
 Settings > About
