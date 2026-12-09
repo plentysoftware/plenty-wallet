@@ -1,17 +1,15 @@
 # household: success
 
-- commit: f6f8c019f8afde1aa5b5d59303afafc23df35078
+- commit: 35eede33745a17ada20c3ae4d01f9f10bc6a0c46
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48148058052
-- time: 2026-12-08T21:34:58Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48389493704
+- time: 2026-12-09T21:10:04Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Pass updates > Check now: opened a dialog
-- Settings > Pass updates > About Check now: opened a dialog
 - Settings > Notifications: opened a new screen
 - Settings > Notifications > On the day of a pass: changed something on the page
 - Settings > Notifications > About On the day of a pass: opened a dialog
@@ -84,7 +82,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -97,7 +95,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -114,20 +112,22 @@
 - Settings > Privacy and security > About Keep ID cards on this phone only: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.3 (14): changed something on the page
+- Settings > About > Version, 0.20.4 (15): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
-- Settings > About > FossWallet (GPL-3.0): opened a web page in the browser
+- Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 - Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:bCRJGtgvBQtJoK1-RbT983rk_YDuZjFfn01yaM4A-GxRZ_20UQ", "dev_ftUxUaKn.", "removed", null], ["s1:ypPj4fnMgYPpEhrQdepjZdZQ_ZVd8trlezDKoQbnkFVjkgi6oKU", "dev_y-JTJBNP.", "on", null], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_B9db60XU.", "on", null]], "records": {"wallet": {"dev_B9db60XU.": 1, "dev_y-JTJBNP.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:bCRJGtgvBQtJoK1-RbT983rk_YDuZjFfn01yaM4A-GxRZ_20UQ", "dev_ftUxUaKn.", "removed", null], ["s1:ypPj4fnMgYPpEhrQdepjZdZQ_ZVd8trlezDKoQbnkFVjkgi6oKU", "dev_y-JTJBNP.", "on", null], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_B9db60XU.", "removed", "dev_4niCJknoktEU"], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_4niCJkno.", "on", null]], "records": {"wallet": {"dev_4niCJkno.": 1, "dev_y-JTJBNP.": 1}}}
-- left and joined again: {"devices": [["s1:bCRJGtgvBQtJoK1-RbT983rk_YDuZjFfn01yaM4A-GxRZ_20UQ", "dev_ftUxUaKn.", "removed", null], ["s1:ypPj4fnMgYPpEhrQdepjZdZQ_ZVd8trlezDKoQbnkFVjkgi6oKU", "dev_y-JTJBNP.", "on", null], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_B9db60XU.", "removed", "dev_4niCJknoktEU"], ["s1:UhHHpVQpUC5WIPIX5EwHnE5WzsdCPXs3t3PO1GoLWwOjOfM4O_n_WkSV9uNOylQ0mCFEAUq6", "dev_4niCJkno.", "on", null]], "records": {"wallet": {"dev_4niCJkno.": 1, "dev_y-JTJBNP.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:qBVFdEF1q2AEEI8Co5FCrgfosKHsuiEpp7Tenwyz0crQuiPr1w", "dev_NvCoTXqX.", "removed", null], ["s1:O-lKT8todOuL2Hfs1Hx4TqAIpujkBZSbv7OYRuqZttqbDiE5n8w", "dev_1qvbz6M8.", "on", null], ["s1:chSgxgUUv-2AI64nTCl8sXXm5QdcaGSE9cbbHJcpyD2r3qmhzLX9YJ2m4GINGZ-GsHU8B0YZ", "dev_NMppHe06.", "on", null]], "records": {"wallet": {"dev_1qvbz6M8.": 1, "dev_NMppHe06.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:qBVFdEF1q2AEEI8Co5FCrgfosKHsuiEpp7Tenwyz0crQuiPr1w", "dev_NvCoTXqX.", "removed", null], ["s1:O-lKT8todOuL2Hfs1Hx4TqAIpujkBZSbv7OYRuqZttqbDiE5n8w", "dev_1qvbz6M8.", "on", null], ["s1:chSgxgUUv-2AI64nTCl8sXXm5QdcaGSE9cbbHJcpyD2r3qmhzLX9YJ2m4GINGZ-GsHU8B0YZ", "dev_NMppHe06.", "removed", "dev_GzZWUwXhgdhM"], ["s1:chSgxgUUv-2AI64nTCl8sXXm5QdcaGSE9cbbHJcpyD2r3qmhzLX9YJ2m4GINGZ-GsHU8B0YZ", "dev_GzZWUwXh.", "on", null]], "records": {"wallet": {"dev_1qvbz6M8.": 1, "dev_GzZWUwXh.": 1}}}
+- left and joined again: {"devices": [["s1:qBVFdEF1q2AEEI8Co5FCrgfosKHsuiEpp7Tenwyz0crQuiPr1w", "dev_NvCoTXqX.", "removed", null], ["s1:O-lKT8todOuL2Hfs1Hx4TqAIpujkBZSbv7OYRuqZttqbDiE5n8w", "dev_1qvbz6M8.", "on", null], ["s1:chSgxgUUv-2AI64nTCl8sXXm5QdcaGSE9cbbHJcpyD2r3qmhzLX9YJ2m4GINGZ-GsHU8B0YZ", "dev_NMppHe06.", "removed", "dev_GzZWUwXhgdhM"], ["s1:chSgxgUUv-2AI64nTCl8sXXm5QdcaGSE9cbbHJcpyD2r3qmhzLX9YJ2m4GINGZ-GsHU8B0YZ", "dev_GzZWUwXh.", "on", null]], "records": {"wallet": {"dev_1qvbz6M8.": 1, "dev_GzZWUwXh.": 1}}}
 0 problems
 ```
