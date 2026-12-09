@@ -72,6 +72,7 @@ class WalletSettingsActivity : WalletBaseActivity() {
             context = this,
             icon = R.drawable.w_ic_wallet,
             description = s(R.string.w_settings_desc),
+            backupRows = org.plentysoftware.share.PlentyBackups.rows(this) { screen.draw() },
             // the wallet's own settings, third on the page like every Plenty app's (no words under the rows)
             appSections = listOf(
                 SettingsSection(

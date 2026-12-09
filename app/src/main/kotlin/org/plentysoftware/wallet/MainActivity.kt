@@ -165,6 +165,8 @@ class MainActivity : WalletBaseActivity() {
         }
         val shown = sorted(all.filter { matches(it) && (if (archivedView) it.archived else !it.archived) && (filter.isEmpty() || archivedView || it.group == filter) })
 
+        // an empty wallet offers one add button (the empty screen's), not two (standard §5)
+        fab.visibility = if (all.isEmpty()) View.GONE else View.VISIBLE
         if (all.isEmpty()) {
             empty()
             return
