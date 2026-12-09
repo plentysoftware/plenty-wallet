@@ -1,18 +1,15 @@
 # screens: success
 
-- commit: f6f8c019f8afde1aa5b5d59303afafc23df35078
+- commit: 35eede33745a17ada20c3ae4d01f9f10bc6a0c46
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48148058188
-- time: 2026-12-08T22:35:14Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48389493635
+- time: 2026-12-09T21:05:47Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Notifications > About On the day of a pass: opened a dialog
-- Settings > Notifications > Before a flight, 3 hours before: opened a dialog
-- Settings > Notifications > About Before a flight: opened a dialog
 - Settings > Notifications > Before anything else, 2 hours before: opened a dialog
 - Settings > Notifications > About Before anything else: opened a dialog
 - Settings > Notifications > Before a card runs out, Two weeks before: opened a dialog
@@ -81,7 +78,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/08/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -98,14 +95,16 @@
 - Settings > Privacy and security > About Keep ID cards on this phone only: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.3 (14): changed something on the page
+- Settings > About > Version, 0.20.4 (15): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
+- Settings > About > Privacy: opened another app (com.android.chrome)
+- Settings > About > About Privacy: opened a dialog
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
 - Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
-- Settings > About > FossWallet (GPL-3.0): opened a web page in the browser
+- Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 - Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
 ## dark (true black)
@@ -113,6 +112,7 @@
 - Settings > Plenty Connect: opened a new screen
 - Settings > Other ways to sync: opened a new screen
 - Settings > Your data: opened a new screen
+- Settings > Backups: opened a new screen
 - Settings > Recycle bin: opened a new screen
 - Settings > Showing a card: opened a new screen
 - Settings > Groups: opened a new screen
