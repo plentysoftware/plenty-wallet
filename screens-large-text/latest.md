@@ -1,9 +1,9 @@
 # screens-large-text: success
 
-- commit: 8fefb8b72dd62d7a54af4d206febadc2e9974c1e
+- commit: ba01e3c302768d8b7efd3c2f3f27b93faac56b1d
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49175999801
-- time: 2026-12-14T02:10:58Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49366248094
+- time: 2026-12-14T19:43:04Z
 
 ## Errors
 ```
@@ -95,7 +95,7 @@
 - Settings > Privacy and security > About Keep ID cards on this phone only: opened a dialog
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (15): changed something on the page
+- Settings > About > Version, 0.21.0 (16): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
