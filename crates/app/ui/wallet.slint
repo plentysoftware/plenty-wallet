@@ -127,11 +127,11 @@ component ColourDots inherits Rectangle {
     dots := VerticalLayout {
         spacing: 4px;
         for row in [0, 1]: HorizontalLayout {
-            spacing: 6px;
+            spacing: 0px;
             alignment: start;
             for c[i] in root.colours: Rectangle {
                 visible: (i >= row * 6) && (i < row * 6 + 6);
-                width: self.visible ? 40px : 0px;
+                width: self.visible ? 46px : 0px;
                 height: self.visible ? PlentyTheme.touch : 0px;
                 accessible-role: button;
                 accessible-label: root.spoken[i];
@@ -441,6 +441,7 @@ export component WalletWindow inherits PlentyWindow {
     in property <[Tick]> ex-ticks;
     in property <string> ex-also-label;
     in property <bool> ex-show-also;
+    in property <bool> ex-show-connect;
     in property <string> ex-settings-label;
     in property <string> ex-settings-line;
     in-out property <bool> ex-settings;
@@ -736,9 +737,10 @@ export component WalletWindow inherits PlentyWindow {
                         held(id) => { root.card-held(id); }
                     }
                     if root.nothing == "": HorizontalLayout {
-                        SectionTitle { text: root.cards-label; horizontal-stretch: 1; }
+                        height: 40px;
+                        SectionTitle { text: root.cards-label; horizontal-stretch: 1; vertical-alignment: center; }
                         Rectangle {
-                            min-height: 32px;
+                            min-height: 40px;
                             accessible-role: button;
                             accessible-label: root.w-sort + ": " + root.sort-label;
                             accessible-action-default => { root.sort-tapped(); }
@@ -880,7 +882,7 @@ export component WalletWindow inherits PlentyWindow {
                         alignment: center;
                         for p[i] in root.c-photo-tabs: Chip { label: p; chosen: root.c-photo-tab == i; clicked => { root.c-photo-tab = i; root.card-photo-tab(i); } }
                     }
-                    if root.c-bright != "" && !root.c-locked: HorizontalLayout {
+                    if root.c-bright != "" && !root.c-locked && root.c-photo-tab == 0: HorizontalLayout {
                         spacing: 8px;
                         alignment: center;
                         Image { source: @image-url("icons/sun.svg"); colorize: PlentyTheme.quiet; width: 18px; height: 18px; accessible-role: none; }
@@ -1124,7 +1126,7 @@ export component WalletWindow inherits PlentyWindow {
                     if root.ex-show-also: SectionTitle { text: root.ex-also-label; }
                     if root.ex-show-also: Card {
                         SwitchRow { label: root.ex-settings-label; line: root.ex-settings-line; on <=> root.ex-settings; toggled(v) => { root.ex-extras(); } }
-                        SwitchRow { label: root.ex-connect-label; line: root.ex-connect-line; on <=> root.ex-connect; toggled(v) => { root.ex-extras(); } }
+                        if root.ex-show-connect: SwitchRow { label: root.ex-connect-label; line: root.ex-connect-line; on <=> root.ex-connect; toggled(v) => { root.ex-extras(); } }
                     }
                     if root.ex-warn != "": Text { text: root.ex-warn; color: PlentyTheme.quiet; font-size: 0.929rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
                 }
