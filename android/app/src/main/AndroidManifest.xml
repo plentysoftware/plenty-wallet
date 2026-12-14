@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <!-- Plenty Connect (your own server), pass updates from whoever issued a pass (https only), and Transfer between
+         devices over the Wi-Fi -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Sync with another device: finding your paired phone on the Wi-Fi (as 0.20.4) -->
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <!-- scanning a card's barcode (the shell declares CAMERA); a phone without a camera can still install it -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <!-- reminders: a pass on the day, a card about to run out, a gift card running low -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- unlocking an ID card with a fingerprint, face or the phone's PIN (App lock too) -->
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" tools:node="remove" />
+    <application android:label="@string/app_name" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher"
+        android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true">
+        <!-- the Rust library plenty-shell loads when the app isn't open (reminders, the widget, the door, sync) -->
+        <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_wallet" />
+        <activity android:name="android.app.NativeActivity" android:exported="true" android:label="@string/app_home_name"
+            android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_wallet" />
+        </activity>
+        <!-- 0.20.4's main activity's name, kept so home-screen icons keep working; passes, tickets, pictures and
+             backups opened or shared from other apps come in here (0.20.4's filters) -->
+        <activity-alias android:name="org.plentysoftware.wallet.MainActivity" android:exported="true"
+            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            <meta-data android:name="android.app.lib_name" android:value="plenty_wallet" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:mimeType="application/vnd.apple.pkpass" />
+                <data android:mimeType="application/vnd.apple.pkpasses" />
+                <data android:mimeType="application/vnd-com.apple.pkpass" />
+                <data android:mimeType="application/x-pkpass" />
+            </intent-filter>
+            <!-- files whose type the sending app doesn't know: picked by their name -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="content" />
+                <data android:scheme="file" />
+                <data android:host="*" />
+                <data android:mimeType="application/octet-stream" />
+                <data android:pathPattern=".*\\.pkpass" />
+                <data android:pathPattern=".*\\..*\\.pkpass" />
+                <data android:pathPattern=".*\\.pkpasses" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/vnd.apple.pkpass" />
+                <data android:mimeType="application/vnd.apple.pkpasses" />
+                <data android:mimeType="application/vnd-com.apple.pkpass" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="text/csv" />
+                <data android:mimeType="text/comma-separated-values" />
+            </intent-filter>
+        </activity-alias>
+        <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link, which the phone's camera opens
+             here; plenty-shell's PlentyOpen opens Wallet afresh with the link -->
+        <activity android:name="org.plentysoftware.connect.ConnectJoinActivity" android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay" android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="plentyconnect" android:host="join" />
+            </intent-filter>
+        </activity>
+        <!-- Android's app-settings button: 0.20.4's name; PlentyOpen opens Wallet at Settings, even while it's open -->
+        <activity android:name="org.plentysoftware.wallet.SettingsEntry" android:exported="true"
+            android:label="@string/settings" android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <meta-data android:name="org.plentysoftware.open_place" android:value="settings" />
+            <intent-filter>
+                <action android:name="android.intent.action.APPLICATION_PREFERENCES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <!-- reminders: 0.20.4's receiver name (alarms it set still point at it), plenty-shell's PlentyReminder inside;
+             set again after a restart, an update or a change of time -->
+        <receiver android:name="org.plentysoftware.wallet.PassAlarmReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <!-- the home-screen widget: 0.20.4's name, plenty-shell's PlentyWidget -->
+        <receiver android:name="org.plentysoftware.wallet.WalletWidget" android:exported="true" android:label="@string/w_wallet">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wallet_widget_info" />
+        </receiver>
+        <!-- the Quick Settings tile "Wallet": 0.20.4's name; opens the card you need now -->
+        <service android:name="org.plentysoftware.wallet.WalletTile" android:exported="true"
+            android:icon="@drawable/w_ic_tile" android:label="@string/w_tile_label"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter><action android:name="android.service.quicksettings.action.QS_TILE" /></intent-filter>
+            <meta-data android:name="org.plentysoftware.tile_open" android:value="quick" />
+        </service>
+    </application>
+</manifest>

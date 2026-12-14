@@ -1,6 +1,5 @@
-//! On Android: the app's start, the shell's hooks (reminders, notification buttons, widgets, the today door, the
-//! family door, background jobs) and the phone's side of [`todo_logic::phone::Phone`] and [`crate::AppPhone`], all
-//! through Plenty Core's shell.
+//! On Android: the app's start, the shell's hooks (reminders, the widget, the family door, background jobs) and the
+//! phone's side of [`wallet_logic::phone::Phone`] and [`crate::AppPhone`], all through Plenty Core's shell.
 
 use std::path::PathBuf;
 use std::rc::Rc;
@@ -11,10 +10,19 @@ use plenty_shell::phone::Phone as ShellPhone;
 use plenty_shell::remind::Reminder;
 use plenty_sync::calendar_bridge::Zone as _;
 use plenty_sync::{AppInfo, Client, SystemClock};
-use todo_logic::phone::{Note, Phone};
+use wallet_logic::phone::{jobs, Note, Phone};
 
 use crate::kept;
-use crate::TodoWindow;
+use crate::{Picked, WalletWindow};
+
+/// The background job that draws the widget again.
+const WIDGETS_JOB: &str = "widgets";
+/// The widget's class (0.20.4's name, so placed widgets stay).
+const WIDGET_CLASS: &str = "org.plentysoftware.wallet.WalletWidget";
+/// The most read from one file handed in or picked (a .pkpasses bundle's limit).
+const MAX_FILE: u64 = 200 * 1024 * 1024;
+/// The most pages of a PDF read for tickets.
+const MAX_PAGES: usize = 40;
 
 /// The app is on the screen now.
 static OPEN: AtomicBool = AtomicBool::new(false);
@@ -26,7 +34,7 @@ fn now() -> i64 {
 }
 
 /// The client: its details in a plenty-store in the app's own folder (`connect`), signing with the Keystore key
-/// 0.20.4 made (`plenty-connect-todo`), the same install and phone group as 0.20.4, so a joined phone stays joined.
+/// 0.20.4 made (`plenty-connect-wallet`), the same install and phone group as 0.20.4, so a joined phone stays joined.
 fn client(p: &ShellPhone) -> Option<Arc<Client>> {
     CLIENT
         .get_or_init(|| {
@@ -40,16 +48,17 @@ fn client(p: &ShellPhone) -> Option<Arc<Client>> {
                     let old = std::mem::take(&mut t.old_connect);
                     let n = plenty_sync::client::take_over(store.as_ref(), &old).unwrap_or(0);
                     p.log(&format!("connect: took over {n} details"));
+                    t.save_app();
                 }
             }
             let key = plenty_shell::android::KeystoreKey::for_phone(
                 p,
-                &plenty_shell::key_alias(todo_logic::APP),
+                &plenty_shell::key_alias(wallet_logic::APP),
             )
             .ok()?;
             let info = AppInfo {
-                app: todo_logic::APP.into(),
-                version: todo_logic::VERSION.into(),
+                app: wallet_logic::APP.into(),
+                version: wallet_logic::VERSION.into(),
                 group: plenty_shell::phone::group(p),
                 install: plenty_shell::phone::install(p),
             };
@@ -64,95 +73,93 @@ fn client(p: &ShellPhone) -> Option<Arc<Client>> {
         .clone()
 }
 
-macro_rules! shell_phone {
-    ($t:ty) => {
-        impl Phone for $t {
-            fn now(&self) -> i64 {
-                now()
-            }
-            fn zone(&self) -> String {
-                plenty_shell::zone::PhoneZone::new(self.0).id()
-            }
-            fn files(&self) -> Option<PathBuf> {
-                self.0.files()
-            }
-            fn plan_reminders(&self, list: &[Reminder]) -> Result<(), String> {
-                plenty_shell::remind::plan(self.0, list)
-            }
-            fn make_channel(&self, id: &str, name: &str, loud: bool) {
-                let _ = plenty_shell::notify::channel(self.0, id, name, loud);
-            }
-            fn notify(&self, n: &Note) {
-                let _ = plenty_shell::notify::show(
-                    self.0,
-                    &plenty_shell::notify::Note {
-                        id: n.id,
-                        channel: n.channel.clone(),
-                        title: n.title.clone(),
-                        text: n.text.clone(),
-                        actions: n.actions.clone(),
-                    },
-                );
-            }
-            fn cancel_note(&self, id: i32) {
-                let _ = plenty_shell::notify::cancel(self.0, id);
-            }
-            fn notifications_allowed(&self) -> bool {
-                plenty_shell::notify::allowed(self.0)
-            }
-            fn exact_allowed(&self) -> bool {
-                plenty_shell::remind::exact_allowed(self.0)
-            }
-            fn widgets_changed(&self) {
-                let _ = plenty_shell::widget::refresh_all(self.0);
-            }
-            fn set_shortcuts(&self, list: &[(String, String, String, String)]) {
-                let l: Vec<(&str, &str, &str, &str)> = list
-                    .iter()
-                    .map(|(a, b, c, d)| (a.as_str(), b.as_str(), c.as_str(), d.as_str()))
-                    .collect();
-                let _ = plenty_shell::widget::set_shortcuts(self.0, &l);
-            }
-            fn run_job(&self, job: &str, network: bool) {
-                let _ = plenty_shell::background::schedule(
-                    self.0,
-                    job,
-                    plenty_shell::background::When::Once(0),
-                    network,
-                );
-            }
-            fn run_later(&self, job: &str, secs: i64) {
-                let _ = plenty_shell::background::schedule(
-                    self.0,
-                    job,
-                    plenty_shell::background::When::Once(secs.max(0)),
-                    false,
-                );
-            }
-            fn every(&self, job: &str, minutes: i64) {
-                if minutes > 0 {
-                    let _ = plenty_shell::background::schedule(
-                        self.0,
-                        &format!("{job}_every"),
-                        plenty_shell::background::When::Every(minutes.max(15)),
-                        true,
-                    );
-                }
-            }
-            fn app_open(&self) -> bool {
-                OPEN.load(Ordering::Relaxed)
-            }
-            fn log(&self, line: &str) {
-                self.0.log(line);
-            }
-        }
-    };
-}
-
-/// The shell's phone, as To Do's screens and hooks ask of it (a hook's is handed to it; the app may not be open).
+/// The shell's phone, as Wallet's screens and hooks ask of it (a hook's is handed to it; the app may not be open).
 struct Android<'a>(&'a ShellPhone);
-shell_phone!(Android<'_>);
 use Android as Hook;
+
+impl Phone for Android<'_> {
+    fn now(&self) -> i64 {
+        now()
+    }
+    fn zone(&self) -> String {
+        plenty_shell::zone::PhoneZone::new(self.0).id()
+    }
+    fn country(&self) -> String {
+        plenty_shell::phone::country(self.0).unwrap_or_else(|| "AU".into())
+    }
+    fn phone_24(&self) -> Option<bool> {
+        Some(plenty_shell::phone::uses_24_hour(self.0))
+    }
+    fn files(&self) -> Option<PathBuf> {
+        self.0.files()
+    }
+    fn plan_reminders(&self, list: &[Reminder]) -> Result<(), String> {
+        plenty_shell::remind::plan(self.0, list)
+    }
+    fn make_channel(&self, id: &str, name: &str, loud: bool) {
+        let _ = plenty_shell::notify::channel(self.0, id, name, loud);
+    }
+    fn notify(&self, n: &Note) {
+        let _ = plenty_shell::notify::show(
+            self.0,
+            &plenty_shell::notify::Note {
+                id: n.id,
+                channel: n.channel.clone(),
+                title: n.title.clone(),
+                text: n.text.clone(),
+                actions: Vec::new(),
+            },
+        );
+    }
+    fn notifications_allowed(&self) -> bool {
+        plenty_shell::notify::allowed(self.0)
+    }
+    fn widgets_changed(&self) {
+        // drawn by a background job, never here: drawing asks the widget hook, which reads what's kept, and the
+        // caller may hold it (a deadlock on this thread)
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            WIDGETS_JOB,
+            plenty_shell::background::When::Once(0),
+            false,
+        );
+    }
+    fn set_shortcuts(&self, list: &[plenty_shell::shortcut::Shortcut]) {
+        let _ = plenty_shell::shortcut::set(self.0, list);
+    }
+    fn set_tile(&self, line: &str) {
+        let _ = plenty_shell::widget::set_tile(self.0, line);
+    }
+    fn run_job(&self, job: &str, network: bool) {
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            job,
+            plenty_shell::background::When::Once(0),
+            network,
+        );
+    }
+    fn run_later(&self, job: &str, secs: i64) {
+        let _ = plenty_shell::background::schedule(
+            self.0,
+            job,
+            plenty_shell::background::When::Once(secs.max(0)),
+            false,
+        );
+    }
+    fn every(&self, job: &str, minutes: i64) {
+        if minutes > 0 {
+            let _ = plenty_shell::background::schedule(
+                self.0,
+                &format!("{job}_every"),
+                plenty_shell::background::When::Every(minutes.max(15)),
+                job != jobs::BACKUP,
+            );
+        }
+    }
+    fn log(&self, line: &str) {
+        self.0.log(line);
+    }
+}
 
 fn backup_into(
     p: &ShellPhone,
@@ -167,7 +174,7 @@ fn backup_into(
     let password = plenty_shell::secret::backup_password(p);
     plenty_backup::schedule::run(
         bytes,
-        "to-do",
+        "wallet",
         name,
         local,
         password.as_deref(),
@@ -184,6 +191,22 @@ fn backup_into(
     .map_err(|e| e.to_string())
 }
 
+/// A picked or handed-in file, read with the limit.
+fn read_picked(p: &ShellPhone, address: &str) -> Option<Picked> {
+    let bytes = plenty_shell::files::read(p, address).ok()?;
+    if bytes.len() as u64 > MAX_FILE {
+        return None;
+    }
+    let name = plenty_shell::files::display_name(p, address)
+        .unwrap_or_else(|| plenty_shell::inbound::name_from_address(address));
+    Some(Picked {
+        bytes,
+        name,
+        mime: String::new(),
+        address: address.to_string(),
+    })
+}
+
 impl crate::AppPhone for Android<'static> {
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
@@ -194,6 +217,15 @@ impl crate::AppPhone for Android<'static> {
     fn secure_screen(&self, on: bool) {
         let _ = plenty_shell::files::secure_screen(self.0, on);
     }
+    fn secure_while(&self, on: bool) {
+        let _ = plenty_shell::screen::secure_while(self.0, on);
+    }
+    fn full_brightness(&self, on: bool) {
+        let _ = plenty_shell::screen::brightness(self.0, on.then_some(1.0));
+    }
+    fn keep_on(&self, on: bool) {
+        let _ = plenty_shell::screen::keep_on(self.0, on);
+    }
     fn watch_screenshots(&self) {
         let _ = plenty_shell::files::watch_screenshots(self.0);
     }
@@ -203,26 +235,23 @@ impl crate::AppPhone for Android<'static> {
     fn can_notice_screenshots(&self) -> bool {
         plenty_shell::files::can_notice_screenshots(self.0)
     }
-    fn country(&self) -> String {
-        plenty_shell::phone::country(self.0).unwrap_or_else(|| "AU".into())
-    }
-    fn phone_24(&self) -> Option<bool> {
-        Some(plenty_shell::phone::uses_24_hour(self.0))
+    fn first_day(&self, country: Option<&str>) -> Option<i32> {
+        plenty_shell::phone::first_day(self.0, country)
     }
     fn android(&self) -> String {
         format!("API {}", plenty_shell::phone::sdk(self.0))
     }
     fn copy(&self, text: &str) {
-        let _ = plenty_shell::files::copy_text(self.0, "Plenty To Do", text);
+        let _ = plenty_shell::files::copy_text(self.0, "Plenty Wallet", text);
     }
     fn share_text(&self, title: &str, words: &str) {
         let _ = plenty_shell::files::share_text(self.0, title, words);
     }
     fn share_file(&self, name: &str, mime: &str, bytes: &[u8]) -> Result<(), String> {
         let path = plenty_shell::files::shared_file(self.0, name)
-            .ok_or_else(|| todo_logic::w("plenty_move_failed"))?;
-        std::fs::write(&path, bytes).map_err(|_| todo_logic::w("plenty_move_failed"))?;
-        plenty_shell::files::share_file(self.0, &path, mime, "Plenty To Do")
+            .ok_or_else(|| wallet_logic::w("plenty_move_failed"))?;
+        std::fs::write(&path, bytes).map_err(|_| wallet_logic::w("plenty_move_failed"))?;
+        plenty_shell::files::share_file(self.0, &path, mime, "Plenty Wallet")
     }
     fn save_file(
         &self,
@@ -239,13 +268,13 @@ impl crate::AppPhone for Android<'static> {
             );
         });
     }
-    fn open_file(&self, then: crate::GotFile) {
+    fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Picked>) + Send>) {
         let p = self.0;
         let _ = plenty_shell::files::pick(
             p,
-            &plenty_shell::files::Pick::Open("*/*".into()),
+            &plenty_shell::files::Pick::Open(mime.into()),
             move |got| {
-                then(got.and_then(|address| plenty_shell::files::read(p, &address).ok()));
+                then(got.and_then(|address| read_picked(p, &address)));
             },
         );
     }
@@ -258,6 +287,59 @@ impl crate::AppPhone for Android<'static> {
             &plenty_shell::files::Pick::Code(prompt.into()),
             then,
         );
+    }
+    fn scan_barcode(&self, prompt: &str, then: crate::GotCode) {
+        let _ = plenty_shell::files::pick(
+            self.0,
+            &plenty_shell::files::Pick::Barcode(prompt.into()),
+            move |got| {
+                then(
+                    plenty_shell::scan::Scanned::from_answer(got.as_deref())
+                        .map(|s| (s.format, s.text)),
+                );
+            },
+        );
+    }
+    fn pdf_pages(
+        &self,
+        address: &str,
+        width: u32,
+        then: Box<dyn FnOnce(Result<Vec<crate::PagePicture>, String>) + Send>,
+    ) {
+        let p = self.0;
+        let address = address.to_string();
+        std::thread::spawn(move || {
+            let sizes = match plenty_shell::pdf::sizes(p, &address) {
+                Ok(s) => s,
+                Err(e) => {
+                    then(Err(e.words().to_string()));
+                    return;
+                }
+            };
+            let mut out = Vec::new();
+            for i in 0..sizes.len().min(MAX_PAGES) {
+                match plenty_shell::pdf::page(p, &address, i, width) {
+                    Ok(pic) => out.push((pic.width, pic.height, pic.pixels)),
+                    Err(e) => {
+                        then(Err(e.words().to_string()));
+                        return;
+                    }
+                }
+            }
+            then(Ok(out));
+        });
+    }
+    fn unlock(&self, title: &str, subtitle: &str, then: Box<dyn FnOnce(i32) + Send>) {
+        let r = plenty_shell::biometric::unlock(self.0, title, subtitle, move |a| {
+            then(match a {
+                plenty_shell::biometric::Unlock::Yes => 1,
+                plenty_shell::biometric::Unlock::No => 0,
+                plenty_shell::biometric::Unlock::NoLock => -1,
+            });
+        });
+        if r.is_err() {
+            self.0.log("unlock: the prompt couldn't open");
+        }
     }
     fn ask_fingerprint(&self, then: Box<dyn FnOnce(i32) + Send>) {
         let title = plenty_ui::words::word("plenty_core_lock_fingerprint").to_string();
@@ -280,6 +362,37 @@ impl crate::AppPhone for Android<'static> {
     }
     fn camera_allowed(&self) -> bool {
         plenty_shell::permission::has(self.0, plenty_shell::permission::CAMERA)
+    }
+    fn pin_shortcut(&self, s: &plenty_shell::shortcut::Shortcut) -> bool {
+        plenty_shell::shortcut::pin(self.0, s)
+    }
+    fn add_widget(&self) -> bool {
+        plenty_shell::widget::can_pin(self.0)
+            && plenty_shell::widget::request_pin(self.0, WIDGET_CLASS)
+    }
+    fn calendar_chooser(&self, e: &plenty_shell::calendar::NewEvent, title: &str) -> bool {
+        plenty_shell::calendar::add_with_chooser(self.0, e, title).is_ok()
+    }
+    fn calendar_on_server(&self, e: &plenty_sync::calendar_bridge::Event) -> bool {
+        let Some(c) = client(self.0).filter(|c| c.is_joined()) else {
+            return false;
+        };
+        let zone = plenty_shell::zone::PhoneZone::new(self.0);
+        plenty_sync::calendar_bridge::add(&c, e, &zone, None)
+    }
+    fn handed(&self) -> Vec<Picked> {
+        plenty_shell::inbound::handed(self.0)
+            .into_iter()
+            .filter_map(|h| {
+                let bytes = plenty_shell::inbound::read_handed(self.0, &h, MAX_FILE).ok()?;
+                Some(Picked {
+                    bytes,
+                    name: h.name,
+                    mime: h.mime,
+                    address: h.address,
+                })
+            })
+            .collect()
     }
     fn has_backup_password(&self) -> bool {
         plenty_shell::secret::has_backup_password(self.0)
@@ -314,9 +427,6 @@ impl crate::AppPhone for Android<'static> {
         let answer = plenty_shell::family::ask(self.0, package, "code", None, None);
         plenty_sync::family::code_from(answer.as_ref())
     }
-    fn first_day(&self, country: Option<&str>) -> Option<i32> {
-        plenty_shell::phone::first_day(self.0, country)
-    }
     fn sync_keep(&self) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
         sync_keep(self.0)
     }
@@ -347,10 +457,10 @@ impl crate::AppPhone for Android<'static> {
             let name = plenty_shell::phone::device_name(p);
             let ask = |n: &str, c: &str| check(n.to_string(), c.to_string());
             let r = match scanned {
-                Some(text) => pair_scan(&keep, todo_logic::APP, &name, &wifi, &text, &ask, &now),
+                Some(text) => pair_scan(&keep, wallet_logic::APP, &name, &wifi, &text, &ask, &now),
                 None => pair_show(
                     &keep,
-                    todo_logic::APP,
+                    wallet_logic::APP,
                     &name,
                     &wifi,
                     &|l| show(l.to_string()),
@@ -389,7 +499,7 @@ impl crate::AppPhone for Android<'static> {
                 .map(|t| plenty_shell::files::TreeFolder::new(self.0, t));
             plenty_sync::phone::runner::stop_folder(
                 &keep,
-                todo_logic::APP,
+                wallet_logic::APP,
                 folder
                     .as_ref()
                     .map(|f| f as &dyn plenty_sync::phone::folder::Folder),
@@ -428,7 +538,7 @@ fn sync_keep(p: &ShellPhone) -> Option<Arc<plenty_sync::phone::keep::Keep>> {
     Some(KEEP.get_or_init(|| Arc::new(keep)).clone())
 }
 
-/// One sync with your other phones and the folder, here and now (a background job, or Sync now's thread).
+/// One sync with your other devices and the folder, here and now (a background job, or Sync now's thread).
 fn other_sync_here(
     p: &ShellPhone,
     listen_ms: i64,
@@ -444,7 +554,7 @@ fn other_sync_here(
     let password = || plenty_shell::secret::backup_password(p);
     let name = plenty_shell::phone::device_name(p);
     let joined = client(p).is_some_and(|c| c.is_joined());
-    let ran = todo_logic::devices::run(
+    let ran = wallet_logic::devices::run(
         &Hook(p),
         &k,
         &keep,
@@ -462,22 +572,26 @@ fn other_sync_here(
     ran
 }
 
-/// To Do's background jobs: a sync (Plenty Connect, then the sync folder), and a backup when one is due.
+/// Wallet's background jobs: a sync (Plenty Connect, then your other devices and the folder), pass updates, a
+/// backup when one is due, and drawing the widget.
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
     let phone = Hook(p);
-    if job.starts_with(todo_logic::act::SYNC_JOB) {
+    if job == WIDGETS_JOB {
+        let _ = plenty_shell::widget::refresh_all(p);
+        return true;
+    }
+    if job.starts_with(jobs::SYNC) {
         let c = client(p);
         let joined = c.as_ref().is_some_and(|c| c.is_joined());
         if let Some(c) = c.filter(|c| c.is_joined()) {
             kept::sync(&phone, &c, &k);
         }
-        // your other phones and the folder: a short round after a change
         if sync_keep(p).is_some_and(|keep| keep.is_set_up(now())) {
             other_sync_here(p, plenty_sync::phone::runner::QUICK_MS, false);
         }
-        let due = todo_logic::data::due(&kept::lock(&k), joined, now());
+        let due = wallet_logic::data::due(&kept::lock(&k), joined, now());
         if due {
             let _ = crate::back_up(
                 &phone,
@@ -487,78 +601,66 @@ fn background_hook(job: &str, p: &ShellPhone) -> bool {
             );
         }
         kept::refresh_ui();
-    } else if job == todo_logic::devices::OTHER_JOB {
+    } else if job.starts_with(jobs::PASSES) {
+        let n = wallet_logic::passes::check_all(&phone, &crate::PassHttp, &k, false);
+        if n > 0 {
+            kept::refresh_ui();
+        }
+    } else if job.starts_with(jobs::BACKUP) {
+        let joined = client(p).is_some_and(|c| c.is_joined());
+        let due = wallet_logic::data::due(&kept::lock(&k), joined, now());
+        if due {
+            let _ = crate::back_up(
+                &phone,
+                client(p),
+                &|t, b, n, l, keep| backup_into(p, t, b, n, l, keep),
+                &k,
+            );
+        }
+    } else if job == wallet_logic::devices::JOB {
         other_sync_here(p, plenty_sync::phone::runner::BACKGROUND_MS, false);
-        // the next round at the next whole interval, on every paired phone alike
         if let Some(keep) = sync_keep(p) {
             let minutes = kept::lock(&k).own.sync_minutes;
-            todo_logic::devices::schedule(&phone, &keep, minutes);
+            wallet_logic::devices::schedule(&phone, &keep, minutes);
         }
         kept::refresh_ui();
     }
     true
 }
 
-/// A button on a notification: Mark done on a reminder (`done:<id>`).
-fn notification_hook(action: &str, _note: i32, p: &ShellPhone) {
-    let files = p.files();
-    let k = kept::kept(files.as_deref(), now());
-    if let Some(id) = action.strip_prefix("done:") {
-        let phone = Hook(p);
-        let mut t = kept::lock(&k);
-        todo_logic::remind::mark_done(&phone, &mut t, id);
-        todo_logic::act::changed(&phone, &mut t);
-    }
-    kept::refresh_ui();
-}
+/// A button on a notification: Wallet's reminders' Show pass opens the app straight away (a reminder button that
+/// opens a place), so nothing comes back here.
+fn notification_hook(_action: &str, _note: i32, _p: &ShellPhone) {}
 
-/// The reminder hook: plan the next ones; 0.20.4's Done button ticks.
+/// The reminder hook: one that came never comes again; plan the next ones.
 fn reminder_hook(event: &plenty_shell::remind::Event, p: &ShellPhone) {
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
     let phone = Hook(p);
     let mut t = kept::lock(&k);
-    todo_logic::remind::event(&phone, &mut t, event);
+    wallet_logic::remind::event(&phone, &mut t, event);
     drop(t);
     kept::refresh_ui();
 }
 
-/// The two widgets.
+/// The widget (0.20.4's layout): today's pass first, then the most used cards, never an ID card.
 fn widget_hook(
-    widget: i32,
-    tap: Option<&str>,
+    _widget: i32,
+    _tap: Option<&str>,
     p: &ShellPhone,
 ) -> Option<plenty_shell::widget::WidgetView> {
-    let provider = plenty_shell::widget::provider_of(p, widget).unwrap_or_default();
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
     let phone = Hook(p);
-    let h24 = plenty_shell::phone::uses_24_hour(p);
-    let v = {
-        let mut t = kept::lock(&k);
-        todo_logic::widgets::view(&phone, &mut t, &provider, widget, tap, h24)
-    };
-    if tap.is_some() {
-        kept::refresh_ui();
-    }
-    Some(v)
-}
-
-/// The today door Plenty Clock reads.
-fn table_hook(path: &str, p: &ShellPhone) -> Option<plenty_shell::table::Table> {
-    let files = p.files();
-    let k = kept::kept(files.as_deref(), now());
-    let zone = jiff::tz::TimeZone::get(&plenty_shell::zone::PhoneZone::new(p).id())
-        .unwrap_or(jiff::tz::TimeZone::UTC);
     let t = kept::lock(&k);
-    todo_logic::door::table(&t, path, now(), &zone)
+    Some(wallet_logic::widgets::widget(&t, &phone))
 }
 
-/// To Do's family door: other Plenty apps here ask whether it's joined, ask it to sync, for a join code, to join
+/// Wallet's family door: other Plenty apps here ask whether it's joined, ask it to sync, for a join code, to join
 /// or leave.
-struct TodoDoor<'a>(&'a ShellPhone);
+struct WalletDoor<'a>(&'a ShellPhone);
 
-impl plenty_sync::family::Door for TodoDoor<'_> {
+impl plenty_sync::family::Door for WalletDoor<'_> {
     fn status(&self) -> plenty_sync::family::Status {
         let c = client(self.0);
         let k = kept::kept(self.0.files().as_deref(), now());
@@ -581,9 +683,11 @@ impl plenty_sync::family::Door for TodoDoor<'_> {
     fn sync(&self, resync: bool) {
         if resync {
             let k = kept::kept(self.0.files().as_deref(), now());
-            kept::lock(&k).store.since = 0;
+            let mut t = kept::lock(&k);
+            t.own.since = 0;
+            t.save_app();
         }
-        Hook(self.0).run_job(todo_logic::act::SYNC_JOB, true);
+        Hook(self.0).run_job(jobs::SYNC, true);
     }
     fn code(&self, app: &str) -> Result<Option<String>, String> {
         let c = client(self.0).ok_or_else(|| "not joined".to_string())?;
@@ -606,7 +710,7 @@ impl plenty_sync::family::Door for TodoDoor<'_> {
         if let Some(m) = interval {
             self.interval(m);
         }
-        Hook(self.0).run_job(todo_logic::act::SYNC_JOB, true);
+        Hook(self.0).run_job(jobs::SYNC, true);
         Ok(())
     }
     fn leave(&self) {
@@ -615,7 +719,7 @@ impl plenty_sync::family::Door for TodoDoor<'_> {
         }
         let k = kept::kept(self.0.files().as_deref(), now());
         let mut t = kept::lock(&k);
-        todo_logic::connect::left(&mut t, now());
+        wallet_logic::connect::left(&mut t);
         t.save();
         kept::refresh_ui();
     }
@@ -634,12 +738,12 @@ impl plenty_sync::family::Door for TodoDoor<'_> {
         let mut t = kept::lock(&k);
         t.own.sync_minutes = i64::from(minutes);
         t.save_app();
-        Hook(self.0).every(todo_logic::act::SYNC_JOB, i64::from(minutes));
+        Hook(self.0).every(jobs::SYNC, i64::from(minutes));
     }
 }
 
 fn door_hook(p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>> {
-    Some(Box::new(TodoDoor(p)))
+    Some(Box::new(WalletDoor(p)))
 }
 
 // The name android-activity's NativeActivity looks for (reviewed: it only starts the app).
@@ -670,12 +774,18 @@ fn android_main(app: slint::android::AndroidApp) {
     };
     OPEN.store(true, Ordering::Relaxed);
     let files = phone.files();
-    let opened = plenty_shell::widget::opened_at(phone, &[]).or_else(|| {
-        (plenty_shell::widget::opened_action(phone).as_deref()
-            == Some(plenty_shell::widget::SETTINGS_ACTION))
-        .then(|| crate::SETTINGS_PLACE.to_string())
-    });
-    if let Ok(w) = TodoWindow::new() {
+    let opened = plenty_shell::widget::opened_at(phone, &[])
+        .or_else(|| {
+            // a plentyconnect://join link (the server's QR code, opened by the camera)
+            plenty_shell::widget::opened_link(phone, "plentyconnect")
+                .map(|l| format!("{}{l}", crate::JOIN_PLACE))
+        })
+        .or_else(|| {
+            (plenty_shell::widget::opened_action(phone).as_deref()
+                == Some(plenty_shell::widget::SETTINGS_ACTION))
+            .then(|| crate::SETTINGS_PLACE.to_string())
+        });
+    if let Ok(w) = WalletWindow::new() {
         crate::run(&w, files, Rc::new(Android(phone)), opened);
         let _ = slint::ComponentHandle::run(&w);
     }
@@ -687,5 +797,4 @@ plenty_shell::app_hooks! {
     notification: notification_hook,
     widget: widget_hook,
     reminder: reminder_hook,
-    table: table_hook,
 }

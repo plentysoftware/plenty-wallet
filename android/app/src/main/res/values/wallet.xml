@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The names, icon colour and widget words Android shows (0.20.4's), the only words Android needs outside Rust -->
+<resources>
+    <string name="app_name">Plenty Wallet</string>
+    <string name="app_home_name">Wallet</string>
+    <string name="settings">Settings</string>
+    <string name="w_wallet">Wallet</string>
+    <string name="w_tile_label">Wallet</string>
+    <string name="w_widget_description">Your most used cards, one tap away</string>
+    <string name="w_widget_empty">Add cards to see them here</string>
+    <color name="wallet_icon_background">#FF5C3A21</color>
+    <style name="WalletWidgetName">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+</resources>
