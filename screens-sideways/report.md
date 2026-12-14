@@ -93,7 +93,7 @@ Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a dialog
 
-- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
 
 ![Settings > Your data > About Choose what to import](shots/021-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
@@ -701,10 +701,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (15): changed something on the page
+- Settings > About > Version, 0.21.0 (16): changed something on the page
 
-![Settings > About > Version, 0.20.4 (15) (changed)](shots/139-settings-about-version-0-20-4-15-changed.png)  
-Settings > About > Version, 0.20.4 (15) (changed)
+![Settings > About > Version, 0.21.0 (16) (changed)](shots/139-settings-about-version-0-21-0-16-changed.png)  
+Settings > About > Version, 0.21.0 (16) (changed)
 
 ![Settings > About > About Version](shots/140-settings-about-about-version.png)  
 Settings > About > About Version
@@ -720,7 +720,7 @@ Settings > About > About Privacy
 
 - Settings > About > About Privacy: opened a dialog
 
-- Settings > About > What's new: opened another app (com.android.chrome)
+- Settings > About > What's new: opened a web page in the browser
 
 - Settings > About > Fossify: opened another app (com.android.chrome)
 
@@ -729,7 +729,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
+- Settings > About > Catima (GPL-3.0): opened a web page in the browser
 
 - Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 
