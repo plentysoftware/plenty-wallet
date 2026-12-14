@@ -147,7 +147,6 @@ mod tests {
     }
 
     #[test]
-    #[ignore]
     fn every_word_the_engine_asks_for_is_there() {
         let sources = [
             include_str!("backup.rs"),
