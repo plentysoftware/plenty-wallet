@@ -1205,18 +1205,23 @@ pub fn run(
     phone: Rc<dyn AppPhone>,
     opened_at: Option<String>,
 ) {
+    phone.log("start 1 kept");
     let k = kept::kept(files.as_deref(), phone.now());
     // reminders planned before first open finishes, so an update from 0.20.4 keeps reminding
     {
         let mut t = kept::lock(&k);
         t.tidy_bin(phone.now());
         t.tidy_files(phone.now());
+        phone.log("start 1a tidied");
         wallet_logic::remind::replan(phone.as_ref(), &t);
+        phone.log("start 1b reminders");
         wallet_logic::widgets::changed(phone.as_ref(), &t);
+        phone.log("start 1c widgets");
         if t.full {
             t.save();
         }
     }
+    phone.log("start 2 planned");
     let first = !kept::lock(&k).own.welcomed;
     let st = Rc::new(RefCell::new(Ui {
         k: k.clone(),
@@ -1257,6 +1262,7 @@ pub fn run(
         people: phone.client().map(|c| c.people()).unwrap_or_default(),
         first_day: std::cell::Cell::new(None),
     }));
+    phone.log("start 3 screen state");
     let _ = st.borrow().region(phone.as_ref());
     {
         let s = st.borrow();
@@ -1272,6 +1278,7 @@ pub fn run(
             phone.every(jobs::BACKUP, 360);
         }
     }
+    phone.log("start 4 look and jobs");
     words(win);
     phone.watch_screenshots();
     if st.borrow().t().shared.hide_screens {
@@ -1315,9 +1322,12 @@ pub fn run(
             win.set_screen(2);
         }
     } else {
+        phone.log("start 5 the wallet");
         screens::show_main(win, &mut st.borrow_mut(), phone.as_ref());
     }
+    phone.log("start 6 shown");
     wire(win, &st, &phone);
+    phone.log("start 7 wired");
     othersync::set_screen(win, &st, &phone);
     othersync::schedule(phone.as_ref(), st.borrow().t().own.sync_minutes);
     if let Some(link) = opened_at
@@ -1330,11 +1340,13 @@ pub fn run(
             open_at(win, &mut st.borrow_mut(), phone.as_ref(), place);
         }
         // files shared to Wallet or opened with it
+        phone.log("start 8 handed");
         let handed = phone.handed();
         for f in handed {
             adding::bring_file(win, &mut st.borrow_mut(), phone.as_ref(), f, None);
         }
     }
+    phone.log("start 9 done");
     // App lock at the start
     let lock = st.borrow().t().lock.clone();
     if lock.locks(now_ms()) {
