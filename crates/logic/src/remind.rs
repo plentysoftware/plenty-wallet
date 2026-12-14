@@ -129,13 +129,13 @@ mod tests {
         id.expiry = Some(MONDAY_8AM + 3 * DAY);
         t.store.put(id);
         let plan = plan(&p, &t);
-        let pass_r = plan.iter().find(|r| r.id.starts_with("pass-p1")).unwrap();
+        let pass_r = plan.iter().find(|r| r.id.starts_with("pass-p1-")).unwrap();
         assert_eq!(pass_r.at, MONDAY_8AM + 8 * HOUR, "2 hours before");
         assert_eq!(pass_r.channel, "wallet_today");
         assert_eq!(pass_r.buttons[0].label, "Show pass");
         assert_eq!(pass_r.buttons[0].open, "card:p1");
         assert!(pass_r.text.contains("Gate 4"));
-        let exp = plan.iter().find(|r| r.id.starts_with("expiry-c1")).unwrap();
+        let exp = plan.iter().find(|r| r.id.starts_with("expiry-c1-")).unwrap();
         assert_eq!(exp.at, MONDAY_8AM + 16 * DAY + MINUTE, "two weeks before");
         assert_eq!(exp.channel, "wallet_reminders");
         // the ID card's reminder is there, but never with its number
