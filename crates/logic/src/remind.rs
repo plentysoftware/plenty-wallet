@@ -135,7 +135,10 @@ mod tests {
         assert_eq!(pass_r.buttons[0].label, "Show pass");
         assert_eq!(pass_r.buttons[0].open, "card:p1");
         assert!(pass_r.text.contains("Gate 4"));
-        let exp = plan.iter().find(|r| r.id.starts_with("expiry-c1-")).unwrap();
+        let exp = plan
+            .iter()
+            .find(|r| r.id.starts_with("expiry-c1-"))
+            .unwrap();
         assert_eq!(exp.at, MONDAY_8AM + 16 * DAY + MINUTE, "two weeks before");
         assert_eq!(exp.channel, "wallet_reminders");
         // the ID card's reminder is there, but never with its number
