@@ -31,36 +31,40 @@ fn slint_colour(argb: u32) -> slint::Color {
 }
 
 /// A pass's logo, from its .pkpass (handover §6.1): nothing is fetched.
-fn logo_of(st: &Ui, phone: &dyn AppPhone, c: &Card) -> Option<slint::Image> {
+/// `t` is what's kept, already locked by the caller (locking it again here would wait for ever).
+fn logo_of(
+    t: &wallet_logic::keep::Wallet,
+    phone: &dyn AppPhone,
+    r: &wallet::format::Region,
+    c: &Card,
+) -> Option<slint::Image> {
     if c.pass.is_empty() {
         return None;
     }
     if let Some(l) = LOGOS.with(|m| m.borrow().get(&c.pass).cloned()) {
         return l;
     }
-    let r = st.wr(phone);
-    let img = {
-        let t = st.t();
-        t.pass_of(c, &phone.language(), &r)
-            .and_then(|p| p.logo().map(<[u8]>::to_vec))
-    }
-    .and_then(|b| picture_image(&b, 160));
+    let img = t
+        .pass_of(c, &phone.language(), r)
+        .and_then(|p| p.logo().map(<[u8]>::to_vec))
+        .and_then(|b| picture_image(&b, 160));
     LOGOS.with(|m| m.borrow_mut().insert(c.pass.clone(), img.clone()));
     img
 }
 
 fn row_of(
     st: &Ui,
+    t: &wallet_logic::keep::Wallet,
     phone: &dyn AppPhone,
     c: &Card,
-    s: &wallet::settings::Settings,
     r: &wallet::format::Region,
     open: bool,
 ) -> CardRow {
+    let s = &t.settings;
     let argb = argb_of(c);
     let on = wallet_logic::widgets::on_colour(argb);
     let fact = views::subtitle(c, s, phone.now(), r);
-    let logo = logo_of(st, phone, c);
+    let logo = logo_of(t, phone, r, c);
     let selected = st.selected.contains(&c.id);
     // an ID card's barcode never shows on the wallet: only on its own screen, after the unlock
     let barcode = if open && !c.is_id() {
@@ -103,13 +107,13 @@ pub(crate) fn show_main(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone) {
         let coming: Vec<CardRow> = m
             .coming_up
             .iter()
-            .map(|c| row_of(st, phone, c, &t.settings, &r, false))
+            .map(|c| row_of(st, &t, phone, c, &r, false))
             .collect();
         let cards: Vec<CardRow> = m
             .cards
             .iter()
             .enumerate()
-            .map(|(i, c)| row_of(st, phone, c, &t.settings, &r, !m.as_list && i + 1 == n))
+            .map(|(i, c)| row_of(st, &t, phone, c, &r, !m.as_list && i + 1 == n))
             .collect();
         let ids: (Vec<String>, Vec<String>) = (
             m.coming_up.iter().map(|c| c.id.clone()).collect(),
@@ -243,7 +247,10 @@ pub(crate) fn show_card(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone) {
     win.set_c_colour(slint_colour(argb));
     win.set_c_on_colour(slint_colour(on));
     win.set_c_initials(views::initials(&c.name).into());
-    let logo = logo_of(st, phone, &c);
+    let logo = {
+        let t = st.t();
+        logo_of(&t, phone, &r, &c)
+    };
     win.set_c_has_logo(logo.is_some());
     win.set_c_logo(logo.unwrap_or_default());
     win.set_c_starred(c.starred);

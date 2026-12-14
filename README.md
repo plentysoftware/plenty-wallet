@@ -48,15 +48,15 @@ Plenty Wallet keeps your loyalty cards, memberships, tickets and passes in one p
 
 - **Add anything**: Scan a barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket. A PDF with several tickets gives one pass per ticket, each with its page.
 - **Every barcode**: QR, Code 128, EAN, PDF417, Aztec, Data Matrix, UPC, Code 39 and more, at full brightness.
-- **Passes**: Boarding passes, game and cinema tickets with their gate, seat and time, updated by whoever issued them (on any connection), and a reminder on the day: 3 hours before a flight, 2 hours before anything else.
-- **Gift cards**: Say how much is on it when you add it. **Update balance** takes what's left or what you spent, and works out the other. Reminders when it's low or about to run out with money on it, if you turn them on.
+- **Passes**: Boarding passes, game and cinema tickets with their gate, seat and time and their own logo, updated by whoever issued them (on any connection, https only), and a reminder on the day: 3 hours before a flight, 2 hours before anything else.
+- **Gift cards**: Say how much is on it when you add it. **Update balance** takes what's left or what you spent, and works out the other. Each update is kept in the card's **Balance history** (hold a line to take it off if it was a mistake). Reminders when it's low or about to run out with money on it, if you turn them on.
 - **Add to calendar**: A pass's day and time, or the day a card runs out. With Plenty Connect it goes straight onto your own calendar on your server (a card running out gets a reminder two weeks before); without it, into any calendar app on your phone. Never a card's number or barcode.
-- **Quick Settings tile**: Swipe down, tap Wallet, and the card you need opens: a pass on the day, otherwise your starred card.
+- **Quick Settings tile, widget and shortcuts**: Swipe down, tap Wallet, and the card you need opens: a pass on the day, otherwise your starred card. The widget shows today's pass first, then your most used cards. Long-press the Wallet icon for **Add a card** (straight to the scanner) and the cards you use most.
 - **ID cards**: A licence or Medicare card, locked until you unlock with your fingerprint, face or PIN, never shared, kept out of screenshots, and kept on this phone only if you like.
 - **Move in, move out**: Imports Catima, FossWallet and PassAndroid backups, spreadsheets, PDF tickets and pictures of barcodes; **Choose what to export** lets you tick exactly which cards go to Plenty Wallet's own file, Catima, .pkpass or .csv.
 - **Plenty Connect**: Your cards on your household server, each shared with the household or just some people if you like. ID cards are never shared.
 - **Share with someone**: send a card or pass to a phone nearby with a QR code (photos and pass included, straight from phone to phone), or through any app. Never an ID card.
-- **Sync with your other phone**: no server needed. Pair two phones once with a QR code and your cards and passes (with their photos) stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Plenty Connect › Other ways to sync). ID cards kept on this phone only stay out of it.
+- **Sync with another device**: no server needed. Pair two phones once with a QR code and your cards and passes (with their photos) stay in step over your Wi-Fi, encrypted, or through a folder you pick (Settings › Plenty Connect › Other ways to sync). ID cards kept on this phone only stay out of it.
 - **Plenty Connect**: sync and back up with your household's own server, over an encrypted link. Scan its QR code once and every Plenty app on the phone can join; an app installed later says Welcome back and joins with a tap. Syncs every 15 minutes (or as often as you pick) and a few seconds after you change something.
 - **Move your data**: back up to a folder you pick, or send it to another phone by QR code over Wi-Fi.
 - **Make it yours** and **Accessibility**: its own colours or the Plenty Apps family colours, any colour from a wheel, corners, spacing, date format, light, dark or true black, text size, contrast and more.
@@ -88,7 +88,7 @@ real thing (SHA-256):
 <details>
 <summary><b>How do I add a card?</b></summary>
 
-Tap **Add**, then scan the barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket. Moving from another app? Import Catima, FossWallet or PassAndroid backups, or a spreadsheet.
+Tap the round **+**, then scan the barcode, use a photo or screenshot, type the number, or open a .pkpass or PDF ticket. Moving from another app? Import Catima, FossWallet or PassAndroid backups, or a spreadsheet.
 
 </details>
 
@@ -137,7 +137,7 @@ Yes, passes (.pkpass) from airlines and venues update their gate, seat and time 
 <details>
 <summary><b>How do I move my cards out?</b></summary>
 
-Settings › Your data › **Choose what to export**: choose the file (Plenty Wallet's own, Catima, Apple Wallet passes or a spreadsheet) and tick the cards. **Move to a new phone** takes everything, photos, passes and settings included. With **Keep ID cards on this phone only** on, ID cards only go when you tick them yourself (it asks for your fingerprint).
+Settings › Your data › **Choose what to export**: choose the file (Plenty Wallet's own, Catima, Apple Wallet passes or a spreadsheet) and tick the cards. **Transfer between devices** takes everything, photos, passes and settings included. With **Keep ID cards on this phone only** on, ID cards only go when you tick them yourself (it asks for your fingerprint).
 
 </details>
 
@@ -346,18 +346,32 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-wallet/iss
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-wallet
 cd plenty-wallet
-./gradlew :app:assembleFossDebug
+cargo test --workspace                     # the engine and the app logic, on a computer
+cd crates/app
+cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release
+cd ../.. && ./gradlew -p android assembleDebug
 ```
+
+Since 0.21.0 Plenty Wallet is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core), with
+its screens in [Slint](https://slint.dev/). GitHub Actions builds and tests every change (`.github/workflows/build.yml`).
 
 ## Credits
 
-Built on [Catima](https://catima.app/), [FossWallet](https://github.com/SeineEloquenz/fosswallet), [ZXing](https://github.com/zxing/zxing) and [Fossify Commons](https://github.com/FossifyOrg/Commons). Thank you to everyone who made them.
+Plenty Wallet's code is its own. Thank you to [Catima](https://catima.app/) and
+[FossWallet](https://github.com/SeineEloquenz/fosswallet) for their file formats.
 
-| Also uses | Licence |
+| Uses | Licence |
 |---|---|
-| [Zip4j](https://github.com/srikanth-lingala/zip4j) | Apache-2.0 |
+| [Slint](https://slint.dev/) | GPL-3.0 (as Plenty Wallet) |
+| [rxing](https://github.com/rxing-core/rxing) (barcodes, a Rust port of ZXing's formats) | Apache-2.0 |
+| [zip](https://github.com/zip-rs/zip2) | MIT |
+| [flate2](https://github.com/rust-lang/flate2-rs) | MIT or Apache-2.0 |
+| [jiff](https://github.com/BurntSushi/jiff) | MIT or Unlicense |
+| [serde_json](https://github.com/serde-rs/json) | MIT or Apache-2.0 |
+| [image](https://github.com/image-rs/image) (through Plenty Core) | MIT or Apache-2.0 |
+| [zxing-android-embedded](https://github.com/journeyapps/zxing-android-embedded) (the camera scanner, through Plenty Core) | Apache-2.0 |
 
-And the libraries in every Plenty app (Android Jetpack, Material Components, Glide, ZXing and more): [every one, with its licence](https://apps.plentysoftware.org/credits/).
+And the pieces every Plenty app shares: [every one, with its licence](https://apps.plentysoftware.org/credits/).
 
 ## Privacy
 

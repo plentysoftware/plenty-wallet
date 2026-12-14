@@ -66,13 +66,6 @@ fn app_icon(name: &str) -> Option<&'static [u8]> {
     }
 }
 
-fn icon(name: &str) -> slint::Image {
-    app_icon(name)
-        .or_else(|| plenty_ui::icons::svg(name))
-        .and_then(|b| slint::Image::load_from_svg_data(b).ok())
-        .unwrap_or_default()
-}
-
 /// The app's own icon, for the Settings main page's header card.
 const APP_ICON: &[u8] = include_bytes!("../../../docs/icon.svg");
 

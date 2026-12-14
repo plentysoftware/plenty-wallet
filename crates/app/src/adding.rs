@@ -13,9 +13,8 @@ use wallet_logic::data::Brought;
 use wallet_logic::{count, fill, w};
 
 use crate::{
-    ask_password, ask_text, barcode_image, choose, confirm, icon, menu, on, say, strings, tx,
-    AppPhone, PagePicture, Picked, SettingsRowData, SettingsSectionData, Tick, Ui, WalletWindow,
-    FILE_IN, PAGES_IN,
+    ask_password, ask_text, barcode_image, choose, confirm, menu, on, say, strings, tx, AppPhone,
+    PagePicture, Picked, Tick, Ui, WalletWindow, FILE_IN, PAGES_IN,
 };
 
 /// The colour wheel's key, told apart from Make it yours's colours.
@@ -48,42 +47,56 @@ thread_local! {
 
 // ---------------------------------------------------------------- Add to your wallet
 
-fn chooser_row(title: &str, line: &str, ic: &str) -> SettingsRowData {
-    SettingsRowData {
-        kind: 1,
-        title: title.into(),
-        line: line.into(),
-        icon: icon(ic),
-        has_icon: true,
-        ..SettingsRowData::default()
-    }
-}
-
 /// Add to your wallet: From the card, From a file.
 pub(crate) fn open_add(win: &WalletWindow, st: &mut Ui) {
-    let card = vec![
-        chooser_row(&w("w_add_scan"), &w("w_add_scan_info"), "scan"),
-        chooser_row(&w("w_add_photo"), &w("w_add_photo_info"), "photo"),
-        chooser_row(&w("w_add_type"), &w("w_add_type_info"), "keyboard"),
-        chooser_row(&w("w_add_gift"), &w("w_add_gift_info"), "gift"),
-        chooser_row(&w("w_add_id"), &w("w_add_id_info"), "id"),
-    ];
-    let file = vec![
-        chooser_row(&w("w_add_pass"), &w("w_add_pass_info"), "ticket"),
-        chooser_row(&w("w_add_pdf"), &w("w_add_pdf_info"), "file"),
-        chooser_row(&w("w_add_other_app"), &w("w_add_other_app_info"), "import"),
-    ];
+    use plenty_ui::settings::make::{chooser_row, section};
+    let page = plenty_ui::settings::make::page(
+        "w_add",
+        &w("w_add_title"),
+        "",
+        vec![
+            section(
+                Some(&w("w_from_the_card")),
+                vec![
+                    chooser_row(&w("w_add_scan"), &w("w_add_scan_info"), "scan", "add_scan"),
+                    chooser_row(
+                        &w("w_add_photo"),
+                        &w("w_add_photo_info"),
+                        "photo",
+                        "add_photo",
+                    ),
+                    chooser_row(
+                        &w("w_add_type"),
+                        &w("w_add_type_info"),
+                        "keyboard",
+                        "add_type",
+                    ),
+                    chooser_row(&w("w_add_gift"), &w("w_add_gift_info"), "gift", "add_gift"),
+                    chooser_row(&w("w_add_id"), &w("w_add_id_info"), "id", "add_id"),
+                ],
+            ),
+            section(
+                Some(&w("w_from_a_file")),
+                vec![
+                    chooser_row(
+                        &w("w_add_pass"),
+                        &w("w_add_pass_info"),
+                        "ticket",
+                        "add_pass",
+                    ),
+                    chooser_row(&w("w_add_pdf"), &w("w_add_pdf_info"), "file", "add_pdf"),
+                    chooser_row(
+                        &w("w_add_other_app"),
+                        &w("w_add_other_app_info"),
+                        "import",
+                        "add_other",
+                    ),
+                ],
+            ),
+        ],
+    );
     win.set_add_title(w("w_add_title").into());
-    win.set_add_sections(ModelRc::new(VecModel::from(vec![
-        SettingsSectionData {
-            label: w("w_from_the_card").into(),
-            rows: ModelRc::new(VecModel::from(card)),
-        },
-        SettingsSectionData {
-            label: w("w_from_a_file").into(),
-            rows: ModelRc::new(VecModel::from(file)),
-        },
-    ])));
+    win.set_add_sections(crate::settings_sections(&page));
     win.set_add_note(w("w_add_share_hint").into());
     win.set_add_message(SharedString::new());
     st.scan_back_add = false;
