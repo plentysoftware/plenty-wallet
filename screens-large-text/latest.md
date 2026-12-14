@@ -1,21 +1,15 @@
 # screens-large-text: success
 
-- commit: 35eede33745a17ada20c3ae4d01f9f10bc6a0c46
+- commit: 8fefb8b72dd62d7a54af4d206febadc2e9974c1e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48389493635
-- time: 2026-12-09T21:07:45Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49175999801
+- time: 2026-12-14T02:10:58Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-- Settings > Pass updates > About Check now: opened a dialog
-- Settings > Notifications: opened a new screen
-- Settings > Notifications > On the day of a pass: changed something on the page
-- Settings > Notifications > About On the day of a pass: opened a dialog
-- Settings > Notifications > Before a flight, 3 hours before: opened a dialog
-- Settings > Notifications > About Before a flight: opened a dialog
 - Settings > Notifications > Before anything else, 2 hours before: opened a dialog
 - Settings > Notifications > About Before anything else: opened a dialog
 - Settings > Notifications > Before a card runs out, Two weeks before: opened a dialog
@@ -24,7 +18,13 @@
 - Settings > Notifications > About Gift card balance: opened a dialog
 - Settings > Notifications > Notification settings: opened another app (com.android.settings)
 - Settings > Notifications > About Notification settings: opened a dialog
-- Settings > Permissions: opened another app (com.google.android.apps.nexuslauncher)
+- Settings > Permissions: opened a new screen
+- Settings > Permissions > Notifications, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Notifications: opened a dialog
+- Settings > Permissions > Camera, Allowed: opened another app (com.android.settings)
+- Settings > Permissions > About Camera: opened a dialog
+- Settings > Permissions > App permissions: opened another app (com.android.settings)
+- Settings > Permissions > About App permissions: opened a dialog
 - Settings > Make it yours: opened a new screen
 - Settings > Make it yours > Light or dark, Follow phone: opened a dialog
 - Settings > Make it yours > About Light or dark: opened a dialog
@@ -78,7 +78,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
