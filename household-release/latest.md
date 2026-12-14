@@ -1,9 +1,9 @@
 # household-release: success
 
-- commit: 35eede33745a17ada20c3ae4d01f9f10bc6a0c46
+- commit: 8fefb8b72dd62d7a54af4d206febadc2e9974c1e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48389493704
-- time: 2026-12-09T21:12:48Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49175999704
+- time: 2026-12-14T00:06:37Z
 
 ## Errors
 ```
@@ -82,7 +82,7 @@
 - Settings > Language and region > Format > About Temperature: opened a dialog
 - Settings > Language and region > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Language and region > Format > About Currency: opened a dialog
-- Settings > Language and region > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/13/2026: opened a dialog
 - Settings > Language and region > Format > About Date format: opened a dialog
 - Settings > Language and region > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Language and region > Format > About Time format: opened a dialog
@@ -95,7 +95,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/13/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -126,8 +126,8 @@
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:KeZd2KQzbdXZS6Mti_V20yUblAgp9TPmKRDyOD4oxQgjLkfTjA", "dev_4sMjyiwP.", "removed", null], ["s1:6mrnZmbeGa4jfv32rdEzjC-UihHc6tA7N7BfUGf63tFCIBbgGR8", "dev_06Xfm0rw.", "on", null], ["s1:362RtGKoi-JKGQqsZJb1gkuQd4mFRyX_6v0-ij-cTRcoFCRgobtGRZHVuCahVISmGWlSH7TL", "dev_L-aQ_jte.", "on", null]], "records": {"wallet": {"dev_06Xfm0rw.": 1, "dev_L-aQ_jte.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:KeZd2KQzbdXZS6Mti_V20yUblAgp9TPmKRDyOD4oxQgjLkfTjA", "dev_4sMjyiwP.", "removed", null], ["s1:6mrnZmbeGa4jfv32rdEzjC-UihHc6tA7N7BfUGf63tFCIBbgGR8", "dev_06Xfm0rw.", "on", null], ["s1:362RtGKoi-JKGQqsZJb1gkuQd4mFRyX_6v0-ij-cTRcoFCRgobtGRZHVuCahVISmGWlSH7TL", "dev_L-aQ_jte.", "removed", "dev_-BGJPmKLPfcr"], ["s1:362RtGKoi-JKGQqsZJb1gkuQd4mFRyX_6v0-ij-cTRcoFCRgobtGRZHVuCahVISmGWlSH7TL", "dev_-BGJPmKL.", "on", null]], "records": {"wallet": {"dev_-BGJPmKL.": 1, "dev_06Xfm0rw.": 1}}}
-- left and joined again: {"devices": [["s1:KeZd2KQzbdXZS6Mti_V20yUblAgp9TPmKRDyOD4oxQgjLkfTjA", "dev_4sMjyiwP.", "removed", null], ["s1:6mrnZmbeGa4jfv32rdEzjC-UihHc6tA7N7BfUGf63tFCIBbgGR8", "dev_06Xfm0rw.", "on", null], ["s1:362RtGKoi-JKGQqsZJb1gkuQd4mFRyX_6v0-ij-cTRcoFCRgobtGRZHVuCahVISmGWlSH7TL", "dev_L-aQ_jte.", "removed", "dev_-BGJPmKLPfcr"], ["s1:362RtGKoi-JKGQqsZJb1gkuQd4mFRyX_6v0-ij-cTRcoFCRgobtGRZHVuCahVISmGWlSH7TL", "dev_-BGJPmKL.", "on", null]], "records": {"wallet": {"dev_-BGJPmKL.": 1, "dev_06Xfm0rw.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:4NfZVwesQU6yt3q0bHRXK8363u0WXYOUGAMl0emw4cO3xSezXQ", "dev_WKP4UWrH.", "removed", null], ["s1:ZCUqE3Cs8JM2UTC5uYQzmgZ80iomk4EtA8Mw_kmhRy5tZGtnHSo", "dev_w_cJJi9T.", "on", null], ["s1:uYFf36s9o-FNwoAz03BE4QBkPpWz8_QOwH-4-yn68EUj7uzHIsnHV2pKaIDA7UqZZGV9pzQf", "dev_u7C80rUN.", "on", null]], "records": {"wallet": {"dev_u7C80rUN.": 1, "dev_w_cJJi9T.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:4NfZVwesQU6yt3q0bHRXK8363u0WXYOUGAMl0emw4cO3xSezXQ", "dev_WKP4UWrH.", "removed", null], ["s1:ZCUqE3Cs8JM2UTC5uYQzmgZ80iomk4EtA8Mw_kmhRy5tZGtnHSo", "dev_w_cJJi9T.", "on", null], ["s1:uYFf36s9o-FNwoAz03BE4QBkPpWz8_QOwH-4-yn68EUj7uzHIsnHV2pKaIDA7UqZZGV9pzQf", "dev_u7C80rUN.", "removed", "dev_ufsAO9F8bjCe"], ["s1:uYFf36s9o-FNwoAz03BE4QBkPpWz8_QOwH-4-yn68EUj7uzHIsnHV2pKaIDA7UqZZGV9pzQf", "dev_ufsAO9F8.", "on", null]], "records": {"wallet": {"dev_ufsAO9F8.": 1, "dev_w_cJJi9T.": 1}}}
+- left and joined again: {"devices": [["s1:4NfZVwesQU6yt3q0bHRXK8363u0WXYOUGAMl0emw4cO3xSezXQ", "dev_WKP4UWrH.", "removed", null], ["s1:ZCUqE3Cs8JM2UTC5uYQzmgZ80iomk4EtA8Mw_kmhRy5tZGtnHSo", "dev_w_cJJi9T.", "on", null], ["s1:uYFf36s9o-FNwoAz03BE4QBkPpWz8_QOwH-4-yn68EUj7uzHIsnHV2pKaIDA7UqZZGV9pzQf", "dev_u7C80rUN.", "removed", "dev_ufsAO9F8bjCe"], ["s1:uYFf36s9o-FNwoAz03BE4QBkPpWz8_QOwH-4-yn68EUj7uzHIsnHV2pKaIDA7UqZZGV9pzQf", "dev_ufsAO9F8.", "on", null]], "records": {"wallet": {"dev_ufsAO9F8.": 1, "dev_w_cJJi9T.": 1}}}
 0 problems
 ```
