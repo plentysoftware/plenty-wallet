@@ -33,7 +33,7 @@
 
 ## Open questions
 
-- Colours: 0.20.4 offers twelve; the handover's form shows eight swatches. The engine keeps twelve.
+- 15 Dec (decided for Declan): colours: 0.20.4 offers twelve; the handover's form shows eight swatches. Keep all twelve: a rewrite keeps everything the old app did, and nobody's chosen colour may disappear.
 
 ## For the Plenty Core chat (handover §12, not the engine's)
 
