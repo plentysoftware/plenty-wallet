@@ -1,9 +1,9 @@
 # screens-sideways: success
 
-- commit: 35eede33745a17ada20c3ae4d01f9f10bc6a0c46
+- commit: 8fefb8b72dd62d7a54af4d206febadc2e9974c1e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48389493635
-- time: 2026-12-09T20:56:03Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49175999801
+- time: 2026-12-14T05:40:25Z
 
 ## Errors
 ```
@@ -78,7 +78,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/09/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -103,7 +103,7 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Catima (GPL-3.0): opened a web page in the browser
+- Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
 - Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 - Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
