@@ -2,13 +2,13 @@
 
 ## Version
 
-0.20.4 (beta) released, December 2026 (Kotlin). **0.21.0 (beta) in Rust is ready on branch `rust`, not released** (VERSION_CODE 16: the APKs are 161, 162, 163). Declan releases it.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), VERSION_CODE 16 (APKs 161, 162, 163), on Plenty Core 0.15.0 (bc4b5da, Wallet's pieces). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
 - **Engine** (`crates/wallet`) and **app logic** (`crates/logic`): done and tested (14 Dec).
 - **App** (`crates/app`, 15 Dec): Slint screens on Plenty Core (`ui/wallet.slint`), `lib.rs` (Settings, dialogs, first open, Plenty Connect, App lock), `screens.rs` (the wallet, selecting, a card, a photo, Update balance, Share, Who sees it, Add to calendar, pass updates), `adding.rs` (Add to your wallet, the scanner, pictures, PDF tickets, files handed in, New/Edit card, Choose what to export), `android.rs` (the shell and its hooks). `android/` builds one APK per processor; `build.yml` and `release.yml` as To Do's and Weather's.
-- **Plenty Core:** submodule on `wallet-core3` (6e6f374 = wallet-core2 with main 0.14.0 merged; its Check passed, no clippy warnings left). Not merged to Core's main, no Core release: Declan's.
+- **Plenty Core:** 0.15.0 (bc4b5da: `wallet-core3`, which is wallet-core2 with 0.14.0 merged, released as every app's Core branch has been).
 - **Checked on the Pixel 9a (15 Dec, GitHub's debug APK):** see "Checked on the phone" below; screenshots (no personal details) in `the inbox/4-Apps/Wallet/20261215 Wallet 0.21.0 Pixel screenshots/`. `docs/REWRITE.md` ticks what works in the app.
 
 ## Checked on the phone (15 Dec, debug APK from GitHub's Build)
@@ -65,7 +65,6 @@
 ## Held (waiting for Declan's go)
 
 - Today's small-phone scrolling bug in 0.20.4 (handover §4 #18, §15).
-- Release 0.21.0: everything on `rust` is ready; Declan merges Plenty Core `wallet-core3` and releases Core first, then Wallet.
 - For Plenty Core: a camera photo entry (Take a photo), a metered-network check (Pass updates On Wi-Fi), the Groups page's counts in the accent (layout sheet; Plenty Core's rows show values in grey), Privacy last in About (Plenty Core puts it first), a Settings sub-page opening scrolled like the page before it.
 
 ## Open questions
@@ -74,7 +73,7 @@
 
 ## For the Plenty Core chat
 
-- Handover §12 pieces are on `wallet-core3` and used by the app. Still wanted: Take a photo, a metered-network check, Groups counts in the accent, Privacy last in About, sub-pages opening at their top, "Going online" saying "Switch off any you don't want" over rows that are notes.
+- Handover §12 pieces are in Plenty Core 0.15.0 and used by the app. Still wanted: Take a photo, a metered-network check, Groups counts in the accent, Privacy last in About, sub-pages opening at their top, "Going online" saying "Switch off any you don't want" over rows that are notes.
 
 ## For the Plenty Connect chat
 
