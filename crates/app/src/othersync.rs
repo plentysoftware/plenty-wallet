@@ -1,7 +1,7 @@
 //! Settings › Other ways to sync (0.20.4's): Sync with another device (pairing by QR code, the paired phones,
-//! pairings from To Do's sister apps, Sync now, Unpair) and Sync through a folder (choose it, how its files are
-//! locked, Sync now, Stop), on Plenty Core's runner (`plenty_sync::phone::runner`), as Plenty Clock does. To Do's
-//! records are `todo_logic::devices`'s (0.20.4's `TodoPhoneSync`: the same ids, so a phone still on 0.20.4 keeps
+//! pairings from Wallet's sister apps, Sync now, Unpair) and Sync through a folder (choose it, how its files are
+//! locked, Sync now, Stop), on Plenty Core's runner (`plenty_sync::phone::runner`), as Plenty Clock does. Wallet's
+//! records are `wallet_logic::devices`'s (0.20.4's `WalletSyncSource`: the same ids, so a phone still on 0.20.4 keeps
 //! syncing), with What this app sends honoured both ways; the phone's side (the Keystore, the Wi-Fi, the folder) is
 //! the shell's, through [`AppPhone`].
 
@@ -15,9 +15,11 @@ use plenty_sync::phone::keep::Lock;
 use plenty_sync::phone::runner::{self, PairProblem, Ran};
 use plenty_ui::settings::{self, ids, Page, Row, Section};
 use slint::ComponentHandle;
-use todo_logic::{fill, w};
+use wallet_logic::{fill, w};
 
-use crate::{ask_password, choose, confirm, now_ms, say, show_settings, AppPhone, TodoWindow, Ui};
+use crate::{
+    ask_password, choose, confirm, now_ms, say, show_settings, AppPhone, Ui, WalletWindow,
+};
 
 /// What the pages remember while they're open (the screen's thread only).
 #[derive(Default)]
@@ -26,7 +28,7 @@ struct Here {
     pair_stop: Option<Arc<AtomicBool>>,
     /// The person's answer to "Check the code".
     pair_answer: Option<std::sync::mpsc::Sender<bool>>,
-    /// Pairings in To Do's sister apps, and when they were looked up.
+    /// Pairings in Wallet's sister apps, and when they were looked up.
     offers: Vec<(PairOffer, String)>,
     offers_at: i64,
     looking: bool,
@@ -36,7 +38,11 @@ struct Here {
     running: bool,
 }
 
-type Screen = (slint::Weak<TodoWindow>, Weak<RefCell<Ui>>, Rc<dyn AppPhone>);
+type Screen = (
+    slint::Weak<WalletWindow>,
+    Weak<RefCell<Ui>>,
+    Rc<dyn AppPhone>,
+);
 
 thread_local! {
     static HERE: RefCell<Here> = RefCell::new(Here::default());
@@ -48,12 +54,12 @@ fn here<R>(f: impl FnOnce(&mut Here) -> R) -> R {
 }
 
 /// The open screen, for answers that come back from another thread (set once by `run`).
-pub(crate) fn set_screen(win: &TodoWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
+pub(crate) fn set_screen(win: &WalletWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
     SCREEN.with(|s| *s.borrow_mut() = Some((win.as_weak(), Rc::downgrade(st), phone.clone())));
 }
 
 /// Runs `f` on the screen's thread with the window, what's on screen and the phone (if the app is still open).
-fn later(f: impl FnOnce(&TodoWindow, &mut Ui, &dyn AppPhone) + Send + 'static) {
+fn later(f: impl FnOnce(&WalletWindow, &mut Ui, &dyn AppPhone) + Send + 'static) {
     let _ = slint::invoke_from_event_loop(move || {
         let got = SCREEN.with(|s| s.borrow().clone());
         let Some((wk, st, phone)) = got else { return };
@@ -81,7 +87,7 @@ fn problem_words(p: &PairProblem) -> String {
 
 /// The folder's name as the page shows it (the last part of its address).
 fn folder_name(tree: &str) -> String {
-    todo_logic::data::folder_name(tree)
+    wallet_logic::data::folder_name(tree)
 }
 
 // ---------------------------------------------------------------- when it runs
@@ -90,7 +96,7 @@ fn folder_name(tree: &str) -> String {
 /// paired phones meet), if anything is set up.
 pub(crate) fn schedule(phone: &dyn AppPhone, minutes: i64) {
     if let Some(keep) = phone.sync_keep() {
-        todo_logic::devices::schedule(phone, &keep, minutes);
+        wallet_logic::devices::schedule(phone, &keep, minutes);
     }
 }
 
@@ -219,7 +225,7 @@ fn look_for_offers(phone: &dyn AppPhone) {
     );
 }
 
-fn open(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, page: &str) {
+fn open(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, page: &str) {
     st.nav.open(page);
     if page == settings::PHONE {
         look_for_offers(phone);
@@ -230,7 +236,7 @@ fn open(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, page: &str) {
 // ---------------------------------------------------------------- actions
 
 /// An action on Other ways to sync's pages. True when it was one of these.
-pub(crate) fn action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) -> bool {
+pub(crate) fn action(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, id: &str) -> bool {
     match id {
         "open_phone" => open(win, st, phone, settings::PHONE),
         "open_folder" => open(win, st, phone, settings::FOLDER),
@@ -296,7 +302,7 @@ pub(crate) fn action(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, id: &s
 /// A tapped row on the phone page that's one of several of a kind (a paired phone, an offer): its row in its
 /// section. True when it was one of these.
 pub(crate) fn row_action(
-    win: &TodoWindow,
+    win: &WalletWindow,
     st: &mut Ui,
     phone: &dyn AppPhone,
     id: &str,
@@ -385,7 +391,7 @@ pub(crate) fn row_action(
 }
 
 /// A confirm dialog's main button. True when it was one of these.
-pub(crate) fn confirmed(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) -> bool {
+pub(crate) fn confirmed(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) -> bool {
     if ![
         "pair_yes",
         "unpair_here",
@@ -411,7 +417,7 @@ pub(crate) fn confirmed(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, wha
             if let Some(id) = here(|h| h.unpairing.take()) {
                 keep.remove_pair(&id, true, now_ms());
                 // the other phone is told at the next contact
-                phone.run_job(todo_logic::act::SYNC_JOB, false);
+                phone.run_job(wallet_logic::phone::jobs::SYNC, false);
             }
             show_settings(win, st, phone);
         }
@@ -465,7 +471,7 @@ pub(crate) fn cancelled(was: Option<&str>) -> bool {
 
 /// A choice made for these pages. True when it was one of these.
 pub(crate) fn chose(
-    win: &TodoWindow,
+    win: &WalletWindow,
     st: &mut Ui,
     phone: &dyn AppPhone,
     what: &str,
@@ -490,7 +496,7 @@ pub(crate) fn chose(
                         "nothing",
                         &w("plenty_sync_lock"),
                         &w("plenty_sync_no_backup_password"),
-                        &w("ta_ok"),
+                        &w("ok"),
                         &w("cancel"),
                         false,
                     );
@@ -502,7 +508,7 @@ pub(crate) fn chose(
                     win,
                     &w("plenty_sync_password_title"),
                     &w("plenty_sync_password_body"),
-                    &w("ta_ok"),
+                    &w("ok"),
                 );
             }
             "none" => confirm(
@@ -524,14 +530,14 @@ pub(crate) fn chose(
         if v == "everywhere" {
             phone.unpair_everywhere(id);
         }
-        phone.run_job(todo_logic::act::SYNC_JOB, false);
+        phone.run_job(wallet_logic::phone::jobs::SYNC, false);
     }
     show_settings(win, st, phone);
     true
 }
 
 /// The folder's own password, as typed.
-pub(crate) fn folder_password(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone, pass: &str) {
+pub(crate) fn folder_password(win: &WalletWindow, st: &Ui, phone: &dyn AppPhone, pass: &str) {
     if let Some(keep) = phone.sync_keep() {
         keep.set_lock(Lock::Own);
         if let Err(e) = keep.set_folder_password(Some(pass)) {
@@ -541,7 +547,7 @@ pub(crate) fn folder_password(win: &TodoWindow, st: &Ui, phone: &dyn AppPhone, p
     show_settings(win, st, phone);
 }
 
-fn sync_now(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone) {
+fn sync_now(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone) {
     if here(|h| h.running) {
         return;
     }
@@ -582,7 +588,7 @@ fn checker() -> Box<dyn Fn(String, String) -> bool + Send + Sync> {
     })
 }
 
-fn paired(win: &TodoWindow, st: &mut Ui, phone: &dyn AppPhone, r: Result<String, PairProblem>) {
+fn paired(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, r: Result<String, PairProblem>) {
     here(|h| {
         h.pair_stop = None;
         h.pair_answer = None;
@@ -636,7 +642,7 @@ fn pair_show(phone: &dyn AppPhone) {
     );
 }
 
-fn pair_scan(win: &TodoWindow, phone: &dyn AppPhone, code: String) {
+fn pair_scan(win: &WalletWindow, phone: &dyn AppPhone, code: String) {
     say(win, Some(w("plenty_sync_connecting")));
     phone.pair(
         Some(code),

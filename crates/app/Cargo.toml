@@ -1,20 +1,20 @@
-# Plenty To Do in Rust: the screens (Slint on plenty-ui), the phone (plenty-shell) and the shell's hooks. Its own
+# Plenty Wallet in Rust: the screens (Slint on plenty-ui), the phone (plenty-shell) and the shell's hooks. Its own
 # workspace: it builds against Slint's screen-reader branch (the pinned download in ~/plenty/trial-deps, and in GitHub
-# Actions), as Plenty Core's sample, Plenty Calculator and Plenty Clock do, until those changes are released.
+# Actions), as Plenty Core's sample and the other released apps do, until those changes are released.
 [package]
-name = "plenty-to-do"
+name = "plenty-wallet"
 version = "0.21.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
 publish = false
 
 [lib]
-name = "plenty_to_do"
+name = "plenty_wallet"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-todo = { path = "../todo" }
-todo-logic = { path = "../logic" }
+wallet = { path = "../wallet" }
+wallet-logic = { path = "../logic" }
 jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
 plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
 plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
