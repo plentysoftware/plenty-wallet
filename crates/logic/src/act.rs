@@ -9,13 +9,13 @@ use wallet::views::{self, SaveCheck};
 use crate::keep::Wallet;
 use crate::phone::{jobs, Phone};
 
-/// After any change: save, plan reminders again, draw the widget, tile and shortcuts again, sync soon.
+/// After any change: save, plan reminders again, draw the widget, tile and shortcuts again, sync soon (the sync job
+/// also has a short round with your other devices).
 pub fn after(phone: &dyn Phone, t: &mut Wallet) {
     t.save();
     crate::remind::replan(phone, t);
     crate::widgets::changed(phone, t);
     phone.run_job(jobs::SYNC, true);
-    phone.run_job(jobs::OTHER, false);
 }
 
 /// Saving without the rest (a card opened: it moves up the list, nothing to send).

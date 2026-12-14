@@ -59,6 +59,8 @@ pub trait Phone {
     fn set_tile(&self, _line: &str) {}
     /// Runs Wallet's background job `job` soon (a sync after a change), on a network when `network`.
     fn run_job(&self, _job: &str, _network: bool) {}
+    /// Runs the job once, in about `secs` seconds (the next sync with your other devices).
+    fn run_later(&self, _job: &str, _secs: i64) {}
     /// Runs the job every so many minutes, or stops it with 0.
     fn every(&self, _job: &str, _minutes: i64) {}
     /// The phone is on Wi-Fi (or another connection that isn't metered).
