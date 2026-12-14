@@ -5,6 +5,16 @@ new app. A line is ticked only when the whole of it works in the new app; what t
 already does for a line is noted under it as "Engine:". The engine is the rules and data only: no screens, no
 phone calls, no Plenty Core.
 
+## The app (`crates/app`, 15 December 2026)
+
+Every screen in the list below is built and was gone through on the Pixel 9a with GitHub's debug APK, except where
+`docs/STATUS.md` "Not checked" says why (the ID card's unlock, Plenty Connect, other ways to sync, the camera on a
+real barcode, the widget and tile on the home screen, files shared in). A line stays unticked until Declan's
+click-test and the takeover test have passed on it.
+
+- App: [x] Main (stacked, list, chips, Coming up with logos, search, order) · [x] Selecting · [x] A card · [x] A pass (back, logo, Check for updates) · [x] ID card locked (unlock: Declan) · [x] A gift card (Update balance, history) · [x] Photos full screen · [x] Add to your wallet · [x] Scanner opens · [x] Which barcode? · [x] New card / Edit card (card, ID card; a pass by import) · [x] Update balance · [x] Choose what to export · [x] Other apps and files · [x] First open · [ ] Use Plenty Connect? (needs a joined app with the release key) · [x] Empty · [x] Settings pages · [x] Recycle bin
+- App: [x] PDF tickets · [x] pictures · [x] .pkpass · [x] spreadsheet in and out · [x] reminders with Show pass · [x] shortcuts set · [ ] widget, tile and pinning on the home screen · [ ] Plenty Connect, other ways to sync, backups to a folder · [ ] files handed in
+
 ## Screens
 
 - Main (stacked and list, every chip, Coming up, search, sort) · Selecting · A card · A pass (with details on the back, cancelled) · An ID card (locked and unlocked) · A gift card · Photos full screen · Add to your wallet · Scanner · Which barcode? · New card / Edit card (card, pass, ID card) · Update balance · Choose what to export · Other apps and files · First open (and "Use Plenty Connect?") · Empty · Settings and every page in §7 · Recycle bin

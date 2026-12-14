@@ -2,12 +2,36 @@
 
 ## Version
 
-0.20.4 (beta) released, December 2026 (Kotlin, shared code plenty-apps 3c7eaa8). **0.21.0 in Rust** under way on branch `rust`.
+0.20.4 (beta) released, December 2026 (Kotlin). **0.21.0 (beta) in Rust is ready on branch `rust`, not released** (VERSION_CODE 16: the APKs are 161, 162, 163). Declan releases it.
 
 ## The Rust rewrite (branch `rust`)
 
-- **Engine done (14 Dec):** `crates/wallet`, the rules and data with no screens, no phone calls and no Plenty Core: the card record, balances and history, all 13 barcodes (rxing, dot for dot against ZXing 3.5.3), .pkpass and pass updates, Catima, the spreadsheet, the backup byte for byte with 0.20.4 (vectors made by real kotlinx 1.11.0), import, the store and every sync rule, Plenty Connect, other ways to sync, sharing, reminders, calendar, what each screen shows, settings, What this app sends and the words. `docs/REWRITE.md` has the inventory with "Engine:" ticks.
-- **Next:** the outline to Declan (handover §13), Plenty Core's pieces in §12, then the app crate.
+- **Engine** (`crates/wallet`) and **app logic** (`crates/logic`): done and tested (14 Dec).
+- **App** (`crates/app`, 15 Dec): Slint screens on Plenty Core (`ui/wallet.slint`), `lib.rs` (Settings, dialogs, first open, Plenty Connect, App lock), `screens.rs` (the wallet, selecting, a card, a photo, Update balance, Share, Who sees it, Add to calendar, pass updates), `adding.rs` (Add to your wallet, the scanner, pictures, PDF tickets, files handed in, New/Edit card, Choose what to export), `android.rs` (the shell and its hooks). `android/` builds one APK per processor; `build.yml` and `release.yml` as To Do's and Weather's.
+- **Plenty Core:** submodule on `wallet-core3` (6e6f374 = wallet-core2 with main 0.14.0 merged; its Check passed, no clippy warnings left). Not merged to Core's main, no Core release: Declan's.
+- **Checked on the Pixel 9a (15 Dec, GitHub's debug APK):** see "Checked on the phone" below; screenshots (no personal details) in `the inbox/4-Apps/Wallet/20261215 Wallet 0.21.0 Pixel screenshots/`. `docs/REWRITE.md` ticks what works in the app.
+
+## Checked on the phone (15 Dec, debug APK from GitHub's Build)
+
+- First open (one screen, Start fresh), the empty wallet (one line, one button), Settings' main page in its fixed order ending Help, Send feedback, About, Plenty Software; Privacy and security (Hide from screenshots, ID cards, What leaves your phone).
+- Choose what to import: our spreadsheet (5 cards), a .pkpass with a logo (Coming up, the logo on the card face and the badge, details on the back, Check for updates saying it couldn't), a 2-page PDF (2 tickets, "· 1 of 2", each with its page as the front photo), a picture with one barcode (New card filled in) and with two (Which barcode?).
+- The wallet stacked and as a list, chips, search ("Nothing matches that."), the order menu, selecting (hold, the bar, Star/Archive/Delete, Undo within its 4 s), the recycle bin (Bring it back, photos and all).
+- A card's screen (card face, barcode, full brightness line, facts two to a row, Share's ways, Send to a phone nearby's QR, Who sees it, Add to calendar's chooser, Move to a group), a gift card (Update balance both ways, Balance history, hold a line: Take it off), Edit card (dates, colours, Save), New card (· guessed, Give it a name first, That barcode won't work · Use Code 128, Throw away your changes?), a photo full screen.
+- An ID card: locked, Unlock opens Android's prompt (cancelled: never unlocked), kept out of screenshots while open (the screenshot is black) and not after; its ⋮ has no Share or Add to home screen.
+- Settings pages: Showing a card (Look to A list), Groups (New group, Rename/Remove), Pass updates (Check now), Notifications, Make it yours (Widgets first), Your data, Other apps and files, Choose what to export (a spreadsheet saved and read back, then deleted), Backups (Back up now with no folder says so), Plenty Connect (not joined), Other ways to sync, About.
+- Reminders: a pass 3 hours ahead (Air) planned at its lead time, shown on the "On the day of a pass" channel with Show pass; expiry reminders planned two weeks before. The places a reminder, shortcut, the tile and Add a card open (`card:<id>`, `quick`, `add`: the scanner, Back to Add to your wallet). Icon shortcuts set with badges. The scanner opens and Back returns.
+- Fixed on the way: the app stopped answering when a pass was on the wallet (what's kept locked twice for its logo); Add to your wallet's rows showed as switches; the colour dots' second row; a logic test that failed now and then.
+
+## Not checked, and why
+
+- Unlocking an ID card, App lock, and anything else that needs a fingerprint or the PIN: Declan's (the phone rule).
+- Plenty Connect (joining, sync, Who sees it with people, Add to calendar on the server): joining would add a device to the household; the debug build is signed with another key. Other ways to sync (pairing needs a second phone) and a folder sync, Backups to a folder (would write to Declan's storage on a schedule), Transfer between devices.
+- Scanning a real barcode (the camera has nothing to point at), so the gift card's How much is on it? after a scan.
+- Placing the widget and the tile, pinning Add to home screen: they change the home screen or Quick Settings.
+- Files shared to Wallet or opened with it: the app finds a file sent to it (an adb SEND of a picture: "handed: 1 in"), but adb can't give the read permission a real sending app gives, so reading it wasn't checked. Click-test: Share a .pkpass, a PDF or a screenshot to Wallet from another app.
+- The takeover from 0.20.4 on the phone (no 0.20.4 install to update; the real Wallet isn't touched); the engine's takeover tests pass.
+- Once, after updating the debug build over one that had stopped answering, the app waited at its start; not seen again on a fresh install with the same cards (start-up steps now go to the log).
+- Help, Send feedback, Plenty Software, Source code (they open the browser or email).
 
 ## Decisions made for Declan
 
@@ -26,18 +50,31 @@
 - 14 Dec: fields from elsewhere kept on cards and sent to Plenty Connect, but not written in files; `history` is written only on cards that have one. Reason: 0.20.4 files stay byte for byte.
 - 14 Dec: balances are exact decimals up to 18 places either way; a settings file value of the wrong kind is left out; rxing calls are guarded against panics. Reason: outside input never crashes.
 - 14 Dec: backups keep Plenty Core's number (`default_keep`), never the engine's. Reason: Declan's rule.
+- 15 Dec: Plenty Core `wallet-core3`: in the merge with 0.14.0 main's shapes won where both sides held the same pieces (notifications' `show_at`, widgets' `refresh`/`refresh_all`/`provider_of`); HEAD's unused `Notice.opens` and `widget::provider` alias dropped. Reason: the released code the other apps use.
+- 15 Dec: the app keeps To Do's and Weather's shape (one `run`, a `Ui` state, `on!` wiring) split into `lib.rs`, `screens.rs`, `adding.rs`. Reason: the same pattern as the released apps.
+- 15 Dec (people may notice): photos are added with Choose a picture only; Take a photo needs a camera entry in the shell that isn't there yet (held for Plenty Core).
+- 15 Dec (people may notice): Choose what to export leaves out "Your Plenty Connect details" for now (what Plenty Core's file holds for it isn't settled); settings can go in.
+- 15 Dec: Choose what to import reads any file straight away (a Plenty Core file brings its cards and settings) without the data/settings dialog. Reason: Wallet's files hold one kind of thing.
+- 15 Dec: a shared barcode picture is the barcode alone, without its words printed under it (no text drawing in Rust yet).
+- 15 Dec: Check now and Check for updates say the result as a message, not a dialog.
+- 15 Dec: Pass updates' "On Wi-Fi" can't yet tell Wi-Fi from mobile data (no check in the shell): it checks on any connection the background job gets. Held for Plenty Core.
+- 15 Dec: Add the Quick Settings tile says how to add it by hand; Add the widget asks the home screen (Android's own dialog).
+- 15 Dec: the start-up steps go to the phone's log ("start 1" … "start 9", the number of files handed in): no names or numbers.
+- 15 Dec: VERSION_CODE 16 (one above 0.20.4's 15); APKs 161 armv7, 162 x86_64, 163 arm64. The same app id, release key and signing secrets as 0.20.4.
 
 ## Held (waiting for Declan's go)
 
-- Today's small-phone scrolling bug (handover §4 #18, §15).
+- Today's small-phone scrolling bug in 0.20.4 (handover §4 #18, §15).
+- Release 0.21.0: everything on `rust` is ready; Declan merges Plenty Core `wallet-core3` and releases Core first, then Wallet.
+- For Plenty Core: a camera photo entry (Take a photo), a metered-network check (Pass updates On Wi-Fi), the Groups page's counts in the accent (layout sheet; Plenty Core's rows show values in grey), Privacy last in About (Plenty Core puts it first), a Settings sub-page opening scrolled like the page before it.
 
 ## Open questions
 
 - 15 Dec (decided for Declan): colours: 0.20.4 offers twelve; the handover's form shows eight swatches. Keep all twelve: a rewrite keeps everything the old app did, and nobody's chosen colour may disappear.
 
-## For the Plenty Core chat (handover §12, not the engine's)
+## For the Plenty Core chat
 
-- Scanner for every format with the format back · PDF pages to pictures · brightness and keep-on · secure screen per screen · unlock for one thing · alarm at a set time · pin one shortcut · files handed in · selecting · chooser screen · calendar bridge with zone, all-day and a false answer. Also: SHA-256 file hashes and picture decoding (the engine takes them as given).
+- Handover §12 pieces are on `wallet-core3` and used by the app. Still wanted: Take a photo, a metered-network check, Groups counts in the accent, Privacy last in About, sub-pages opening at their top, "Going online" saying "Switch off any you don't want" over rows that are notes.
 
 ## For the Plenty Connect chat
 
