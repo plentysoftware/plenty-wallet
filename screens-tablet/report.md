@@ -3,7 +3,6 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Make it yours > About Spacing**
-- Nothing happened after tapping **Settings > Make it yours > Names under the tabs, Always**
 Screen: tablet, 1600x2560, text 1x
 
 
@@ -437,7 +436,7 @@ Settings > Make it yours > About Corners
 
 - Settings > Make it yours > About Spacing: **nothing happened**
 
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 
 ![Settings > Make it yours > About Names under the tabs](shots/086-settings-make-it-yours-about-names-under-the-tabs.png)  
 Settings > Make it yours > About Names under the tabs
@@ -647,10 +646,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (15): changed something on the page
+- Settings > About > Version, 0.21.0 (16): changed something on the page
 
-![Settings > About > Version, 0.20.4 (15) (changed)](shots/126-settings-about-version-0-20-4-15-changed.png)  
-Settings > About > Version, 0.20.4 (15) (changed)
+![Settings > About > Version, 0.21.0 (16) (changed)](shots/126-settings-about-version-0-21-0-16-changed.png)  
+Settings > About > Version, 0.21.0 (16) (changed)
 
 ![Settings > About > About Version](shots/127-settings-about-about-version.png)  
 Settings > About > About Version

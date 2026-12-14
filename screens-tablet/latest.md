@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: 8fefb8b72dd62d7a54af4d206febadc2e9974c1e
+- commit: ba01e3c302768d8b7efd3c2f3f27b93faac56b1d
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49175999801
-- time: 2026-12-14T03:55:36Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49366248094
+- time: 2026-12-14T19:38:07Z
 
 ## Errors
 ```
@@ -50,7 +50,7 @@
 - Settings > Make it yours > About Corners: opened a dialog
 - Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
+- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Add the widget: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > Add the Quick Settings tile: opened a dialog
@@ -95,7 +95,7 @@
 - Settings > Privacy and security: opened another app (com.android.chrome)
 - Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
-- Settings > About > Version, 0.20.4 (15): changed something on the page
+- Settings > About > Version, 0.21.0 (16): changed something on the page
 - Settings > About > About Version: opened a dialog
 - Settings > About > Made by, Plenty Software: opened another app (com.android.chrome)
 - Settings > About > Privacy: opened another app (com.android.chrome)
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-2 problems
+1 problems
 ```
