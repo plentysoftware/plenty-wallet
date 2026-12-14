@@ -71,6 +71,9 @@
     "w_stays_local_cards": "cards set to This phone only",
     "w_stays_ids": "ID cards while Keep ID cards on this phone only is on",
     "w_stays_filter": "the group your wallet is showing",
-    "w_stays_reminded": "which reminders have already come"
+    "w_stays_reminded": "which reminders have already come",
+    "w_nothing_here": "Nothing here yet.",
+    "w_face_line": "%1$s · %2$s",
+    "w_shortcut_add": "Add a card"
   }
 }
