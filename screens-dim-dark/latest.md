@@ -1,9 +1,9 @@
 # screens-dim-dark: success
 
-- commit: 35eede33745a17ada20c3ae4d01f9f10bc6a0c46
+- commit: 8fefb8b72dd62d7a54af4d206febadc2e9974c1e
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/48389493635
-- time: 2026-12-09T20:39:59Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49175999801
+- time: 2026-12-14T01:44:11Z
 
 ## Errors
 ```
@@ -92,7 +92,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1796845749269.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797205749258.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/build/reports/problems/problems-report.html
 
@@ -102,7 +102,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 2m 35s
+BUILD SUCCESSFUL in 2m 42s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 Screen: dim-dark, 1080x2400, text 1x
@@ -124,7 +124,7 @@ Screen: dim-dark, 1080x2400, text 1x
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
-- Settings > Help: opened a web page in the browser
+- Settings > Help: opened another app (com.android.chrome)
 - Settings > About: opened a new screen
 
 ## The icon on the home screen
