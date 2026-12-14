@@ -1342,6 +1342,7 @@ pub fn run(
         // files shared to Wallet or opened with it
         phone.log("start 8 handed");
         let handed = phone.handed();
+        phone.log(&format!("start 8 handed {}", handed.len()));
         for f in handed {
             adding::bring_file(win, &mut st.borrow_mut(), phone.as_ref(), f, None);
         }

@@ -381,10 +381,17 @@ impl crate::AppPhone for Android<'static> {
         plenty_sync::calendar_bridge::add(&c, e, &zone, None)
     }
     fn handed(&self) -> Vec<Picked> {
-        plenty_shell::inbound::handed(self.0)
-            .into_iter()
+        let all = plenty_shell::inbound::handed(self.0);
+        self.0.log(&format!("handed: {} in", all.len()));
+        all.into_iter()
             .filter_map(|h| {
-                let bytes = plenty_shell::inbound::read_handed(self.0, &h, MAX_FILE).ok()?;
+                let bytes = match plenty_shell::inbound::read_handed(self.0, &h, MAX_FILE) {
+                    Ok(b) => b,
+                    Err(_) => {
+                        self.0.log("handed: one couldn't be read");
+                        return None;
+                    }
+                };
                 Some(Picked {
                     bytes,
                     name: h.name,
