@@ -1,0 +1,276 @@
+    // ---------------------------------------------------------------- first open, and Use Plenty Connect?
+    if root.screen == 2: FirstOpen {
+        icon: @image-url("../../../docs/icon.svg");
+        show-icon: true;
+        title: root.fo-title;
+        body: root.fo-body;
+        main: root.fo-main;
+        second: root.fo-second;
+        third: root.fo-third;
+        link: root.fo-link;
+        steps: 1;
+        main-pressed => { root.fo-start(); }
+        second-pressed => { root.fo-backup(); }
+        third-pressed => { root.fo-join(); }
+        link-pressed => { root.fo-link-pressed(); }
+    }
+    if root.screen == 8: FirstOpen {
+        icon: @image-url("../../../plenty-core/crates/plenty-ui/ui/icons/plenty-connect.svg");
+        show-icon: true;
+        title: root.fo-title;
+        body: root.fo-body;
+        tagline: root.fo-tagline;
+        main: root.fo-main;
+        second: root.fo-second;
+        card-title: root.fo-card-title;
+        card-lines: root.fo-card-lines;
+        steps: 1;
+        main-pressed => { root.uc-yes(); }
+        second-pressed => { root.uc-no(); }
+    }
+
+    if root.screen == 7: JoinScreen {
+        bar-title: root.j-bar;
+        title: root.j-title;
+        house: root.j-house;
+        text: root.j-text;
+        home-label: root.j-home-label;
+        home: root.j-home;
+        away-label: root.j-away-label;
+        away: root.j-away;
+        checked-line: root.j-checked;
+        name-hint: root.j-hint;
+        name-note: root.j-note;
+        name-locked: root.j-locked;
+        show-name: root.j-show-name;
+        name <=> root.j-name;
+        button: root.j-button;
+        enabled: root.j-enabled;
+        busy: root.j-busy;
+        status: root.j-status;
+        go-back => { root.join-back(); }
+        pressed => { root.join-pressed(); }
+    }
+
+    if root.screen == 1: SettingsPage {
+        title: root.settings-title;
+        header: root.settings-header;
+        header-line: root.settings-line;
+        header-icon: root.settings-header-icon;
+        has-header-icon: root.settings-has-header-icon;
+        header-is-app: root.settings-header-is-app;
+        message <=> root.message;
+        stays: root.long-messages ? 10s : 4s;
+        go-back => { root.settings-back(); }
+        searched(text) => { root.settings-searched(text); }
+        SettingsList {
+            sections: root.settings-sections;
+            tapped(s, r) => { root.settings-tapped(s, r); }
+            toggled(s, r, on) => { root.settings-toggled(s, r, on); }
+        }
+    }
+
+    if root.screen == 5: RecycleBin {
+        title: root.bin-title;
+        explain: root.bin-explain;
+        nothing: root.bin-nothing;
+        empty-label: root.bin-empty-label;
+        restore-label: root.bin-restore;
+        items: root.bin-items;
+        use-bin <=> root.bin-use;
+        use-label: root.bin-use-label;
+        use-info: root.bin-use-info;
+        export-label: root.bin-export-label;
+        use-toggled(on) => { root.bin-use-toggled(on); }
+        export => { root.bin-export(); }
+        go-back => { root.screen = 1; }
+        restored(i) => { root.bin-restored(i); }
+        empty => { root.bin-emptied(); }
+    }
+
+    if root.screen == 9: ScreenshotBlocked {
+        title: root.ss-title;
+        body: root.ss-body;
+        question: root.ss-question;
+        question-body: root.ss-question-body;
+        allow: root.ss-allow;
+        keep-off: root.ss-keep-off;
+        allowed => { root.ss-allowed(); }
+        kept-off => { root.ss-kept-off(); }
+    }
+
+    // a screenshot tried while the app is open (Android 14 and newer say so): asked about once
+    Timer {
+        interval: 1500ms;
+        running: root.screen != 9 && root.screen != 2;
+        triggered => { root.check-screenshot(); }
+    }
+
+    if root.menu != 0: PlentyMenu {
+        items: root.menu-items;
+        picked(i) => { root.menu-picked(i); }
+        closed => { root.menu = 0; }
+    }
+
+    if root.dialog == 1: Dialog {
+        title: root.choice-title;
+        main-label: root.w-use;
+        for name[i] in root.choice-options: Choice { label: name; chosen: root.choice-index == i; clicked => { root.choice-index = i; } }
+        main => { root.dialog = 0; root.chose(root.choice-index); }
+        cancel => { root.dialog = 0; root.chose(-1); }
+    }
+
+    if root.dialog == 22: Dialog {
+        title: root.text-title;
+        main-label: root.w-use;
+        TextBox { label: root.text-label; hint: root.text-hint; text <=> root.text-text; problem: root.text-problem; }
+        main => { root.text-done(root.text-text); }
+        cancel => { root.dialog = 0; }
+    }
+
+    if root.dialog == 12: ShareSheet {
+        title: root.sh-title;
+        places: root.sh-places;
+        family-note: root.sh-family-note;
+        people: root.sh-people;
+        rights-info: root.sh-rights-info;
+        off-label: root.sh-off;
+        view-label: root.sh-view;
+        edit-label: root.sh-edit;
+        main-label: root.w-ok;
+        place-picked(i) => { root.sh-place(i); }
+        right-picked(r, v) => { root.sh-right(r, v); }
+        main => { root.sh-done(); }
+        cancel => { root.dialog = 0; }
+    }
+
+    if root.dialog == 13: SendOnceDialog {
+        title: root.so-title;
+        code: root.so-code;
+        has-code: root.so-has-code;
+        code-label: root.so-code-label;
+        line: root.so-line;
+        another-way: root.so-another;
+        done: root.so-done;
+        main => { root.so-another-way(); }
+        cancel => { root.dialog = 0; root.so-closed(); }
+    }
+
+    if root.dialog == 9: Dialog {
+        title: root.qr-title;
+        main-label: root.qr-done;
+        cancel-label: "";
+        HorizontalLayout { alignment: center; QrCode { code: root.qr; label: root.qr-label; } }
+        Text { text: root.qr-hint; color: PlentyTheme.text; font-size: 1.0rem; wrap: word-wrap; }
+        main => { root.dialog = 0; }
+    }
+
+    if root.dialog == 10: Dialog {
+        title: root.pick-title;
+        main-label: root.pick-main;
+        Text { text: root.pick-intro; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; }
+        if root.pick-has-data: SwitchRow { label: root.pick-data-label; on <=> root.pick-data; }
+        if root.pick-has-settings: SwitchRow { label: root.pick-settings-label; on <=> root.pick-settings; }
+        if root.pick-export: VerticalLayout {
+            for name[i] in root.pick-formats: Choice { label: name; chosen: root.pick-format == i; clicked => { root.pick-format = i; } }
+        }
+        main => { root.pick-done(root.pick-data, root.pick-settings, root.pick-format); }
+        cancel => { root.dialog = 0; }
+    }
+
+    if root.dialog == 14: Dialog {
+        title: root.pw-title;
+        main-label: root.pw-main;
+        cancel-label: root.pw-cancel;
+        if root.pw-body != "": Text { text: root.pw-body; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; }
+        TextBox { label: root.pw-label; input-type: InputType.password; text <=> root.pw-text; problem: root.pw-problem; }
+        main => { root.pw-done(root.pw-text); }
+        cancel => { root.pw-text = ""; root.dialog = 0; root.pw-cancelled(); }
+    }
+
+    if root.dialog == 20: TimePicker {
+        title: root.tp-title;
+        main-label: root.w-use;
+        other-label: root.tp-other;
+        hour-text: root.tp-hour;
+        minute-text: root.tp-minute;
+        h24: root.tp-h24;
+        pm: root.tp-pm;
+        words: root.tp-words;
+        stepped(p, by) => { root.tp-stepped(p, by); }
+        half(pm) => { root.tp-half(pm); }
+        main => { root.dialog = 0; root.tp-use(); }
+        cancel => { root.dialog = 0; }
+        other => { root.dialog = 0; root.tp-other-pressed(); }
+    }
+
+    if root.dialog == 21: DatePicker {
+        title: root.dp-title;
+        main-label: root.w-use;
+        day-text: root.dp-day;
+        month-text: root.dp-month;
+        year-text: root.dp-year;
+        words: root.dp-words;
+        order: root.dp-order;
+        stepped(p, by) => { root.dp-stepped(p, by); }
+        main => { root.dialog = 0; root.dp-use(); }
+        cancel => { root.dialog = 0; }
+    }
+
+    if root.dialog == 6: Dialog {
+        title: root.colour-title;
+        main-label: root.w-use;
+        ColourPicker {
+            palette: root.colour-palette;
+            chosen: root.colour-chosen;
+            wheel: root.colour-wheel;
+            brightness <=> root.colour-brightness;
+            code <=> root.colour-code;
+            swatch-label: root.colour-swatch;
+            brightness-label: root.colour-brightness-label;
+            code-label: root.colour-code-label;
+            wheel-hint: root.colour-hint;
+            swatch(i) => { root.colour-swatch-chosen(i); }
+            picked(x, y, s) => { root.colour-picked(x, y, s); }
+            brightness-moved(v) => { root.colour-brightness-moved(v); }
+            code-typed(t) => { root.colour-code-typed(t); }
+        }
+        main => { root.colour-use(); root.dialog = 0; }
+        cancel => { root.dialog = 0; }
+    }
+
+    if root.dialog == 5: Dialog {
+        title: root.confirm-title;
+        main-label: root.confirm-button;
+        cancel-label: root.confirm-cancel;
+        main-danger: root.confirm-danger;
+        Text { text: root.confirm-body; color: PlentyTheme.text; font-size: 1.143rem; wrap: word-wrap; }
+        main => { root.dialog = 0; root.confirmed(); }
+        cancel => { root.dialog = 0; root.confirm-cancelled(); }
+    }
+
+    // over everything, last
+    if root.lock-shown: LockScreen {
+        width: parent.width;
+        height: parent.height;
+        title: root.lock-title;
+        wrong: root.lock-wrong;
+        kind: root.lock-kind;
+        can-switch: root.lock-can-switch;
+        can-cancel: root.lock-can-cancel;
+        pin-shown: root.lock-pin-shown;
+        dots: root.lock-dots;
+        path: root.lock-path;
+        pattern-label: root.lock-pattern-label;
+        pin-label: root.lock-pin-label;
+        fingerprint-label: root.lock-fingerprint-label;
+        cancel-label: root.lock-cancel-label;
+        delete-label: root.lock-delete-label;
+        ok-label: root.lock-ok-label;
+        key(k) => { root.lock-key(k); }
+        switch(k) => { root.lock-switch(k); }
+        dot-touch(x, y, s, up) => { root.lock-dot-touch(x, y, s, up); }
+        fingerprint => { root.lock-fingerprint(); }
+        cancel => { root.lock-cancel(); }
+    }
+}

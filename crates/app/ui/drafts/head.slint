@@ -1,0 +1,426 @@
+// Plenty Wallet (design handover 1.0.0): the main screen with its chips, Coming up and the cards stacked like a wallet
+// or as a list, selecting, a card's own screen with its card face and barcode panel (an ID card locked until it's
+// unlocked), Add to your wallet, New card and Edit card with Save pinned, Choose what to export, a photo full screen,
+// first open, Settings, the recycle bin and the dialogs, made from plenty-ui pieces. The card itself (a rounded block
+// in the card's colour) is Wallet's own, drawn only in PlentyTheme's sizes.
+import { PlentyTheme, PlentyWindow, ColourPicker, LockScreen, SwitchRow, SelectBar, BarAction, FirstOpen, TextBox, Chip, Point, SettingsList, SettingsSectionData, SettingsRowData, TopBar, Card, Dialog, Choice, Message, SettingsPage, IconButton, PlentyMenu, MenuItem, RecycleBin, BinItem, ScreenshotBlocked, Row, Button, MainAction, SectionTitle, TimePicker, DatePicker, EmptyScreen, ChooserScreen, FormScreen, ShareSheet, SharePlace, SharePerson, SendOnceDialog, JoinScreen, QrCode, ZoomPicture } from "@plenty/plenty.slint";
+import { ScrollView } from "std-widgets.slint";
+export { PlentyTheme, SettingsSectionData, SettingsRowData, Point, BinItem, MenuItem, SharePlace, SharePerson }
+
+// One card on the main screen: its colour and the words on it, its badge (initials or the pass's logo), the one fact
+// on the right, and (the front card of the stack) its barcode.
+export struct CardRow {
+    id: string,
+    name: string,
+    fact: string,
+    colour: color,
+    on-colour: color,
+    initials: string,
+    logo: image,
+    has-logo: bool,
+    people: bool,
+    starred: bool,
+    selected: bool,
+    spoken: string,
+    barcode: image,
+    has-barcode: bool,
+    caption: string,
+}
+
+// A fact on a card's screen (Balance, When, Where, Valid from, Expires); quiet: lighter (Expired).
+export struct Fact { label: string, value: string, quiet: bool }
+
+// A line of a gift card's balance history, or a field on a pass's back.
+export struct InfoLine { title: string, line: string, value: string }
+
+// A card on the export picker: ticked or not, and why it can't go.
+export struct Tick { name: string, line: string, on: bool, enabled: bool }
+
+// The badge: a card's initials (a tick while selected), or a pass's logo on a light tile.
+component Badge inherits Rectangle {
+    in property <string> initials;
+    in property <image> logo;
+    in property <bool> has-logo;
+    in property <bool> selected;
+    in property <color> on-colour;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px * PlentyTheme.corner;
+    background: root.has-logo ? #F4F1EC : root.on-colour.with-alpha(0.18);
+    accessible-role: none;
+    if root.has-logo && !root.selected: Image { source: root.logo; width: 34px; height: 34px; image-fit: contain; accessible-role: none; }
+    if !root.has-logo && !root.selected: Text { text: root.initials; color: root.on-colour; font-size: 1.0rem; font-weight: 700; horizontal-alignment: center; vertical-alignment: center; accessible-role: none; }
+    if root.selected: Rectangle {
+        border-radius: 20px;
+        width: 30px;
+        height: 30px;
+        background: PlentyTheme.accent;
+        Image { source: @image-url("icons/tick.svg"); colorize: PlentyTheme.on-accent; width: 20px; height: 20px; accessible-role: none; }
+    }
+}
+
+// One card: the badge, the name, the fact on the right (a star before it when starred), a people mark when shared.
+// With `open`, the barcode panel under it (the front card of the stack). Tap opens it, hold selects it.
+component WalletCard inherits Rectangle {
+    in property <CardRow> card;
+    in property <bool> open;
+    in property <string> shared-word: "Shared";
+    callback opened(string);
+    callback held(string);
+    property <bool> was-held;
+    background: root.card.colour;
+    border-radius: PlentyTheme.card-corner;
+    border-width: root.card.selected ? 3px : 0px;
+    border-color: PlentyTheme.accent;
+    drop-shadow-blur: 6px;
+    drop-shadow-color: #00000050;
+    accessible-role: button;
+    accessible-label: root.card.spoken;
+    accessible-action-default => { root.opened(root.card.id); }
+    accessible-action-expand => { root.held(root.card.id); }
+    ta := TouchArea {
+        clicked => {
+            if (!root.was-held) { root.opened(root.card.id); }
+            root.was-held = false;
+        }
+    }
+    Timer {
+        interval: 550ms;
+        running: ta.pressed && !root.was-held;
+        triggered => { root.was-held = true; root.held(root.card.id); }
+    }
+    VerticalLayout {
+        padding: 12px;
+        spacing: 10px;
+        alignment: start;
+        HorizontalLayout {
+            spacing: 12px;
+            Badge { initials: root.card.initials; logo: root.card.logo; has-logo: root.card.has-logo; selected: root.card.selected; on-colour: root.card.on-colour; }
+            Text { text: root.card.name; color: root.card.on-colour; font-size: 1.143rem; font-weight: 700; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; accessible-role: none; }
+            if root.card.people: Image { source: @image-url("icons/people.svg"); colorize: root.card.on-colour; width: 20px; height: 20px; y: (parent.height - self.height) / 2; accessible-role: none; }
+            if root.card.starred: Image { source: @image-url("icons/star.svg"); colorize: root.card.on-colour; width: 18px; height: 18px; y: (parent.height - self.height) / 2; accessible-role: none; }
+            Text { text: root.card.fact; color: root.card.on-colour; opacity: 0.9; font-size: 1.0rem; vertical-alignment: center; accessible-role: none; }
+        }
+        if root.open && root.card.has-barcode: Rectangle {
+            background: #FFFFFF;
+            border-radius: 12px * PlentyTheme.corner;
+            VerticalLayout {
+                padding: 12px;
+                spacing: 6px;
+                Image { source: root.card.barcode; height: 96px; image-fit: contain; image-rendering: pixelated; accessible-role: none; }
+                Text { text: root.card.caption; color: #1A1A1A; font-size: 1.0rem; horizontal-alignment: center; accessible-role: none; }
+            }
+        }
+    }
+}
+
+// The twelve colours, as dots.
+component ColourDots inherits Rectangle {
+    in property <[color]> colours;
+    in property <[string]> spoken;
+    in property <int> chosen;
+    callback picked(int);
+    height: dots.preferred-height;
+    dots := VerticalLayout {
+        spacing: 4px;
+        for row in [0, 1]: HorizontalLayout {
+            spacing: 6px;
+            alignment: start;
+            for c[i] in root.colours: Rectangle {
+                visible: (i >= row * 6) && (i < row * 6 + 6);
+                width: self.visible ? 40px : 0px;
+                height: self.visible ? PlentyTheme.touch : 0px;
+                accessible-role: self.visible ? AccessibleRole.button : AccessibleRole.none;
+                accessible-label: root.spoken[i];
+                accessible-checkable: true;
+                accessible-checked: root.chosen == i;
+                accessible-action-default => { root.picked(i); }
+                Rectangle {
+                    width: 34px;
+                    height: 34px;
+                    border-radius: 17px;
+                    background: c;
+                    border-width: root.chosen == i ? 3px : 1px;
+                    border-color: root.chosen == i ? PlentyTheme.accent : PlentyTheme.quiet.with-alpha(0.5);
+                }
+                TouchArea { clicked => { root.picked(i); } }
+            }
+        }
+    }
+}
+
+export component WalletWindow inherits PlentyWindow {
+    title: "Plenty Wallet";
+    // Back: the lock, the menu or a dialog first, then selecting, then the screen
+    depth: root.lock-shown ? (root.lock-can-cancel ? 1 : 0)
+        : (root.menu != 0 ? 1 : 0) + (root.dialog != 0 ? 1 : 0)
+        + (root.screen == 0 && root.selecting ? 1 : 0)
+        + (root.screen != 0 && root.screen != 2 && root.screen != 9 ? 1 : 0);
+    go-back => {
+        if (root.lock-shown) { root.lock-cancel(); }
+        else if (root.menu != 0) { root.menu = 0; }
+        else if (root.dialog != 0) { root.dialog-back(); }
+        else if (root.screen == 0 && root.selecting) { root.select-close(); }
+        else if (root.screen == 1) { root.settings-back(); }
+        else if (root.screen == 3) { root.card-back(); }
+        else if (root.screen == 4) { root.add-back(); }
+        else if (root.screen == 5) { root.screen = 1; }
+        else if (root.screen == 6) { root.form-back(); }
+        else if (root.screen == 7) { root.join-back(); }
+        else if (root.screen == 8) { root.screen = 2; }
+        else if (root.screen == 10) { root.ex-back(); }
+        else if (root.screen == 11) { root.screen = 3; }
+        else if (root.screen == 12) { root.screen = 1; }
+        else { root.screen = 0; root.main-shown(); }
+    }
+    // 0 the wallet, 1 settings, 2 first open, 3 a card, 4 add to your wallet, 5 the bin, 6 new or edit card,
+    // 7 joining, 8 use Plenty Connect?, 9 blocked for privacy, 10 choose what to export, 11 a photo, 12 a page of
+    // rows (Other apps and files)
+    in-out property <int> screen: 2;
+    // 0 none, 1 a choice, 5 confirm, 6 colour, 9 a QR code, 12 who sees it, 13 send once, 14 a password, 20 time,
+    // 21 date, 22 words, 30 update balance
+    in-out property <int> dialog;
+    callback dialog-back();
+    // 0 none; otherwise which menu
+    in-out property <int> menu;
+    in-out property <int> menu-was;
+    in property <[MenuItem]> menu-items;
+    callback menu-picked(int);
+    in-out property <string> message;
+    in property <bool> can-undo;
+    in property <bool> long-messages;
+    callback undo();
+    callback tick();
+    callback main-shown();
+
+    // words
+    in property <string> w-settings: "Settings";
+    in property <string> w-more: "More options";
+    in property <string> w-sort: "Sort";
+    in property <string> w-back: "Back";
+    in property <string> w-close: "Close";
+    in property <string> w-ok: "OK";
+    in property <string> w-use: "Use";
+    in property <string> w-save: "Save";
+    in property <string> w-star: "Star it";
+    in property <string> w-unstar: "Take the star off";
+    in property <string> w-archive: "Archive";
+    in property <string> w-delete: "Delete";
+    in property <string> w-edit: "Edit";
+    in property <string> w-add-label: "Add a card or pass";
+    in property <string> w-shared: "Shared";
+    in property <string> w-throw-title: "Throw away your changes?";
+    in property <string> w-throw: "Throw away";
+    in property <string> w-keep-editing: "Keep editing";
+
+    // the wallet
+    in property <string> main-title: "Wallet";
+    in property <string> search-hint;
+    in-out property <string> main-search;
+    in property <[string]> chips;
+    in-out property <int> chip;
+    in property <bool> has-cards;
+    in property <string> coming-label;
+    in property <[CardRow]> coming;
+    in property <string> cards-label;
+    in property <string> sort-label;
+    in property <[CardRow]> cards;
+    in property <bool> as-list;
+    in property <string> empty-title;
+    in property <string> empty-line;
+    in property <string> empty-button;
+    in property <string> nothing;
+    in property <bool> selecting;
+    in property <string> select-count;
+    callback main-searched(string);
+    callback chip-chosen(int);
+    callback sort-tapped();
+    callback open-settings();
+    callback card-opened(string);
+    callback card-held(string);
+    callback add-tapped();
+    callback select-close();
+    callback select-star();
+    callback select-archive();
+    callback select-delete();
+    callback select-more();
+
+    // a card's own screen
+    in property <string> c-name;
+    in property <string> c-face-line;
+    in property <color> c-colour;
+    in property <color> c-on-colour;
+    in property <string> c-initials;
+    in property <image> c-logo;
+    in property <bool> c-has-logo;
+    in property <bool> c-starred;
+    in property <bool> c-can-edit;
+    in property <bool> c-locked;
+    in property <bool> c-no-lock;
+    in property <string> c-lock-title;
+    in property <string> c-lock-text;
+    in property <string> c-unlock;
+    in property <string> c-cancelled;
+    in property <image> c-barcode;
+    in property <bool> c-has-barcode;
+    in property <string> c-caption;
+    in property <string> c-big-number;
+    in property <string> c-spoken;
+    in property <bool> c-square;
+    in property <[string]> c-photo-tabs;
+    in-out property <int> c-photo-tab;
+    in property <image> c-photo;
+    in property <string> c-bright;
+    in property <string> c-theirs;
+    in property <[Fact]> c-facts;
+    in property <string> c-share;
+    in property <string> c-who;
+    in property <string> c-balance;
+    in property <string> c-calendar;
+    in property <string> c-check;
+    in property <string> c-history-title;
+    in property <[InfoLine]> c-history;
+    in property <string> c-history-note;
+    in property <string> c-notes-title;
+    in property <string> c-notes;
+    in property <string> c-back-title;
+    in property <[InfoLine]> c-back;
+    callback card-back();
+    callback card-star();
+    callback card-edit();
+    callback card-more();
+    callback card-unlock();
+    callback card-photo-tab(int);
+    callback card-photo-open();
+    callback card-share();
+    callback card-who();
+    callback card-balance();
+    callback card-calendar();
+    callback card-check();
+    callback card-history-held(int);
+    callback card-back-field(int);
+
+    // a photo full screen
+    in property <image> photo-big;
+    in property <string> photo-spoken;
+
+    // add to your wallet
+    in property <string> add-title;
+    in property <[SettingsSectionData]> add-sections;
+    in property <string> add-note;
+    in-out property <string> add-message;
+    callback add-back();
+    callback add-row(int, int);
+
+    // a page of rows (Other apps and files)
+    in property <string> rows-title;
+    in property <[SettingsSectionData]> rows-sections;
+
+    // new card or edit card
+    in property <string> fm-title;
+    in-out property <bool> fm-asking;
+    in-out property <string> fm-message;
+    in property <bool> fm-is-id;
+    in property <bool> fm-is-pass;
+    in property <bool> fm-editing;
+    in property <string> fm-name-label;
+    in property <string> fm-name-hint;
+    in-out property <string> fm-name;
+    in property <string> fm-name-problem;
+    in property <string> fm-number-label;
+    in property <string> fm-number-hint;
+    in-out property <string> fm-number;
+    in property <string> fm-format-label;
+    in property <string> fm-format;
+    in property <string> fm-shown-label;
+    in property <string> fm-shown-hint;
+    in-out property <string> fm-shown;
+    in property <image> fm-preview;
+    in property <bool> fm-has-preview;
+    in property <string> fm-s-barcode;
+    in property <string> fm-s-colour;
+    in property <[color]> fm-colours;
+    in property <[string]> fm-colours-spoken;
+    in-out property <int> fm-colour;
+    in property <string> fm-colour-wheel;
+    in property <string> fm-s-group;
+    in property <string> fm-group-label;
+    in property <string> fm-group;
+    in property <string> fm-balance-label;
+    in-out property <string> fm-balance;
+    in property <string> fm-unit-label;
+    in property <string> fm-unit;
+    in property <string> fm-s-dates;
+    in property <string> fm-from-label;
+    in property <string> fm-from;
+    in property <string> fm-expiry-label;
+    in property <string> fm-expiry;
+    in property <string> fm-when-label;
+    in property <string> fm-when;
+    in property <string> fm-where-label;
+    in property <string> fm-where-hint;
+    in-out property <string> fm-where;
+    in property <string> fm-s-photos;
+    in property <string> fm-front-label;
+    in property <string> fm-front;
+    in property <string> fm-back-label;
+    in property <string> fm-back;
+    in property <string> fm-found;
+    in property <string> fm-notes-label;
+    in property <string> fm-notes-hint;
+    in-out property <string> fm-notes;
+    in property <string> fm-s-sharing;
+    in property <string> fm-where-kept-label;
+    in property <string> fm-where-kept;
+    in property <string> fm-who-label;
+    in property <string> fm-who;
+    in property <string> fm-id-line;
+    in property <string> fm-delete;
+    callback form-back();
+    callback form-save();
+    callback form-thrown();
+    callback form-row(string);
+    callback form-number-edited(string);
+
+    // choose what to export
+    in property <string> ex-title;
+    in property <string> ex-intro;
+    in property <string> ex-kind-label;
+    in property <[string]> ex-formats;
+    in property <[string]> ex-format-lines;
+    in-out property <int> ex-format;
+    in property <string> ex-what-label;
+    in property <string> ex-all;
+    in property <string> ex-none;
+    in property <[Tick]> ex-ticks;
+    in property <string> ex-also-label;
+    in property <bool> ex-show-also;
+    in property <string> ex-settings-label;
+    in property <string> ex-settings-line;
+    in-out property <bool> ex-settings;
+    in property <string> ex-connect-label;
+    in property <string> ex-connect-line;
+    in-out property <bool> ex-connect;
+    in property <string> ex-warn;
+    in property <string> ex-button;
+    in property <bool> ex-can;
+    callback ex-back();
+    callback ex-format-chosen(int);
+    callback ex-ticked(int, bool);
+    callback ex-select(bool);
+    callback ex-extras();
+    callback ex-go();
+
+    // update balance
+    in property <string> ub-title;
+    in property <string> ub-now;
+    in property <string> ub-left-label;
+    in-out property <string> ub-left;
+    in property <string> ub-spent-label;
+    in-out property <string> ub-spent;
+    in property <string> ub-problem;
+    callback ub-left-edited(string);
+    callback ub-spent-edited(string);
+    callback ub-done();
+
+    // who sees it

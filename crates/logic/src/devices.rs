@@ -169,6 +169,85 @@ impl SyncStore for WalletRecords<'_> {
     }
 }
 
+/// Wallet's side of one sync with your other devices and the folder (Plenty Core's runner), for a background job
+/// or Sync now, away from the screen. Afterwards, if anything changed here: saved, reminders planned again, the
+/// widget, and Plenty Connect told.
+#[allow(clippy::too_many_arguments)]
+pub fn run<'f>(
+    phone: &dyn crate::phone::Phone,
+    kept: &Mutex<Wallet>,
+    keep: &plenty_sync::phone::keep::Keep,
+    nearby: &dyn plenty_sync::phone::runner::Nearby,
+    open_folder: &dyn Fn(&str) -> Option<Box<dyn plenty_sync::phone::folder::Folder + 'f>>,
+    backup_password: &dyn Fn() -> Option<String>,
+    name: &str,
+    joined: bool,
+    listen_ms: i64,
+    manual: bool,
+) -> plenty_sync::phone::runner::Ran {
+    use plenty_sync::phone::runner::{self, App};
+    let now = phone.now();
+    let store = WalletRecords::new(kept, now);
+    let app = App {
+        app: APP,
+        name,
+        collections: vec![wallet::sync::COLLECTION.to_string()],
+        store: &store,
+        phone: true,
+        folder: true,
+        files: true,
+    };
+    let clock = || {
+        std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .map(|d| i64::try_from(d.as_millis()).unwrap_or(now))
+            .unwrap_or(now)
+    };
+    let ran = runner::run(
+        keep,
+        &app,
+        nearby,
+        open_folder,
+        backup_password,
+        listen_ms,
+        manual,
+        &clock,
+    );
+    if ran.changed > 0 || store.did_change() {
+        let mut t = kept.lock().unwrap_or_else(|e| e.into_inner());
+        t.save();
+        crate::remind::replan(phone, &t);
+        crate::widgets::changed(phone, &t);
+        drop(t);
+        if joined {
+            phone.run_job(crate::phone::jobs::SYNC, true);
+        }
+    }
+    phone.log(&format!(
+        "other sync: {} changed{}",
+        ran.changed,
+        if ran.problem.is_some() {
+            ", a problem"
+        } else {
+            ""
+        }
+    ));
+    ran
+}
+
+/// The next background round, at the next whole interval on the clock (so paired devices meet), if anything is
+/// set up.
+pub fn schedule(
+    phone: &dyn crate::phone::Phone,
+    keep: &plenty_sync::phone::keep::Keep,
+    minutes: i64,
+) {
+    if keep.is_set_up(phone.now()) {
+        let ms = plenty_sync::phone::runner::delay_to_slot(phone.now(), minutes.max(15));
+        phone.run_later(JOB, ms / 1000);
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
