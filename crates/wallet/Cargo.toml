@@ -1,0 +1,18 @@
+[package]
+name = "wallet"
+description = "Plenty Wallet's engine: cards, passes and ID cards, their rules, barcodes, .pkpass passes, import and export, reminders, settings, sync kinds and the words"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde = "1"
+serde_json = { version = "1", features = ["preserve_order"] }
+rxing = { version = "0.9.4", default-features = false, features = ["aztec", "qrcode", "datamatrix", "oned", "pdf417", "encoders", "decoders", "multi_barcode_readers", "encoding_rs"] }
+zip = { version = "9", default-features = false, features = ["deflate-flate2", "aes-crypto"] }
+# the pure-Rust deflate for zip (as Plenty Core's plenty-crypto)
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+
+[lints]
+workspace = true
