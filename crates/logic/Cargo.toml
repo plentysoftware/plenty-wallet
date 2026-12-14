@@ -1,0 +1,23 @@
+[package]
+name = "wallet-logic"
+description = "Plenty Wallet's app logic without screens: what's kept and the takeover of 0.20.4, every change people make, reminders through the shell, Plenty Connect's round with files, pass updates, Your data and Backups, Other ways to sync's records, the widget, tile and shortcuts, and Wallet's own Settings pages, all testable on a computer through the Phone trait"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wallet = { path = "../wallet" }
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+plenty-shell = { path = "../../plenty-core/crates/plenty-shell" }
+plenty-store = { path = "../../plenty-core/crates/plenty-store" }
+plenty-ui = { path = "../../plenty-core/crates/plenty-ui" }
+plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
+plenty-sync = { path = "../../plenty-core/crates/plenty-sync" }
+plenty-model = { path = "../../plenty-core/crates/plenty-model" }
+
+[dev-dependencies]
+tempfile = "3"
+
+[lints]
+workspace = true
