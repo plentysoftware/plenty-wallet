@@ -936,10 +936,10 @@ Settings > About
 
 - Settings > About: opened a new screen
 
-- Settings > About > Version, 0.20.4 (15): changed something on the page
+- Settings > About > Version, 0.21.0 (16): changed something on the page
 
-![Settings > About > Version, 0.20.4 (15) (changed)](shots/186-settings-about-version-0-20-4-15-changed.png)  
-Settings > About > Version, 0.20.4 (15) (changed)
+![Settings > About > Version, 0.21.0 (16) (changed)](shots/186-settings-about-version-0-21-0-16-changed.png)  
+Settings > About > Version, 0.21.0 (16) (changed)
 
 ![Settings > About > About Version](shots/187-settings-about-about-version.png)  
 Settings > About > About Version
@@ -964,7 +964,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Catima (GPL-3.0): opened a web page in the browser
+- Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
 
 - Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 
@@ -974,7 +974,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:glGmpY73KYhH6NS4UeFSwa-eTRXLcvSfXRUyezMxSYdUOVEjBQ", "dev_ZoAElO5_.", "removed", null], ["s1:gAlEoFtjib1MMlQALfxeDBnkADhPYX8I5eiGkjcGBpT1xD5WL9Y", "dev_6McEBtQq.", "on", null], ["s1:6U-Q36D0hhUqgKaQFeCE5e54HY4HxQhiNmHeShCErS7_r66HR4beN3v-szB-T6RpqEwOAImK", "dev_DJdCeKkX.", "on", null]], "records": {"wallet": {"dev_6McEBtQq.": 1, "dev_DJdCeKkX.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:_xh-w8X2a_396BjmalqnlU8l0IdIWS0qg0spdI0EJW7-FF0qTw", "dev_2_SGvWa3.", "removed", null], ["s1:15gU2ukUX8d41vZv935ATe6dfkQUXi7s8vIWdeZ0NwdqnYTCtSI", "dev_6z8fn5p1.", "on", null], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_DmuR_mm2.", "on", null]], "records": {"wallet": {"dev_6z8fn5p1.": 1, "dev_DmuR_mm2.": 1}}}
 
 ![reinstalled: first open 1](shots/190-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -988,7 +988,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/193-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:glGmpY73KYhH6NS4UeFSwa-eTRXLcvSfXRUyezMxSYdUOVEjBQ", "dev_ZoAElO5_.", "removed", null], ["s1:gAlEoFtjib1MMlQALfxeDBnkADhPYX8I5eiGkjcGBpT1xD5WL9Y", "dev_6McEBtQq.", "on", null], ["s1:6U-Q36D0hhUqgKaQFeCE5e54HY4HxQhiNmHeShCErS7_r66HR4beN3v-szB-T6RpqEwOAImK", "dev_DJdCeKkX.", "removed", "dev_Mxcz6EMUeiFG"], ["s1:6U-Q36D0hhUqgKaQFeCE5e54HY4HxQhiNmHeShCErS7_r66HR4beN3v-szB-T6RpqEwOAImK", "dev_Mxcz6EMU.", "on", null]], "records": {"wallet": {"dev_6McEBtQq.": 1, "dev_Mxcz6EMU.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:_xh-w8X2a_396BjmalqnlU8l0IdIWS0qg0spdI0EJW7-FF0qTw", "dev_2_SGvWa3.", "removed", null], ["s1:15gU2ukUX8d41vZv935ATe6dfkQUXi7s8vIWdeZ0NwdqnYTCtSI", "dev_6z8fn5p1.", "on", null], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_DmuR_mm2.", "removed", "dev_JJwZDKN0aPob"], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_JJwZDKN0.", "on", null]], "records": {"wallet": {"dev_6z8fn5p1.": 1, "dev_JJwZDKN0.": 1}}}
 
 ![reinstalled: main screen](shots/194-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -1002,7 +1002,7 @@ left Plenty Connect
 ![join screen](shots/197-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:glGmpY73KYhH6NS4UeFSwa-eTRXLcvSfXRUyezMxSYdUOVEjBQ", "dev_ZoAElO5_.", "removed", null], ["s1:gAlEoFtjib1MMlQALfxeDBnkADhPYX8I5eiGkjcGBpT1xD5WL9Y", "dev_6McEBtQq.", "on", null], ["s1:6U-Q36D0hhUqgKaQFeCE5e54HY4HxQhiNmHeShCErS7_r66HR4beN3v-szB-T6RpqEwOAImK", "dev_DJdCeKkX.", "removed", "dev_Mxcz6EMUeiFG"], ["s1:6U-Q36D0hhUqgKaQFeCE5e54HY4HxQhiNmHeShCErS7_r66HR4beN3v-szB-T6RpqEwOAImK", "dev_Mxcz6EMU.", "on", null]], "records": {"wallet": {"dev_6McEBtQq.": 1, "dev_Mxcz6EMU.": 1}}}
+- left and joined again: {"devices": [["s1:_xh-w8X2a_396BjmalqnlU8l0IdIWS0qg0spdI0EJW7-FF0qTw", "dev_2_SGvWa3.", "removed", null], ["s1:15gU2ukUX8d41vZv935ATe6dfkQUXi7s8vIWdeZ0NwdqnYTCtSI", "dev_6z8fn5p1.", "on", null], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_DmuR_mm2.", "removed", "dev_JJwZDKN0aPob"], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_JJwZDKN0.", "on", null]], "records": {"wallet": {"dev_6z8fn5p1.": 1, "dev_JJwZDKN0.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -1020,5 +1020,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.30.2 on port 8787, data in /tmp/household-GSAPA2
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-iUuK8k
 ```
