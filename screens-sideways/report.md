@@ -93,7 +93,7 @@ Settings > Your data > About Choose what to export
 
 - Settings > Your data > About Choose what to export: opened a dialog
 
-- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+- Settings > Your data > Choose what to import: opened another app (com.google.android.apps.nexuslauncher)
 
 ![Settings > Your data > About Choose what to import](shots/021-settings-your-data-about-choose-what-to-import.png)  
 Settings > Your data > About Choose what to import
@@ -619,10 +619,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/123-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/123-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/124-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -729,7 +729,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Catima (GPL-3.0): opened a web page in the browser
+- Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
 
 - Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 
