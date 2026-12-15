@@ -1,9 +1,9 @@
 # screens: success
 
-- commit: ba01e3c302768d8b7efd3c2f3f27b93faac56b1d
+- commit: d6887b44a0536083c49f0ce121af2f266fcf6f65
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49366248094
-- time: 2026-12-14T19:42:24Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49510206105
+- time: 2026-12-15T11:24:56Z
 
 ## Errors
 ```
@@ -78,7 +78,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -103,7 +103,7 @@
 - Settings > About > What's new: opened another app (com.android.chrome)
 - Settings > About > Fossify: opened another app (com.android.chrome)
 - Settings > About > About Fossify: opened a dialog
-- Settings > About > Catima (GPL-3.0): opened a web page in the browser
+- Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
 - Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 - Settings > About > ZXing (Apache-2.0): opened another app (com.android.chrome)
 
@@ -124,7 +124,7 @@
 - Settings > Language and region: opened a new screen
 - Settings > Format: opened a new screen
 - Settings > Privacy and security: opened a new screen
-- Settings > Help: opened another app (com.android.chrome)
+- Settings > Help: opened a web page in the browser
 - Settings > About: opened a new screen
 
 ## The icon on the home screen
