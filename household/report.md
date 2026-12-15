@@ -789,10 +789,10 @@ Settings > Language and region > Format > About Currency
 
 - Settings > Language and region > Format > About Currency: opened a dialog
 
-![Settings > Language and region > Format > Date format, Region default: 12/14/2026](shots/157-settings-language-and-region-format-date-format-region-defau.png)  
-Settings > Language and region > Format > Date format, Region default: 12/14/2026
+![Settings > Language and region > Format > Date format, Region default: 12/15/2026](shots/157-settings-language-and-region-format-date-format-region-defau.png)  
+Settings > Language and region > Format > Date format, Region default: 12/15/2026
 
-- Settings > Language and region > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Language and region > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Language and region > Format > About Date format](shots/158-settings-language-and-region-format-about-date-format.png)  
 Settings > Language and region > Format > About Date format
@@ -854,10 +854,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/170-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/170-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/171-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -964,7 +964,7 @@ Settings > About > About Fossify
 
 - Settings > About > About Fossify: opened a dialog
 
-- Settings > About > Catima (GPL-3.0): opened another app (com.android.chrome)
+- Settings > About > Catima (GPL-3.0): opened a web page in the browser
 
 - Settings > About > FossWallet (GPL-3.0): opened another app (com.android.chrome)
 
@@ -974,7 +974,7 @@ Settings > About > About Fossify
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:_xh-w8X2a_396BjmalqnlU8l0IdIWS0qg0spdI0EJW7-FF0qTw", "dev_2_SGvWa3.", "removed", null], ["s1:15gU2ukUX8d41vZv935ATe6dfkQUXi7s8vIWdeZ0NwdqnYTCtSI", "dev_6z8fn5p1.", "on", null], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_DmuR_mm2.", "on", null]], "records": {"wallet": {"dev_6z8fn5p1.": 1, "dev_DmuR_mm2.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:K1gB2nbempARD_D7X-CXb-b_7IrcOpEqLmbsAfOqDLGXmSXJzg", "dev_TmCNnDYN.", "removed", null], ["s1:-kV2JMU4Fb1wC5F-yE2ygXihus_7tnrL6Dai9JVmbIdsYGMYadk", "dev_Z4sCYL-S.", "on", null], ["s1:Aj0hbl6mLDiRI_mn8lbaSJ8K-HS_exz2sLqgPXk7yvw5VZLaLImGmMZpxuztAU8q10HEt6Hx", "dev_FgUwn9ij.", "on", null]], "records": {"wallet": {"dev_FgUwn9ij.": 1, "dev_Z4sCYL-S.": 1}}}
 
 ![reinstalled: first open 1](shots/190-reinstalled-first-open-1.png)  
 reinstalled: first open 1
@@ -988,7 +988,7 @@ reinstalled: first open 3
 ![reinstalled: after Use Plenty Connect](shots/193-reinstalled-after-use-plenty-connect.png)  
 reinstalled: after Use Plenty Connect
 
-- uninstalled and installed again: {"devices": [["s1:_xh-w8X2a_396BjmalqnlU8l0IdIWS0qg0spdI0EJW7-FF0qTw", "dev_2_SGvWa3.", "removed", null], ["s1:15gU2ukUX8d41vZv935ATe6dfkQUXi7s8vIWdeZ0NwdqnYTCtSI", "dev_6z8fn5p1.", "on", null], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_DmuR_mm2.", "removed", "dev_JJwZDKN0aPob"], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_JJwZDKN0.", "on", null]], "records": {"wallet": {"dev_6z8fn5p1.": 1, "dev_JJwZDKN0.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:K1gB2nbempARD_D7X-CXb-b_7IrcOpEqLmbsAfOqDLGXmSXJzg", "dev_TmCNnDYN.", "removed", null], ["s1:-kV2JMU4Fb1wC5F-yE2ygXihus_7tnrL6Dai9JVmbIdsYGMYadk", "dev_Z4sCYL-S.", "on", null], ["s1:Aj0hbl6mLDiRI_mn8lbaSJ8K-HS_exz2sLqgPXk7yvw5VZLaLImGmMZpxuztAU8q10HEt6Hx", "dev_FgUwn9ij.", "removed", "dev_yb0G-ayXlZyK"], ["s1:Aj0hbl6mLDiRI_mn8lbaSJ8K-HS_exz2sLqgPXk7yvw5VZLaLImGmMZpxuztAU8q10HEt6Hx", "dev_yb0G-ayX.", "on", null]], "records": {"wallet": {"dev_Z4sCYL-S.": 1, "dev_yb0G-ayX.": 1}}}
 
 ![reinstalled: main screen](shots/194-reinstalled-main-screen.png)  
 reinstalled: main screen
@@ -1002,7 +1002,7 @@ left Plenty Connect
 ![join screen](shots/197-join-screen.png)  
 join screen
 
-- left and joined again: {"devices": [["s1:_xh-w8X2a_396BjmalqnlU8l0IdIWS0qg0spdI0EJW7-FF0qTw", "dev_2_SGvWa3.", "removed", null], ["s1:15gU2ukUX8d41vZv935ATe6dfkQUXi7s8vIWdeZ0NwdqnYTCtSI", "dev_6z8fn5p1.", "on", null], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_DmuR_mm2.", "removed", "dev_JJwZDKN0aPob"], ["s1:WH2wzmiIWU727tkKGTdYYTuHDHkyv2uOJ4uakbN3rDvgSpA6_Rb5Rc4mti8XuJaX_TRiYk1h", "dev_JJwZDKN0.", "on", null]], "records": {"wallet": {"dev_6z8fn5p1.": 1, "dev_JJwZDKN0.": 1}}}
+- left and joined again: {"devices": [["s1:K1gB2nbempARD_D7X-CXb-b_7IrcOpEqLmbsAfOqDLGXmSXJzg", "dev_TmCNnDYN.", "removed", null], ["s1:-kV2JMU4Fb1wC5F-yE2ygXihus_7tnrL6Dai9JVmbIdsYGMYadk", "dev_Z4sCYL-S.", "on", null], ["s1:Aj0hbl6mLDiRI_mn8lbaSJ8K-HS_exz2sLqgPXk7yvw5VZLaLImGmMZpxuztAU8q10HEt6Hx", "dev_FgUwn9ij.", "removed", "dev_yb0G-ayXlZyK"], ["s1:Aj0hbl6mLDiRI_mn8lbaSJ8K-HS_exz2sLqgPXk7yvw5VZLaLImGmMZpxuztAU8q10HEt6Hx", "dev_yb0G-ayX.", "on", null]], "records": {"wallet": {"dev_Z4sCYL-S.": 1, "dev_yb0G-ayX.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -1020,5 +1020,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.31.0 on port 8787, data in /tmp/household-iUuK8k
+Plenty Connect 0.31.0 on port 8787, data in /tmp/household-KZDKYh
 ```
