@@ -1,9 +1,9 @@
 # looks: success
 
-- commit: ba01e3c302768d8b7efd3c2f3f27b93faac56b1d
+- commit: d6887b44a0536083c49f0ce121af2f266fcf6f65
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49366246497
-- time: 2026-12-14T19:23:51Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49510205463
+- time: 2026-12-15T11:08:41Z
 
 ## Errors
 ```
@@ -101,6 +101,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/plenty-apps/commons/src/
 > Task :plenty-apps:commons:compressDebugJavaRes
 > Task :plenty-apps:commons:bundleLibCompileToJarDebug
 > Task :plenty-apps:commons:bundleLibRuntimeToDirDebug
+> Task :app:mergeLibDexFossDebug
 
 > Task :app:compileFossDebugKotlin
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/plentysoftware/wallet/ExportPickActivity.kt:238:22 'var isChecked: Boolean' is deprecated. Deprecated in Java.
@@ -112,11 +113,10 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/app/src/main/kotlin/org/
 > Task :app:mergeFossDebugJavaResource
 > Task :app:dexBuilderFossDebug
 > Task :app:mergeProjectDexFossDebug
-> Task :app:mergeLibDexFossDebug
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797274592656.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1797331009253.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/build/reports/problems/problems-report.html
 
@@ -126,7 +126,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 38s
+BUILD SUCCESSFUL in 4m 27s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 problems: 76
