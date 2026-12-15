@@ -1,9 +1,9 @@
 # screens-tablet: success
 
-- commit: ba01e3c302768d8b7efd3c2f3f27b93faac56b1d
+- commit: d6887b44a0536083c49f0ce121af2f266fcf6f65
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49366248094
-- time: 2026-12-14T19:38:07Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49510206105
+- time: 2026-12-15T11:17:12Z
 
 ## Errors
 ```
@@ -50,7 +50,7 @@
 - Settings > Make it yours > About Corners: opened a dialog
 - Settings > Make it yours > Spacing, Normal: opened another app (com.android.chrome)
 - Settings > Make it yours > About Spacing: **nothing happened**
-- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
+- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
 - Settings > Make it yours > About Names under the tabs: opened a dialog
 - Settings > Make it yours > Add the widget: opened another app (com.google.android.apps.nexuslauncher)
 - Settings > Make it yours > Add the Quick Settings tile: opened a dialog
@@ -86,7 +86,7 @@
 - Settings > Format > About Temperature: opened a dialog
 - Settings > Format > Currency, Region default: US Dollar (USD): opened a dialog
 - Settings > Format > About Currency: opened a dialog
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 - Settings > Format > About Date format: opened a dialog
 - Settings > Format > Time format, Region default: 12-hour: opened a dialog
 - Settings > Format > About Time format: opened a dialog
@@ -129,5 +129,5 @@
 
 ## The icon on the home screen
 
-1 problems
+2 problems
 ```

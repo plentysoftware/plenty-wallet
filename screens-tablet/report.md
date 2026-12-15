@@ -3,6 +3,7 @@
 ## Problems
 
 - Nothing happened after tapping **Settings > Make it yours > About Spacing**
+- Nothing happened after tapping **Settings > Make it yours > Names under the tabs, Always**
 Screen: tablet, 1600x2560, text 1x
 
 
@@ -436,7 +437,7 @@ Settings > Make it yours > About Corners
 
 - Settings > Make it yours > About Spacing: **nothing happened**
 
-- Settings > Make it yours > Names under the tabs, Always: opened another app (com.android.chrome)
+- Settings > Make it yours > Names under the tabs, Always: **nothing happened**
 
 ![Settings > Make it yours > About Names under the tabs](shots/086-settings-make-it-yours-about-names-under-the-tabs.png)  
 Settings > Make it yours > About Names under the tabs
@@ -607,10 +608,10 @@ Settings > Format > About Currency
 
 - Settings > Format > About Currency: opened a dialog
 
-![Settings > Format > Date format, Region default: 12/14/2026](shots/119-settings-format-date-format-region-default-12-14-2026.png)  
-Settings > Format > Date format, Region default: 12/14/2026
+![Settings > Format > Date format, Region default: 12/15/2026](shots/119-settings-format-date-format-region-default-12-15-2026.png)  
+Settings > Format > Date format, Region default: 12/15/2026
 
-- Settings > Format > Date format, Region default: 12/14/2026: opened a dialog
+- Settings > Format > Date format, Region default: 12/15/2026: opened a dialog
 
 ![Settings > Format > About Date format](shots/120-settings-format-about-date-format.png)  
 Settings > Format > About Date format
@@ -696,81 +697,93 @@ dark (true black): first open 3
 ![dark (true black): first open 4](shots/133-dark-true-black-first-open-4.png)  
 dark (true black): first open 4
 
-![dark (true black): main screen](shots/134-dark-true-black-main-screen.png)  
+![dark (true black): first open 5](shots/134-dark-true-black-first-open-5.png)  
+dark (true black): first open 5
+
+![dark (true black): first open 6](shots/135-dark-true-black-first-open-6.png)  
+dark (true black): first open 6
+
+![dark (true black): first open 7](shots/136-dark-true-black-first-open-7.png)  
+dark (true black): first open 7
+
+![dark (true black): first open 8](shots/137-dark-true-black-first-open-8.png)  
+dark (true black): first open 8
+
+![dark (true black): main screen](shots/138-dark-true-black-main-screen.png)  
 dark (true black): main screen
 
-![dark (true black): top bar Change the order](shots/135-dark-true-black-top-bar-change-the-order.png)  
+![dark (true black): top bar Change the order](shots/139-dark-true-black-top-bar-change-the-order.png)  
 dark (true black): top bar Change the order
 
-![dark (true black): settings](shots/136-dark-true-black-settings.png)  
+![dark (true black): settings](shots/140-dark-true-black-settings.png)  
 dark (true black): settings
 
-![Settings > Plenty Connect](shots/137-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/141-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-![Settings > Other ways to sync](shots/138-settings-other-ways-to-sync.png)  
+![Settings > Other ways to sync](shots/142-settings-other-ways-to-sync.png)  
 Settings > Other ways to sync
 
 - Settings > Other ways to sync: opened a new screen
 
-![Settings > Your data](shots/139-settings-your-data.png)  
+![Settings > Your data](shots/143-settings-your-data.png)  
 Settings > Your data
 
 - Settings > Your data: opened a new screen
 
-![Settings > Backups](shots/140-settings-backups.png)  
+![Settings > Backups](shots/144-settings-backups.png)  
 Settings > Backups
 
 - Settings > Backups: opened a new screen
 
-![Settings > Recycle bin](shots/141-settings-recycle-bin.png)  
+![Settings > Recycle bin](shots/145-settings-recycle-bin.png)  
 Settings > Recycle bin
 
 - Settings > Recycle bin: opened a new screen
 
-![Settings > Showing a card](shots/142-settings-showing-a-card.png)  
+![Settings > Showing a card](shots/146-settings-showing-a-card.png)  
 Settings > Showing a card
 
 - Settings > Showing a card: opened a new screen
 
-![Settings > Groups](shots/143-settings-groups.png)  
+![Settings > Groups](shots/147-settings-groups.png)  
 Settings > Groups
 
 - Settings > Groups: opened a new screen
 
-![Settings > Pass updates](shots/144-settings-pass-updates.png)  
+![Settings > Pass updates](shots/148-settings-pass-updates.png)  
 Settings > Pass updates
 
 - Settings > Pass updates: opened a new screen
 
-![Settings > Notifications](shots/145-settings-notifications.png)  
+![Settings > Notifications](shots/149-settings-notifications.png)  
 Settings > Notifications
 
 - Settings > Notifications: opened a new screen
 
-![Settings > Permissions](shots/146-settings-permissions.png)  
+![Settings > Permissions](shots/150-settings-permissions.png)  
 Settings > Permissions
 
 - Settings > Permissions: opened a new screen
 
-![Settings > Make it yours](shots/147-settings-make-it-yours.png)  
+![Settings > Make it yours](shots/151-settings-make-it-yours.png)  
 Settings > Make it yours
 
 - Settings > Make it yours: opened a new screen
 
-![Settings > Accessibility](shots/148-settings-accessibility.png)  
+![Settings > Accessibility](shots/152-settings-accessibility.png)  
 Settings > Accessibility
 
 - Settings > Accessibility: opened a new screen
 
-![Settings > Language and region](shots/149-settings-language-and-region.png)  
+![Settings > Language and region](shots/153-settings-language-and-region.png)  
 Settings > Language and region
 
 - Settings > Language and region: opened a new screen
 
-![Settings > Format](shots/150-settings-format.png)  
+![Settings > Format](shots/154-settings-format.png)  
 Settings > Format
 
 - Settings > Format: opened a new screen
@@ -779,7 +792,7 @@ Settings > Format
 
 - Settings > Help: opened another app (com.android.chrome)
 
-![Settings > About](shots/151-settings-about.png)  
+![Settings > About](shots/155-settings-about.png)  
 Settings > About
 
 - Settings > About: opened a new screen
@@ -788,5 +801,5 @@ Settings > About
 ## The icon on the home screen
 
 
-![app drawer](shots/152-app-drawer.png)  
+![app drawer](shots/156-app-drawer.png)  
 app drawer
