@@ -372,10 +372,15 @@ Still stuck? [Open an issue](https://github.com/plentysoftware/plenty-wallet/iss
 
 ## Build
 
+Plenty Wallet is written in Rust on [Plenty Core](https://github.com/plentysoftware/plenty-core) (its screens in
+[Slint](https://slint.dev)). GitHub Actions builds every APK (`.github/workflows/build.yml`); to build one yourself:
+
 ```
 git clone --recurse-submodules https://github.com/plentysoftware/plenty-wallet
 cd plenty-wallet
-./gradlew :app:assembleFossDebug
+cargo test --workspace
+(cd crates/app && cargo ndk --platform 26 -t arm64-v8a -o jniLibs build --release)
+./gradlew -p android assembleDebug
 ```
 
 ## Credits
