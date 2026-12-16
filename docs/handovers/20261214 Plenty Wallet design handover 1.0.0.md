@@ -2,7 +2,7 @@
 
 # Plenty Wallet: design handover for the Rust rewrite
 
-**For:** Claude Code, building Plenty Wallet again in Rust on Plenty Core. **From:** the Plenty Wallet design chat, 14 December 2026, after reading the repo (`main` 35eede3 at 0.20.4, and `ci-results`: `screens/`, `looks/`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0, the app's card and its rewrite handover 1.1.0. **Replaces:** `20261212 Plenty Wallet rewrite handover 1.1.0.md`; move that one to `9-Old/`.
+**For:** the build session, building Plenty Wallet again in Rust on Plenty Core. **From:** the Plenty Wallet design chat, 14 December 2026, after reading the repo (`main` 35eede3 at 0.20.4, and `ci-results`: `screens/`, `looks/`), the Standard 2.4.0, the app layout sheet 1.0.0, the new-app starter 2.4.0, the Plenty Calculator design handover 1.0.0, Plenty Core's look changes 1.2.0, the app's card and its rewrite handover 1.1.0. **Replaces:** `20261212 Plenty Wallet rewrite handover 1.1.0.md`; move that one to `9-Old/`.
 
 Plenty Wallet is turn 5 of 14 (ordinary records, files, charts, receipts). Calculator set the pattern; this handover follows it. Where this handover and `plenty-ui` disagree, fix `plenty-ui` first (Standard §17 rule 9), not the app.
 
@@ -29,7 +29,7 @@ Plenty Wallet is turn 5 of 14 (ordinary records, files, charts, receipts). Calcu
 
 ## 1. Read this first
 
-- **Rules that never bend:** no Claude credit anywhere (no `Co-Authored-By`, no `Claude-Session`, nothing in commits, PRs, notes, files or comments); commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
+- **Rules that never bend:** commits as `Declan Plenty <support@plentysoftware.org>`; hold new ideas and bugs in `docs/STATUS.md` under Held until Declan says "go"; plain Australian English, "people" never "users"; every document for Declan named `YYYYMMDD Title X.Y.Z` with the same as its first line; exact copy-paste commands with real values.
 - **Outline first.** Before writing code, give Declan the rewrite outline the Standard asks for (§17 rule 7): what you'll build, in what order, the crates, how long. Wait for his go. This handover is what the outline is built from.
 - **Our own code.** Today's Kotlin is a guide to what the app does. Don't copy it, or any other project's code (today's `PkPass.kt` follows FossWallet's parser in places: write the .pkpass reader fresh from Apple's published pass format). File formats (pass.json, Catima's CSV, the barcode symbologies) are facts, not code.
 - **Android first.** No iPhone work, designs or documents.
@@ -377,7 +377,7 @@ Candidates. Test each on the Pixel 9a, run `cargo deny`, credit each in About an
 - The pictures → `/srv/plenty-inbox/4-Apps/Wallet/Designs/`
 - `20261212 Plenty Wallet rewrite handover 1.1.0.md` → `/srv/plenty-inbox/9-Old/`
 
-Claude Code then updates the card (`README.md`) and adds a line to `Inbox-log.md`.
+The build session then updates the card (`README.md`) and adds a line to `Inbox-log.md`.
 
 **The pictures** (390 px wide at 2×, true black theme):
 
@@ -402,4 +402,4 @@ Claude Code then updates the card (`README.md`) and adds a line to `Inbox-log.md
 | `20261214 Plenty Wallet Settings Make it yours.png` | Widgets first, Plenty Core's rows (§4 #13) |
 | `20261214 Plenty Wallet Settings Your data.png` | Transfer between devices, Other apps and files (§7.6) |
 
-The live design canvas these came from is Declan's, in Claude ("Plenty Wallet design").
+The live design canvas these came from is Declan's ("Plenty Wallet design").
