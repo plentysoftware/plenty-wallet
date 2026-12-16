@@ -134,7 +134,6 @@ None.
   - App permissions: opened another app or Android's own screen
 - `055.png` dark: Settings › Make it yours
   - Make it yours: opened Make it yours
-  - Add the widget: did nothing on screen
 - `056.png` dark: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
 - `057.png` dark: Settings › Make it yours › Widget style, Match the app (over the page)
