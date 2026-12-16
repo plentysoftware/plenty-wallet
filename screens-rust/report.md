@@ -1,0 +1,162 @@
+# Screens check: org.plentysoftware.wallet.debug
+
+## Problems
+
+None.
+
+## normal
+
+- `001.png` normal: main screen
+- `002.png` normal: Settings
+- `003.png` normal: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `004.png` normal: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `005.png` normal: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `006.png` normal: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `007.png` normal: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `008.png` normal: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `009.png` normal: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `010.png` normal: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `011.png` normal: Settings › Your data
+  - Your data: opened Your data
+- `012.png` normal: Settings › Your data › Choose what to export
+  - Choose what to export: opened Choose what to export
+- `013.png` normal: Settings › Your data › Choose what to export › Plenty Wallet backup (switched)
+  - Plenty Wallet backup: switched (no change shown), then back
+- `014.png` normal: Settings › Your data › Choose what to export › Catima (switched)
+  - Catima: switched on, then back
+- `015.png` normal: Settings › Your data › Choose what to export › Apple Wallet passes (switched)
+  - Apple Wallet passes: switched on, then back
+- `016.png` normal: Settings › Your data › Choose what to export › Spreadsheet (switched)
+  - Spreadsheet: switched on, then back
+  - Select all: did nothing on screen
+  - Select none: did nothing on screen
+  - Tick something to export: did nothing on screen
+  - Choose what to import: opened another app or Android's own screen
+- `017.png` normal: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `018.png` normal: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `019.png` normal: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `020.png` normal: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+- `021.png` normal: Settings › Your data › Transfer between devices › OK (over the page)
+  - OK: changed the page
+- `022.png` normal: Settings › Your data › Other apps and files
+  - Other apps and files: opened Other apps and files
+  - Plenty Wallet backup, In and out: did nothing on screen
+  - Catima, In and out: did nothing on screen
+  - FossWallet, In and out: did nothing on screen
+  - PassAndroid, In only: did nothing on screen
+  - Apple Wallet passes, In and out: did nothing on screen
+  - Spreadsheet, In and out: did nothing on screen
+  - PDF or picture, In only: did nothing on screen
+- `023.png` normal: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `024.png` normal: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `025.png` normal: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `026.png` normal: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `027.png` normal: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `028.png` normal: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` normal: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `030.png` normal: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `031.png` normal: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `032.png` normal: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `033.png` normal: Settings › Showing a card
+  - Showing a card: opened Showing a card
+- `034.png` normal: Settings › Showing a card › Full brightness (switched)
+  - Full brightness: switched on, then back
+- `035.png` normal: Settings › Showing a card › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `036.png` normal: Settings › Showing a card › Look, Stacked like a wallet (over the page)
+  - Look, Stacked like a wallet: opened a dialog
+- `037.png` normal: Settings › Showing a card › Order, Most used first (over the page)
+  - Order, Most used first: opened a dialog
+- `038.png` normal: Settings › Groups
+  - Groups: opened Groups
+- `039.png` normal: Settings › Groups › Shopping, 0 cards (over the page)
+  - Shopping, 0 cards: changed the page
+- `040.png` normal: Settings › Groups › Rename (over the page)
+  - Rename: opened a dialog
+- `041.png` normal: Settings › Groups › Tickets, 0 cards (over the page)
+  - Tickets, 0 cards: changed the page
+- `042.png` normal: Settings › Groups › ID, 0 cards (over the page)
+  - ID, 0 cards: changed the page
+- `043.png` normal: Settings › Groups › Fuel, 0 cards (over the page)
+  - Fuel, 0 cards: changed the page
+- `044.png` normal: Settings › Groups › New group (over the page)
+  - New group: changed the page
+- `045.png` normal: Settings › Pass updates
+  - Pass updates: opened Pass updates
+- `046.png` normal: Settings › Pass updates › Pass updates, Any connection (over the page)
+  - Pass updates, Any connection: opened a dialog
+- `047.png` normal: Settings › Pass updates › Check now (over the page)
+  - Check now: changed the page
+- `048.png` normal: Settings › Notifications
+  - Notifications: opened Notifications
+- `049.png` normal: Settings › Notifications › On the day of a pass (switched)
+  - On the day of a pass: switched on, then back
+- `050.png` normal: Settings › Notifications › Before a flight, 3 hours before (over the page)
+  - Before a flight, 3 hours before: opened a dialog
+- `051.png` normal: Settings › Notifications › Before anything else, 2 hours before (over the page)
+  - Before anything else, 2 hours before: opened a dialog
+- `052.png` normal: Settings › Notifications › Before a card runs out, Two weeks before (over the page)
+  - Before a card runs out, Two weeks before: opened a dialog
+- `053.png` normal: Settings › Notifications › Gift card balance (switched)
+  - Gift card balance: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `054.png` normal: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed. To scan a card's barcode, and to take photos of the front and back of a card.: did nothing on screen
+  - Notifications, Allowed. For reminders: a pass on the day, a card about to run out, and a gift card running low.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `055.png` normal: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the widget: did nothing on screen
+- `056.png` normal: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `057.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `058.png` normal: Settings › Make it yours › Match the app (switched)
+  - Match the app: switched (no change shown), then back
+- `059.png` normal: Settings › Make it yours › Light (switched)
+  - Light: switched on, then back
+- `060.png` normal: Settings › Make it yours › Dark (switched)
+  - Dark: switched on, then back
+  - Theme, Follow phone: did nothing on screen
+- `061.png` normal: Settings › Make it yours › Cancel (over the page)
+  - Cancel: changed the page
+- `062.png` normal: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `063.png` normal: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `064.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `065.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `066.png` normal: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `067.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
