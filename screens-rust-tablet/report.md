@@ -1,0 +1,228 @@
+# Screens check: org.plentysoftware.wallet.debug
+
+## Problems
+
+None.
+
+## tablet
+
+- `001.png` tablet: main screen
+- `002.png` tablet: Settings
+- `003.png` tablet: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+  - Scan the QR code: opened another app or Android's own screen
+- `004.png` tablet: Settings › Plenty Connect › OK (over the page)
+  - OK: changed the page
+- `005.png` tablet: Settings › Plenty Connect › Paste a join link (over the page)
+  - Paste a join link: opened a dialog
+- `006.png` tablet: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `007.png` tablet: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `008.png` tablet: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `009.png` tablet: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `010.png` tablet: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `011.png` tablet: Settings › Your data
+  - Your data: opened Your data
+- `012.png` tablet: Settings › Your data › Choose what to export
+  - Choose what to export: opened Choose what to export
+- `013.png` tablet: Settings › Your data › Choose what to export › Plenty Wallet backup (switched)
+  - Plenty Wallet backup: switched (no change shown), then back
+- `014.png` tablet: Settings › Your data › Choose what to export › Catima (switched)
+  - Catima: switched on, then back
+- `015.png` tablet: Settings › Your data › Choose what to export › Apple Wallet passes (switched)
+  - Apple Wallet passes: switched on, then back
+- `016.png` tablet: Settings › Your data › Choose what to export › Spreadsheet (switched)
+  - Spreadsheet: switched on, then back
+  - Select all: did nothing on screen
+  - Select none: did nothing on screen
+  - Tick something to export: did nothing on screen
+  - Choose what to import: opened another app or Android's own screen
+- `017.png` tablet: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `018.png` tablet: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog
+- `019.png` tablet: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog
+- `020.png` tablet: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+  - Scan another device's code: opened another app or Android's own screen
+- `021.png` tablet: Settings › Your data › Transfer between devices › OK (over the page)
+  - OK: changed the page
+- `022.png` tablet: Settings › Your data › Other apps and files
+  - Other apps and files: opened Other apps and files
+  - Plenty Wallet backup, In and out: did nothing on screen
+  - Catima, In and out: did nothing on screen
+  - FossWallet, In and out: did nothing on screen
+  - PassAndroid, In only: did nothing on screen
+  - Apple Wallet passes, In and out: did nothing on screen
+  - Spreadsheet, In and out: did nothing on screen
+  - PDF or picture, In only: did nothing on screen
+- `023.png` tablet: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `024.png` tablet: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `025.png` tablet: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `026.png` tablet: Settings › Backups › Keep, The newest 7 (a list of 9)
+  - Keep, The newest 7: opened a list of 9 choices
+- `027.png` tablet: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `028.png` tablet: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `029.png` tablet: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `030.png` tablet: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `031.png` tablet: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `032.png` tablet: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `033.png` tablet: Settings › Showing a card
+  - Showing a card: opened Showing a card
+- `034.png` tablet: Settings › Showing a card › Full brightness (switched)
+  - Full brightness: switched on, then back
+- `035.png` tablet: Settings › Showing a card › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `036.png` tablet: Settings › Showing a card › Look, Stacked like a wallet (over the page)
+  - Look, Stacked like a wallet: opened a dialog
+- `037.png` tablet: Settings › Showing a card › Order, Most used first (over the page)
+  - Order, Most used first: opened a dialog
+- `038.png` tablet: Settings › Groups
+  - Groups: opened Groups
+- `039.png` tablet: Settings › Groups › Shopping, 0 cards (over the page)
+  - Shopping, 0 cards: changed the page
+- `040.png` tablet: Settings › Groups › Rename (over the page)
+  - Rename: opened a dialog
+- `041.png` tablet: Settings › Groups › Tickets, 0 cards (over the page)
+  - Tickets, 0 cards: changed the page
+- `042.png` tablet: Settings › Groups › ID, 0 cards (over the page)
+  - ID, 0 cards: changed the page
+- `043.png` tablet: Settings › Groups › Fuel, 0 cards (over the page)
+  - Fuel, 0 cards: changed the page
+- `044.png` tablet: Settings › Groups › New group (over the page)
+  - New group: changed the page
+- `045.png` tablet: Settings › Pass updates
+  - Pass updates: opened Pass updates
+- `046.png` tablet: Settings › Pass updates › Pass updates, Any connection (over the page)
+  - Pass updates, Any connection: opened a dialog
+- `047.png` tablet: Settings › Pass updates › Check now (over the page)
+  - Check now: changed the page
+- `048.png` tablet: Settings › Notifications
+  - Notifications: opened Notifications
+- `049.png` tablet: Settings › Notifications › On the day of a pass (switched)
+  - On the day of a pass: switched on, then back
+- `050.png` tablet: Settings › Notifications › Before a flight, 3 hours before (over the page)
+  - Before a flight, 3 hours before: opened a dialog
+- `051.png` tablet: Settings › Notifications › Before anything else, 2 hours before (over the page)
+  - Before anything else, 2 hours before: opened a dialog
+- `052.png` tablet: Settings › Notifications › Before a card runs out, Two weeks before (over the page)
+  - Before a card runs out, Two weeks before: opened a dialog
+- `053.png` tablet: Settings › Notifications › Gift card balance (switched)
+  - Gift card balance: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `054.png` tablet: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed. To scan a card's barcode, and to take photos of the front and back of a card.: did nothing on screen
+  - Notifications, Allowed. For reminders: a pass on the day, a card about to run out, and a gift card running low.: did nothing on screen
+  - App permissions: opened another app or Android's own screen
+- `055.png` tablet: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the widget: opened another app or Android's own screen
+- `056.png` tablet: Settings › Make it yours › Add the Quick Settings tile (over the page)
+  - Add the Quick Settings tile: changed the page
+- `057.png` tablet: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+- `058.png` tablet: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `059.png` tablet: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `060.png` tablet: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `061.png` tablet: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `062.png` tablet: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `063.png` tablet: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `064.png` tablet: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `065.png` tablet: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `066.png` tablet: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `067.png` tablet: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `068.png` tablet: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `069.png` tablet: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `070.png` tablet: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `071.png` tablet: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `072.png` tablet: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `073.png` tablet: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `074.png` tablet: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `075.png` tablet: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `076.png` tablet: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `077.png` tablet: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `078.png` tablet: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `079.png` tablet: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `080.png` tablet: Settings › Language and region
+  - Language and region: opened Language and region
+- `081.png` tablet: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `082.png` tablet: Settings › Language and region › Region, As the phone: United States (a list of 14)
+  - Region, As the phone: United States: opened a list of 14 choices
+- `083.png` tablet: Settings › Language and region › Format
+  - Format: opened Format
+- `084.png` tablet: Settings › Language and region › Format › Units, Region default: Imperial (over the page)
+  - Units, Region default: Imperial: opened a dialog
+- `085.png` tablet: Settings › Language and region › Format › Temperature, Region default: Fahrenheit (°F) (over the page)
+  - Temperature, Region default: Fahrenheit (°F): opened a dialog
+- `086.png` tablet: Settings › Language and region › Format › Currency, Region default: USD (a list of 14)
+  - Currency, Region default: USD: opened a list of 14 choices
+- `087.png` tablet: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `088.png` tablet: Settings › Language and region › Format › Date format, Region default: 12/16/2026 (a list of 10)
+  - Date format, Region default: 12/16/2026: opened a list of 10 choices
+- `089.png` tablet: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `090.png` tablet: Settings › Language and region › Format › First day of the week, Region default: Sunday (over the page)
+  - First day of the week, Region default: Sunday: opened a dialog
+- `091.png` tablet: Settings › Format
+  - Format: opened Format
+- `092.png` tablet: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+  - App lock, Off: did nothing on screen
+- `093.png` tablet: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `094.png` tablet: Settings › Privacy and security › Lock ID cards (switched)
+  - Lock ID cards: switched on, then back
+- `095.png` tablet: Settings › Privacy and security › Keep ID cards on this phone only (switched)
+  - Keep ID cards on this phone only: switched on, then back
+- `096.png` tablet: Settings › Privacy and security › Cancel (over the page)
+  - Cancel: changed the page
+  - Help: did nothing on screen
+- `097.png` tablet: Settings › About
+  - About: opened About
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - Privacy: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
