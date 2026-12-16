@@ -262,7 +262,9 @@ def go_through(name, cards):
     time.sleep(1)
     shot(f"{name}: your wallet, scrolled")
     check_layout(f"{name}, your wallet, scrolled")
-    swipe(400, 1500)
+    # back to the top: from inside the list (on the small phone the phone's 400 is on the top bar, which doesn't scroll)
+    swipe(900, 2100)
+    swipe(900, 2100)
     for c in cards:
         if c["id"] not in ("looks-1", "looks-2", "looks-3", "looks-4", "looks-5", "looks-8"):
             continue
@@ -331,7 +333,8 @@ def go_through(name, cards):
             where_am_i(f"{name}: after leaving the ID card")
             if not in_wallet():
                 problems.append(f"{name}: leaving the ID card didn't go back to the wallet")
-        swipe(600, 1600)
+        swipe(900, 2100)
+        swipe(900, 2100)
     add = find("Add")
     if add is not None:
         tap(add)
