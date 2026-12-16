@@ -134,29 +134,21 @@ None.
   - App permissions: opened another app or Android's own screen
 - `055.png` normal: Settings › Make it yours
   - Make it yours: opened Make it yours
-  - Add the widget: did nothing on screen
 - `056.png` normal: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
 - `057.png` normal: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `058.png` normal: Settings › Make it yours › Match the app (switched)
-  - Match the app: switched (no change shown), then back
-- `059.png` normal: Settings › Make it yours › Light (switched)
-  - Light: switched on, then back
-- `060.png` normal: Settings › Make it yours › Dark (switched)
-  - Dark: switched on, then back
-  - Theme, Follow phone: did nothing on screen
-- `061.png` normal: Settings › Make it yours › Cancel (over the page)
-  - Cancel: changed the page
-- `062.png` normal: Settings › Make it yours › App colour (a list of 10)
+- `058.png` normal: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: opened a dialog
+- `059.png` normal: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `063.png` normal: Settings › Make it yours › Accent (a list of 10)
+- `060.png` normal: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `064.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `061.png` normal: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `065.png` normal: Settings › Make it yours › Style, Plenty (over the page)
+- `062.png` normal: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `066.png` normal: Settings › Make it yours › Corners, Round (over the page)
+- `063.png` normal: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `067.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
+- `064.png` normal: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
