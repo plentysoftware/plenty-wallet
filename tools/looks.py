@@ -271,8 +271,11 @@ def go_through(name, cards):
         n = None
         for _ in range(4):
             n = find(c["name"][:24])
-            if n is not None:
+            # found, and its strip above the gesture bar, where a person taps it (a card further down is still in the
+            # list's words, though cut off at the list's bottom: scrolled up first, as a person would)
+            if n is not None and bounds(n) and bounds(n)[1] + 50 < screen_size()[1] - bars()[1] - 24:
                 break
+            n = None
             swipe(1400, 700)
             time.sleep(1)
         if n is None:
