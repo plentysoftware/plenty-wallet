@@ -109,6 +109,13 @@ def screen_size():
     return w, h
 
 
+
+def swipe(y1, y2):
+    """A swipe from y1 to y2, given on the 2400-tall phone and scaled to the screen in use: on the small phone (1280
+    tall) or sideways, the phone's numbers fell off the screen and nothing scrolled, so "scrolled" pictures weren't."""
+    w, h = screen_size()
+    shell(f"input swipe {w * 46 // 100} {y1 * h // 2400} {w * 46 // 100} {y2 * h // 2400} 300")
+
 def bars():
     """The status bar's and the gesture bar's heights, from the window's insets (or a sensible guess)."""
     out = shell("dumpsys window windows | grep -E 'mStableInsets|InsetsSource.*(statusBars|navigationBars)' | head -6")
@@ -251,10 +258,11 @@ def go_through(name, cards):
     if rotation_of(name) and screen_size()[0] < screen_size()[1]:
         problems.append(f"{name}: the screen didn't turn sideways (the check couldn't turn it)")
     check_layout(f"{name}, your wallet")
-    shell("input swipe 500 1500 500 400 300")
+    swipe(1500, 400)
     time.sleep(1)
     shot(f"{name}: your wallet, scrolled")
-    shell("input swipe 500 400 500 1500 300")
+    check_layout(f"{name}, your wallet, scrolled")
+    swipe(400, 1500)
     for c in cards:
         if c["id"] not in ("looks-1", "looks-2", "looks-3", "looks-4", "looks-5", "looks-8"):
             continue
@@ -263,7 +271,7 @@ def go_through(name, cards):
             n = find(c["name"][:24])
             if n is not None:
                 break
-            shell("input swipe 500 1400 500 700 300")
+            swipe(1400, 700)
             time.sleep(1)
         if n is None:
             problems.append(f"{name}: couldn't find **{c['name'][:40]}** in the wallet")
@@ -293,9 +301,10 @@ def go_through(name, cards):
         else:
             shot(f"{name}: {c['name'][:40]}")
             check_layout(f"{name}, {c['name'][:40]}")
-            shell("input swipe 500 1500 500 500 300")
+            swipe(1500, 500)
             time.sleep(1)
             shot(f"{name}: {c['name'][:40]}, scrolled")
+            check_layout(f"{name}, {c['name'][:40]}, scrolled")
             # the gift card's Update balance, on the first phone only: type what was spent, see what's left
             if c["id"] == "looks-8" and name == "Phone, light":
                 u = find("Update balance")
@@ -322,7 +331,7 @@ def go_through(name, cards):
             where_am_i(f"{name}: after leaving the ID card")
             if not in_wallet():
                 problems.append(f"{name}: leaving the ID card didn't go back to the wallet")
-        shell("input swipe 500 600 500 1600 300")
+        swipe(600, 1600)
     add = find("Add")
     if add is not None:
         tap(add)
@@ -373,7 +382,7 @@ def export_pick(name):
     for _ in range(6):
         if find("Your data") is not None:
             break
-        shell("input swipe 500 1600 500 600 300")
+        swipe(1600, 600)
         time.sleep(1)
     n = find("Your data")
     if n is None:
@@ -392,7 +401,7 @@ def export_pick(name):
         catima = find("Catima")
         if catima is not None:
             tap(catima)
-            shell("input swipe 500 1500 500 600 300")
+            swipe(1500, 600)
             time.sleep(1)
             shot(f"{name}: Choose what to export, Catima")
         back()

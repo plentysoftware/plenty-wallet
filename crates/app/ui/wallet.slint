@@ -690,6 +690,8 @@ export component WalletWindow inherits PlentyWindow {
     if root.screen == 0: Rectangle {
         background: PlentyTheme.page;
         VerticalLayout {
+            // the gesture bar's room, taken once here: the list stops above it, so no card sits under it
+            padding-bottom: PlentyTheme.inset-bottom;
             if !root.selecting: TopBar {
                 title: root.main-title;
                 searchable: root.has-cards;
@@ -727,7 +729,7 @@ export component WalletWindow inherits PlentyWindow {
                     alignment: start;
                     padding: PlentyTheme.gap;
                     // the round + never covers the last card
-                    padding-bottom: 96px + PlentyTheme.inset-bottom;
+                    padding-bottom: 96px;
                     spacing: PlentyTheme.gap;
                     if root.coming.length > 0: SectionTitle { text: root.coming-label; }
                     for c in root.coming: WalletCard {
@@ -804,6 +806,8 @@ export component WalletWindow inherits PlentyWindow {
     if root.screen == 3: Rectangle {
         background: PlentyTheme.page;
         VerticalLayout {
+            // the gesture bar's room, taken once here: the card's page stops above it (Share, Who sees it)
+            padding-bottom: PlentyTheme.inset-bottom;
             TopBar {
                 title: root.c-name;
                 back: true;
@@ -817,7 +821,7 @@ export component WalletWindow inherits PlentyWindow {
                 VerticalLayout {
                     alignment: start;
                     padding: PlentyTheme.gap;
-                    padding-bottom: PlentyTheme.gap + PlentyTheme.inset-bottom;
+                    padding-bottom: PlentyTheme.gap;
                     spacing: PlentyTheme.gap;
                     if root.c-cancelled != "": Text { text: root.c-cancelled; color: PlentyTheme.danger; font-size: 1.071rem; wrap: word-wrap; accessible-role: AccessibleRole.text; }
                     // the card face: the card's colour, its badge, name and kind, holding the barcode panel
