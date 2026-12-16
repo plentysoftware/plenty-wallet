@@ -1,9 +1,9 @@
 # screens-rust-tablet: success
 
-- commit: 9675193e0ef936385f433be8c7aada3b2c2a8433
+- commit: b687cbeac13b284832703b51a3f90d90e20397f7
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49920384219
-- time: 2026-12-16T22:54:47Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49926495319
+- time: 2026-12-16T23:29:50Z
 
 ## Errors
 ```
@@ -12,7 +12,7 @@
 ```
    Compiling slint v1.20.0 (/home/runner/work/_temp/slint/api/rs/slint)
    Compiling wallet-logic v0.21.0 (/home/runner/work/plenty-wallet/plenty-wallet/crates/logic)
-    Finished `release` profile [optimized] target(s) in 1m 05s
+    Finished `release` profile [optimized] target(s) in 1m 20s
      Copying libraries to /home/runner/work/plenty-wallet/plenty-wallet/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -27,16 +27,16 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :app:javaPreCompileDebug
+> Task :shell:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:javaPreCompileDebug
+> Task :app:javaPreCompileDebug
+> Task :shell:mergeDebugAssets
 > Task :shell:parseDebugLocalResources
 > Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :app:generateDebugRFile
 > Task :shell:generateDebugRFile
 > Task :app:mergeDebugAssets
+> Task :app:generateDebugRFile
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
@@ -56,8 +56,8 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :shell:bundleLibRuntimeToDirDebug
 > Task :app:mapDebugSourceSetPaths
 > Task :shell:writeDebugAarMetadata
-> Task :app:compileDebugNavigationResources
 > Task :app:checkDebugAarMetadata
+> Task :app:compileDebugNavigationResources
 > Task :app:createDebugCompatibleScreenManifests
 > Task :app:extractDeepLinksDebug
 > Task :shell:extractDeepLinksDebug
@@ -85,12 +85,12 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeExtDexDebug
 > Task :app:validateSigningDebug
-> Task :app:writeDebugAppMetadata
 > Task :app:processDebugManifestForPackage
 > Task :app:mergeDebugNativeLibs
+> Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
+> Task :shell:checkDebugAarMetadata
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
 
 > Task :app:stripDebugDebugSymbols
@@ -111,12 +111,12 @@ Unable to strip the following libraries, packaging them as they are: libplenty_w
 > Task :shell:assembleDebug
 
 > Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
 There are no .so files available to package in the APK for arm64-v8a.
+There are no .so files available to package in the APK for armeabi-v7a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797460004805.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797462056245.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/android/build/reports/problems/problems-report.html
 
@@ -126,7 +126,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 49s
+BUILD SUCCESSFUL in 59s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 97 screenshots, 0 problems: out/report.md
