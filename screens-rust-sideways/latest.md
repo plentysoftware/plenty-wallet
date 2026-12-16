@@ -1,18 +1,18 @@
 # screens-rust-sideways: success
 
-- commit: a83310f92884f235c5d1e1aa7f1bbcbd4b2ec145
+- commit: 86917e47ee940d1dd4f560bdc15c087bed116ea5
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49892365828
-- time: 2026-12-16T20:31:42Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49900309003
+- time: 2026-12-16T20:50:30Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-   Compiling wallet-logic v0.21.0 (/home/runner/work/plenty-wallet/plenty-wallet/crates/logic)
    Compiling slint v1.20.0 (/home/runner/work/_temp/slint/api/rs/slint)
-    Finished `release` profile [optimized] target(s) in 3m 34s
+   Compiling wallet-logic v0.21.0 (/home/runner/work/plenty-wallet/plenty-wallet/crates/logic)
+    Finished `release` profile [optimized] target(s) in 1m 28s
      Copying libraries to /home/runner/work/plenty-wallet/plenty-wallet/crates/app/jniLibs
 To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
 Daemon will be stopped at the end of the build 
@@ -27,23 +27,23 @@ Daemon will be stopped at the end of the build
 > Task :app:processDebugNavigationResources
 > Task :shell:generateDebugResources
 > Task :shell:packageDebugResources
-> Task :app:javaPreCompileDebug
+> Task :shell:javaPreCompileDebug
 > Task :app:generateDebugAssets UP-TO-DATE
 > Task :shell:generateDebugAssets UP-TO-DATE
-> Task :shell:javaPreCompileDebug
-> Task :shell:mergeDebugAssets
+> Task :app:javaPreCompileDebug
 > Task :shell:parseDebugLocalResources
+> Task :shell:mergeDebugAssets
 > Task :app:parseDebugLocalResources
-> Task :app:mergeDebugAssets
 > Task :app:generateDebugRFile
 > Task :shell:generateDebugRFile
-> Task :app:compressDebugAssets
+> Task :app:mergeDebugAssets
 > Task :shell:compileDebugKotlin NO-SOURCE
 
 > Task :shell:compileDebugJavaWithJavac
 Note: Some input files use or override a deprecated API.
 Note: Recompile with -Xlint:deprecation for details.
 
+> Task :app:compressDebugAssets
 > Task :shell:bundleLibCompileToJarDebug
 > Task :app:generateDebugGlobalSynthetics
 > Task :app:compileDebugKotlin NO-SOURCE
@@ -63,13 +63,14 @@ Note: Recompile with -Xlint:deprecation for details.
 > Task :shell:extractDeepLinksDebug
 > Task :app:mergeLibDexDebug
 > Task :shell:mapDebugSourceSetPaths
+> Task :shell:compileDebugLibraryResources
 
 > Task :shell:processDebugManifest
 /home/runner/work/plenty-wallet/plenty-wallet/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:79:9-80:96 Warning:
 	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:79 to replace other declarations but no other declaration present
 
-> Task :shell:compileDebugLibraryResources
 > Task :app:mergeDebugResources
+> Task :app:mergeDebugJniLibFolders
 
 > Task :app:processDebugMainManifest
 /home/runner/work/plenty-wallet/plenty-wallet/android/app/src/main/AndroidManifest.xml:19:37-70 Warning:
@@ -79,19 +80,18 @@ The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml 
 	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
 
 > Task :app:processDebugManifest
-> Task :app:mergeDebugJniLibFolders
 > Task :shell:mergeDebugJniLibFolders
 > Task :shell:mergeDebugNativeLibs NO-SOURCE
 > Task :app:processDebugManifestForPackage
 > Task :shell:copyDebugJniLibsProjectOnly
 > Task :app:mergeExtDexDebug
+> Task :app:mergeDebugNativeLibs
 > Task :app:processDebugResources
 > Task :app:validateSigningDebug
 > Task :app:dexBuilderDebug
 > Task :app:mergeProjectDexDebug
 > Task :app:writeDebugAppMetadata
 > Task :app:writeDebugSigningConfigVersions
-> Task :app:mergeDebugNativeLibs
 > Task :shell:checkDebugAarMetadata
 > Task :shell:stripDebugDebugSymbols NO-SOURCE
 > Task :shell:copyDebugJniLibsProjectAndLocalJars
@@ -116,7 +116,7 @@ There are no .so files available to package in the APK for arm64-v8a.
 
 > Task :app:createDebugApkListingFileRedirect
 > Task :app:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797451786741.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797453960119.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/android/build/reports/problems/problems-report.html
 
@@ -126,8 +126,8 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 7s
+BUILD SUCCESSFUL in 1m 2s
 63 actionable tasks: 63 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-64 screenshots, 0 problems: out/report.md
+3 screenshots, 0 problems: out/report.md
 ```
