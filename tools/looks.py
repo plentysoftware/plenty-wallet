@@ -42,13 +42,23 @@ def shell(cmd, timeout=60):
     return adb("shell", cmd, timeout=timeout) or ""
 
 
-def dump():
+def dump(again=True):
     shell("uiautomator dump /sdcard/ui.xml >/dev/null 2>&1", timeout=30)
     xml = shell("cat /sdcard/ui.xml")
     try:
-        return ET.fromstring(xml[xml.index("<?xml"):] if "<?xml" in xml else xml)
+        root = ET.fromstring(xml[xml.index("<?xml"):] if "<?xml" in xml else xml)
     except Exception:
         return None
+    # the emulator's own "Pixel Launcher isn't responding" sometimes covers the app: Wait, and read the screen again
+    if again and any("isn't responding" in (n.get("text") or "") for n in root.iter("node")):
+        for n in root.iter("node"):
+            if (n.get("text") or "") == "Wait":
+                m = re.findall(r"\d+", n.get("bounds") or "")
+                if len(m) == 4:
+                    shell(f"input tap {(int(m[0]) + int(m[2])) // 2} {(int(m[1]) + int(m[3])) // 2}")
+                    time.sleep(1.5)
+                    return dump(again=False)
+    return root
 
 
 def nodes(root):
