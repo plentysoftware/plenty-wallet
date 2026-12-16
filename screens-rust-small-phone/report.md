@@ -134,21 +134,28 @@ None.
   - App permissions: opened another app or Android's own screen
 - `055.png` small-phone: Settings › Make it yours
   - Make it yours: opened Make it yours
+  - Add the widget: did nothing on screen
 - `056.png` small-phone: Settings › Make it yours › Add the Quick Settings tile (over the page)
   - Add the Quick Settings tile: changed the page
 - `057.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `058.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
-  - Theme, Follow phone: opened a dialog
-- `059.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+- `058.png` small-phone: Settings › Make it yours › Match the app (switched)
+  - Match the app: switched (no change shown), then back
+- `059.png` small-phone: Settings › Make it yours › Light (switched)
+  - Light: switched on, then back
+- `060.png` small-phone: Settings › Make it yours › Dark (switched)
+  - Dark: switched on, then back
+- `061.png` small-phone: Settings › Make it yours › Theme, Follow phone (over the page)
+  - Theme, Follow phone: changed the page
+- `062.png` small-phone: Settings › Make it yours › App colour (a list of 10)
   - App colour: opened a list of 10 choices
-- `060.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+- `063.png` small-phone: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `061.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `064.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `062.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+- `065.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `063.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+- `066.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `064.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+- `067.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
