@@ -1,7 +1,7 @@
 name: Looks
 # Plenty Wallet's own look check (tools/looks.py): a wallet full of real-shaped cards on a normal phone, a small
 # phone and a tablet, with normal and large text, upright and sideways, light and dark. Screenshots and a report go
-# to the ci-results branch (folder "looks"). Runs on every push to main, or start it by hand.
+# to the ci-results branch (folder "looks", or "looks-<branch>" for a work branch). Runs on every push to main, or start it by hand.
 on:
   workflow_dispatch:
   push:
@@ -24,11 +24,13 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+      # the Rust app (from 0.21.0): android/'s :app:checkDebug builds the Rust library for the emulator first
+      # (tools/build-rust.sh), then one debug APK
       - name: Build the app
         run: |
           set -o pipefail
-          ./gradlew --no-daemon :app:assembleFossDebug 2>&1 | tee build.log
-          cp "$(ls app/build/outputs/apk/foss/debug/*.apk | head -1)" looks.apk
+          ./gradlew --no-daemon -p android :app:checkDebug 2>&1 | tee build.log
+          cp "$(ls android/app/build/outputs/apk/debug/*.apk | head -1)" looks.apk
       - name: Let the emulator use KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -50,4 +52,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           [ -f out/report.md ] && cp out/report.md report.md
-          bash plenty-apps/tools/publish_ci_result.sh looks "${{ job.status }}" build.log report.md out/shots
+          kind='${{ github.ref_name == 'main' && 'looks' || format('looks-{0}', github.ref_name) }}'
+          bash plenty-apps/tools/publish_ci_result.sh "$kind" "${{ job.status }}" build.log report.md out/shots

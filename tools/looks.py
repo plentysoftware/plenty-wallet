@@ -201,8 +201,13 @@ def seed():
     with open(path, "w") as f:
         json.dump(cards, f)
     shell(f"am force-stop {PKG}")
-    with open(path, "rb") as f:
-        subprocess.run(["adb", "exec-in", "run-as", PKG, "sh", "-c", "cat > files/wallet.json"], stdin=f, timeout=60)
+    # through /data/local/tmp (adb exec-in doesn't run a shell line, so nothing was written before)
+    adb("push", path, "/data/local/tmp/looks-wallet.json", timeout=60)
+    shell("chmod 644 /data/local/tmp/looks-wallet.json")
+    shell(f"run-as {PKG} sh -c 'mkdir -p files && cp /data/local/tmp/looks-wallet.json files/wallet.json'")
+    shell("rm -f /data/local/tmp/looks-wallet.json")
+    if "looks-8" not in shell(f"run-as {PKG} cat files/wallet.json"):
+        problems.append("the sample cards weren't written into the wallet")
     return cards
 
 
@@ -270,7 +275,7 @@ def go_through(name, cards):
                 where_am_i(f"{name}: after the PIN")
                 if find("Unlock to show") is not None or find("Tap to cancel") is not None:
                     problems.append(f"{name}: the ID card didn't open after the right PIN")
-            elif "CardActivity" not in resumed():
+            elif not on_card(c):
                 problems.append(f"{name}: the ID card didn't ask for a fingerprint or PIN when it opened")
             if find("Unlock") is not None:
                 check_layout(f"{name}, {c['name']} (locked)")
@@ -301,11 +306,11 @@ def go_through(name, cards):
                         problems.append(f"{name}: Update balance didn't work out **27.50** left from 50.00 less 22.50")
                     back()
                     back()
-        if c["kind"] != "id" or "CardActivity" in resumed():
+        if c["kind"] != "id" or on_card(c):
             back()
         if c["kind"] == "id":
             where_am_i(f"{name}: after leaving the ID card")
-            if "MainActivity" not in resumed():
+            if not in_wallet():
                 problems.append(f"{name}: leaving the ID card didn't go back to the wallet")
         shell("input swipe 500 600 500 1600 300")
     add = find("Add")
@@ -321,6 +326,20 @@ def go_through(name, cards):
     crash = crashed()
     if crash:
         problems.append(f"{name}: CRASH\n```\n{crash[-3000:]}\n```")
+
+
+def in_wallet():
+    """The wallet itself is on screen (its Add button). The Rust app (0.21.0) is one Android screen, so this is read
+    from what's on screen, not from which activity is in front, as 0.20.4's check did."""
+    return find("Add") is not None
+
+
+def on_card(c):
+    """A card's own screen (or its lock) is on screen: not the wallet, and the card's name or the lock showing."""
+    root = dump()
+    if find("Add", root) is not None:
+        return False
+    return find(c["name"][:24], root) is not None or find("Unlock", root) is not None
 
 
 def resumed():
@@ -374,6 +393,10 @@ def export_pick(name):
 def main():
     adb("wait-for-device", timeout=300)
     adb("install", "-r", "-g", APK, timeout=300)
+    # the made-up person already answered "Allow screenshots in this app?" with Allow (taken over at the first start):
+    # until then the app hides itself and every picture is black (tools/screens-before.sh, as the Screens check)
+    if subprocess.run(["bash", os.path.join(os.path.dirname(os.path.abspath(__file__)), "screens-before.sh"), PKG]).returncode:
+        sys.exit("couldn't allow screenshots")
     # a screen lock, so an ID card's lock really asks (with none, it says so and opens)
     shell("svc power stayon true")
     shell("locksettings set-pin 1234")
