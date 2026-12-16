@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026), VERSION_CODE 16 (APKs 161, 162, 163), on Plenty Core 0.15.0 (bc4b5da, Wallet's pieces). Before it: 0.20.4 (beta), Kotlin.
+Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at ba01e3c`), VERSION_CODE 16 (APKs 161, 162, 163), on Plenty Core 0.15.0 (bc4b5da, Wallet's pieces). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
