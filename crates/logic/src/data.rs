@@ -13,6 +13,7 @@ use std::io::Cursor;
 
 use plenty_backup::everything::{self, Entry, Info, Part};
 use plenty_backup::schedule::{self, Every};
+use plenty_store::takeover;
 use serde_json::{json, Map, Value};
 use wallet::barcode::Found;
 use wallet::data::Format;
@@ -55,7 +56,7 @@ pub fn bring_in(
         if !data.is_empty() {
             match read(phone, t, &data, Some("wallet.zip"), None, None) {
                 Ok(list) => {
-                    n = crate::act::add(phone, t, list);
+                    n = add_brought(phone, t, list, &data);
                     said.extend(import::added_words(n));
                 }
                 Err(b) => return b,
@@ -86,11 +87,126 @@ pub fn bring_in(
     }
     match read(phone, t, bytes, name, mime, password) {
         Ok(list) => {
-            let n = crate::act::add(phone, t, list);
+            let n = add_brought(phone, t, list, bytes);
             Brought::Added(n, import::added_words(n).unwrap_or_default())
         }
         Err(b) => b,
     }
+}
+
+/// A Plenty Wallet backup's files (None: some other kind of file).
+fn wallet_backup(bytes: &[u8]) -> Option<Vec<(String, Vec<u8>)>> {
+    if !wallet::zipfile::is_zip(bytes) {
+        return None;
+    }
+    let files = wallet::zipfile::unzip(bytes, wallet::zipfile::BUNDLE_LIMIT, None).ok()?;
+    wallet::backup::is_backup(&files).then_some(files)
+}
+
+/// The card a bin entry holds, and its JSON.
+fn binned_card(data: &str, now: i64) -> Option<(Card, Map<String, Value>)> {
+    let Ok(Value::Object(o)) = serde_json::from_str::<Value>(data) else {
+        return None;
+    };
+    Some((Card::from_json(&o, None, now), o))
+}
+
+fn same_card(a: &Card, b: &Card) -> bool {
+    a.name == b.name && a.number == b.number && a.kind == b.kind
+}
+
+/// Adds what a file brought. From a Plenty Wallet backup, a card in this phone's bin stays there (never live
+/// again), and the backup's bin goes back to the bin.
+fn add_brought(phone: &dyn Phone, t: &mut Wallet, list: Vec<Incoming>, bytes: &[u8]) -> usize {
+    let Some(files) = wallet_backup(bytes) else {
+        return crate::act::add(phone, t, list);
+    };
+    let now = phone.now();
+    let binned: Vec<Card> = t
+        .bin
+        .iter()
+        .filter_map(|e| binned_card(&e.data, now).map(|(c, _)| c))
+        .collect();
+    let list: Vec<Incoming> = list
+        .into_iter()
+        .filter(|i| !binned.iter().any(|b| same_card(b, &i.card)))
+        .collect();
+    let n = crate::act::add(phone, t, list);
+    if bin_back(t, &files, now) > 0 {
+        t.save_app();
+    }
+    n
+}
+
+/// The bin for a backup (Declan, 17 December 2026: every app's backup carries the bin): `bin.json` (the entries,
+/// as kept) and each binned card's photos and pass as `bin/<name>`, which 0.20.4 and older builds leave out. An ID
+/// card stays out while ID cards are kept on this phone only, as it does from the cards.
+fn bin_files(t: &Wallet) -> Vec<(String, Vec<u8>)> {
+    let mut files = Vec::new();
+    let mut entries = Vec::new();
+    for e in &t.bin {
+        let Some((c, o)) = binned_card(&e.data, e.at) else {
+            continue;
+        };
+        if c.is_id() && t.settings.ids_phone_only {
+            continue;
+        }
+        for k in ["frontFile", "backFile", "passFile"] {
+            let Some(f) = o.get(k).and_then(Value::as_str) else {
+                continue;
+            };
+            if let Some(b) = t.read_bin_file(f) {
+                files.push((format!("bin/{f}"), b));
+            }
+        }
+        entries.push(crate::keep::bin_json(e));
+    }
+    if entries.is_empty() {
+        return Vec::new();
+    }
+    files.insert(
+        0,
+        (
+            "bin.json".into(),
+            Value::Array(entries).to_string().into_bytes(),
+        ),
+    );
+    files
+}
+
+/// Puts a backup's bin entries back in the bin with the time each was deleted, with their photos and pass: never
+/// live, never twice (one with the same id in the bin, or the same card live here, stays out), and not once it has
+/// waited 30 days. How many.
+fn bin_back(t: &mut Wallet, files: &[(String, Vec<u8>)], now: i64) -> usize {
+    let Some(b) = wallet::zipfile::get(files, "bin.json").filter(|_| t.shared.use_bin) else {
+        return 0;
+    };
+    let Ok(entries) = takeover::read_bin(&String::from_utf8_lossy(b)) else {
+        return 0;
+    };
+    let mut n = 0;
+    for e in entries {
+        let Some((c, o)) = binned_card(&e.data, now) else {
+            continue;
+        };
+        let here = t.bin.iter().any(|h| h.id == e.id);
+        let live = t.store.all().iter().any(|i| same_card(i, &c));
+        if here || live || e.kind != wallet::store::BIN_KIND || now - e.at >= 30 * 86_400_000 {
+            continue;
+        }
+        for k in ["frontFile", "backFile", "passFile"] {
+            let Some(f) = o.get(k).and_then(Value::as_str) else {
+                continue;
+            };
+            if let Some(bytes) = wallet::zipfile::get(files, &format!("bin/{f}")) {
+                t.put_bin_file(f, bytes);
+            }
+        }
+        t.bin.push(e);
+        n += 1;
+    }
+    t.bin.sort_by(|a, b| b.at.cmp(&a.at));
+    n
 }
 
 fn read(
@@ -239,7 +355,7 @@ pub fn export(
             bytes,
         ));
     }
-    everything_file(phone, t, &out, with_settings, connect)
+    everything_file(phone, t, &out, with_settings, connect, false)
 }
 
 fn everything_file(
@@ -248,11 +364,13 @@ fn everything_file(
     out: &[Outgoing],
     with_settings: bool,
     connect: Option<Vec<u8>>,
+    with_bin: bool,
 ) -> Option<(String, String, Vec<u8>)> {
     let tz = crate::phone::tz(phone);
     let mut parts = Vec::new();
-    if !out.is_empty() {
-        let data = wallet::backup::write(out)?;
+    let bin = if with_bin { bin_files(t) } else { Vec::new() };
+    if !out.is_empty() || !bin.is_empty() {
+        let data = wallet::backup::write_with(out, bin)?;
         let name = format!(
             "data/{}",
             wallet::data::file_name(Format::Plenty, &[], phone.now(), &tz)
@@ -304,7 +422,7 @@ fn everything_file(
 pub fn export_everything(phone: &dyn Phone, t: &Wallet) -> Option<(String, String, Vec<u8>)> {
     let all = t.store.all();
     let cards = wallet::data::exported(&all, t.settings.ids_phone_only, None);
-    everything_file(phone, t, &outgoing(t, &cards), true, None)
+    everything_file(phone, t, &outgoing(t, &cards), true, None, true)
 }
 
 /// A backup: (name, bytes), the Plenty Wallet backup (`plenty-wallet-YYYY-MM-DD-HHmm.zip`, 0.20.4's), with every
@@ -313,7 +431,7 @@ pub fn backup(phone: &dyn Phone, t: &Wallet) -> Option<(String, Vec<u8>)> {
     let all = t.store.all();
     let cards = wallet::data::exported(&all, t.settings.ids_phone_only, None);
     let tz = crate::phone::tz(phone);
-    let bytes = wallet::backup::write(&outgoing(t, &cards))?;
+    let bytes = wallet::backup::write_with(&outgoing(t, &cards), bin_files(t))?;
     Some((
         wallet::data::file_name(Format::Plenty, &cards, phone.now(), &tz),
         bytes,
@@ -438,6 +556,39 @@ mod tests {
             bring_in(&p, &mut other, &bytes, None, None, None),
             Brought::Added(1, _)
         ));
+    }
+
+    #[test]
+    fn the_bin_goes_in_the_backup_and_comes_back_to_the_bin() {
+        let p = Fake::new();
+        let mut t = Wallet::default();
+        let mut c = Card::new("FreshMart", 1);
+        c.number = "9300601482214".into();
+        t.store.put(c);
+        let gone = Card::new("Library", 1);
+        let gone_id = gone.id.clone();
+        t.store.put(gone);
+        let (_, older) = backup(&p, &t).unwrap();
+        let d = crate::act::delete(&p, &mut t, &[gone_id]);
+        assert_eq!(d.bin_ids.len(), 1);
+        let (_, bytes) = backup(&p, &t).unwrap();
+        let mut fresh = Wallet::default();
+        let b = bring_in(&p, &mut fresh, &bytes, None, None, None);
+        assert!(matches!(b, Brought::Added(1, _)), "{b:?}");
+        assert_eq!(fresh.store.all().len(), 1, "the binned one isn't live");
+        assert_eq!(fresh.bin.len(), 1, "back in the bin");
+        assert_eq!(fresh.bin[0].id, d.bin_ids[0]);
+        assert_eq!(fresh.bin[0].at, t.bin[0].at, "with the time it was deleted");
+        bring_in(&p, &mut fresh, &bytes, None, None, None);
+        assert_eq!(
+            (fresh.store.all().len(), fresh.bin.len()),
+            (1, 1),
+            "never twice"
+        );
+        // an older backup with it still in leaves it in the bin
+        let b = bring_in(&p, &mut t, &older, None, None, None);
+        assert!(matches!(b, Brought::Added(0, _)), "{b:?}");
+        assert_eq!((t.store.all().len(), t.bin.len()), (1, 1));
     }
 
     #[test]

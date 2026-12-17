@@ -59,6 +59,11 @@ pub fn wallet_json(cards: &[Outgoing]) -> String {
 
 /// The backup .zip: wallet.json first, then the files, in the cards' order.
 pub fn write(cards: &[Outgoing]) -> Option<Vec<u8>> {
+    write_with(cards, Vec::new())
+}
+
+/// [`write`] with more files after the cards' (the bin's, which 0.20.4 leaves out).
+pub fn write_with(cards: &[Outgoing], more: Vec<(String, Vec<u8>)>) -> Option<Vec<u8>> {
     let mut files = vec![("wallet.json".to_string(), wallet_json(cards).into_bytes())];
     for o in cards {
         let id = &o.card.id;
@@ -72,6 +77,7 @@ pub fn write(cards: &[Outgoing]) -> Option<Vec<u8>> {
             files.push((format!("files/{id}.pkpass"), p.clone()));
         }
     }
+    files.extend(more);
     zipfile::zip(&files, None)
 }
 

@@ -143,7 +143,8 @@ fn plain(prefs: &BTreeMap<String, Pref>) -> Map<String, Value> {
     prefs.iter().map(|(k, v)| (k.clone(), v.plain())).collect()
 }
 
-fn bin_json(b: &BinEntry) -> Value {
+/// A bin entry as it's kept (and in a backup's `bin.json`).
+pub(crate) fn bin_json(b: &BinEntry) -> Value {
     json!({"id": b.id, "kind": b.kind, "title": b.title, "detail": b.detail, "at": b.at, "data": b.data})
 }
 
@@ -542,6 +543,27 @@ impl Wallet {
             self.forget_bin_files(d);
         }
         self.bin.clear();
+    }
+
+    /// A binned card's file (front, back or pass) by name, if it's there.
+    pub fn read_bin_file(&self, name: &str) -> Option<Vec<u8>> {
+        if !wallet::store::safe_name(name) {
+            return None;
+        }
+        std::fs::read(self.files.as_ref()?.join(BIN_DIR).join(name)).ok()
+    }
+
+    /// Puts a binned card's file from a backup into the bin's folder (one already there stays). True when it's
+    /// there.
+    pub fn put_bin_file(&self, name: &str, bytes: &[u8]) -> bool {
+        if !wallet::store::safe_name(name) {
+            return false;
+        }
+        let Some(dir) = self.files.as_ref().map(|d| d.join(BIN_DIR)) else {
+            return false;
+        };
+        let path = dir.join(name);
+        path.exists() || (std::fs::create_dir_all(&dir).is_ok() && write_whole(&path, bytes))
     }
 
     /// Brings a bin entry back whole, with its photos and pass; true when it was there.
