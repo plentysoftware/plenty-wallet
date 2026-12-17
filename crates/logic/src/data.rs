@@ -205,7 +205,7 @@ fn bin_back(t: &mut Wallet, files: &[(String, Vec<u8>)], now: i64) -> usize {
         t.bin.push(e);
         n += 1;
     }
-    t.bin.sort_by(|a, b| b.at.cmp(&a.at));
+    t.bin.sort_by_key(|e| std::cmp::Reverse(e.at));
     n
 }
 
