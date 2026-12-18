@@ -88,6 +88,13 @@
     "w_ie_tap": "Tap one to bring its file in. Choose what to export makes the ones marked In and out.",
     "w_copy_number": "Copy the number",
     "w_copied_number": "Number copied",
-    "w_f_kind": "Kind"
+    "w_f_kind": "Kind",
+    "w_tile_added": "The Wallet tile is in Quick Settings.",
+    "w_help_q_add": "How do I add a card?",
+    "w_help_a_add": "Tap the round + on the wallet. Scan the barcode, pick a photo or screenshot of it, type the number, or bring in a .pkpass, a PDF ticket or another wallet app's cards. You can also share a pass, ticket or screenshot to Plenty Wallet from any app.",
+    "w_help_q_id": "How are ID cards kept safe?",
+    "w_help_a_id": "ID cards are never shared, stay out of screenshots, the widget, shortcuts and the tile, and can be locked behind your fingerprint. In Privacy and security you can keep them on this phone only.",
+    "w_help_q_scan": "The shop's scanner won't read my card",
+    "w_help_a_scan": "Turn the screen's brightness up (Showing a card does it for you), hold the phone still, and try the barcode the card really uses: Edit, then Barcode. If it still won't read, show the number under it."
   }
 }

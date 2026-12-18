@@ -14,4 +14,11 @@ Fixes and the missing pieces, on the same Plenty Core as every other Plenty app.
 - Add to your wallet's lines are shorter, and the empty wallet names every way to add a card.
 - Pictures are picked with Android's photo picker, which only shows the photos you choose.
 - **Privacy and security:** offline mode, a proxy or Tor for pass updates, What this app sent, and Clear the clipboard. About now says whether this copy of the app is Plenty Software's own build. ID cards are kept out of screen recordings and shared screens on Android 15 and newer, and the keyboard is asked not to learn card numbers.
+- **Join Plenty Connect** is one page in every Plenty app: if Plenty Connect (or another Plenty app) is already joined on this phone, one tap uses it; otherwise scan the QR code or paste a join link. The camera is only asked for when you tap Scan.
+- **Help** is a page in the app now, with More help on the web, and **Send feedback** is a short form that goes from your own email app or GitHub account.
+- On a tablet or a phone turned sideways, a card opens beside your wallet.
+- Add the Quick Settings tile asks Android to add it (Android 13 and newer).
+- A shared barcode picture has the card's number printed under it again, as in 0.20.4.
+- Choose what to export can include your Plenty Connect details again, so the other phone knows which household to join.
+- Choices take one tap, and a box to type in has the keyboard ready.
 - What's stored shows how much space Wallet uses. The first screen shows the whole Wallet logo.
