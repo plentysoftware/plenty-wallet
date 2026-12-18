@@ -19,7 +19,9 @@
         android:allowBackup="false" android:extractNativeLibs="false" android:supportsRtl="true">
         <!-- the Rust library plenty-shell loads when the app isn't open (reminders, the widget, the door, sync) -->
         <meta-data android:name="org.plentysoftware.rust_lib" android:value="plenty_wallet" />
-        <activity android:name="android.app.NativeActivity" android:exported="true" android:label="@string/app_home_name"
+        <!-- plenty-shell's PlentyActivity: Android's NativeActivity, which also keeps a pass, ticket or picture shared
+             while the app is already open, and the app-settings button's Settings (plain NativeActivity dropped them) -->
+        <activity android:name="org.plentysoftware.shell.PlentyActivity" android:exported="true" android:label="@string/app_home_name"
             android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|density|fontScale|uiMode">
             <meta-data android:name="android.app.lib_name" android:value="plenty_wallet" />
@@ -27,7 +29,7 @@
         <!-- 0.20.4's main activity's name, kept so home-screen icons keep working; passes, tickets, pictures and
              backups opened or shared from other apps come in here (0.20.4's filters) -->
         <activity-alias android:name="org.plentysoftware.wallet.MainActivity" android:exported="true"
-            android:label="@string/app_home_name" android:targetActivity="android.app.NativeActivity">
+            android:label="@string/app_home_name" android:targetActivity="org.plentysoftware.shell.PlentyActivity">
             <meta-data android:name="android.app.lib_name" android:value="plenty_wallet" />
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -68,6 +70,13 @@
                 <data android:mimeType="application/zip" />
                 <data android:mimeType="text/csv" />
                 <data android:mimeType="text/comma-separated-values" />
+            </intent-filter>
+            <!-- words shared to Wallet (a card's number copied from a message or a web page): New card with it, as
+                 0.20.4's ReceiveActivity did -->
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="text/plain" />
             </intent-filter>
         </activity-alias>
         <!-- Plenty Connect: the server's QR code holds a plentyconnect://join link, which the phone's camera opens

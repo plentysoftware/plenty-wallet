@@ -179,6 +179,7 @@ pub(crate) fn open_card(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, i
     }
     st.card = Some(id.to_string());
     st.unlocked = false;
+    st.dimmed = false;
     st.photo_tab = 0;
     win.set_c_photo_tab(0);
     show_card(win, st, phone);
@@ -243,6 +244,7 @@ pub(crate) fn show_card(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone) {
     // an ID card is always kept out of screenshots, locked or not
     phone.secure_while(c.is_id());
     win.set_c_name(c.name.clone().into());
+    win.set_c_title(c.kind_words().into());
     win.set_c_face_line(views::face_line(&c).into());
     win.set_c_colour(slint_colour(argb));
     win.set_c_on_colour(slint_colour(on));
@@ -322,10 +324,28 @@ pub(crate) fn show_card(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone) {
     st.photo_names = names;
     show_photo_tab(win, st);
     // at the till: full brightness and the screen kept on while it's open
-    let bright = !locked && shows_code && settings.brightness;
+    let can_bright = !locked && shows_code && settings.brightness;
+    let bright = can_bright && !st.dimmed;
     phone.full_brightness(bright);
     phone.keep_on(!locked && settings.screen_on);
-    win.set_c_bright(if bright { w("w_bright") } else { String::new() }.into());
+    win.set_c_bright(
+        if !can_bright {
+            String::new()
+        } else if bright {
+            w("w_bright")
+        } else {
+            w("w_bright_down")
+        }
+        .into(),
+    );
+    win.set_c_bright_action(
+        w(if bright {
+            "w_bright_turn_down"
+        } else {
+            "w_bright_turn_up"
+        })
+        .into(),
+    );
     win.set_c_theirs(
         if c.is_mine() {
             String::new()
@@ -566,6 +586,11 @@ fn card_menu(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, c: &Card, it
         }
         WMenu::MoveToGroup => move_to_group(win, st, "card_group", &c.group),
         WMenu::Share => share(win, st, c),
+        WMenu::CopyNumber => {
+            phone.copy_sensitive(&c.number);
+            crate::clip_copied(st, phone);
+            say(win, Some(w("w_copied_number")));
+        }
         WMenu::AddToHome => {
             let s = wallet_logic::widgets::card_shortcut(c);
             if !phone.pin_shortcut(&s) {
@@ -643,6 +668,7 @@ fn share_way(
             let (wd, ht) = wallet::share::picture_size(&c.format);
             let png = wallet::barcode::encode(&c.number, &c.format, wd, ht).and_then(|m| {
                 let (px, pw, ph) = wallet::barcode::to_pixels(&m, 1);
+                let (px, pw, ph) = with_margin(&px, pw, ph, QUIET);
                 plenty_ui::picture::Picture::from_argb(pw as u32, ph as u32, px)?
                     .to_png()
                     .ok()
@@ -663,6 +689,22 @@ fn share_way(
             }
         }
     }
+}
+
+/// White around a shared barcode picture, so a scanner reads it off another screen (0.20.4's picture had it).
+const QUIET: usize = 32;
+
+/// ARGB pixels with a white border `m` wide.
+fn with_margin(px: &[u32], w: usize, h: usize, m: usize) -> (Vec<u32>, usize, usize) {
+    let (nw, nh) = (w + 2 * m, h + 2 * m);
+    let mut out = vec![0xFFFF_FFFF_u32; nw * nh];
+    for (y, row) in px.chunks(w.max(1)).take(h).enumerate() {
+        let at = (y + m) * nw + m;
+        if let Some(dest) = out.get_mut(at..at + row.len()) {
+            dest.copy_from_slice(row);
+        }
+    }
+    (out, nw, nh)
 }
 
 /// Add to calendar: the pass's day and time or the day it runs out (asked when it has both); with Plenty Connect
@@ -1128,6 +1170,12 @@ pub(crate) fn wire(win: &WalletWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
         crate::refresh(&win, &mut s, phone.as_ref());
     });
     // a card's own screen
+    // the full-brightness line: turned down (or up again) while this card shows
+    on!(win, st, phone, on_card_bright, || {
+        let mut s = st.borrow_mut();
+        s.dimmed = !s.dimmed;
+        show_card(&win, &mut s, phone.as_ref());
+    });
     on!(win, st, phone, on_card_back, || {
         let mut s = st.borrow_mut();
         leave_card(&win, &mut s, phone.as_ref());

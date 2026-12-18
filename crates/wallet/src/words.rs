@@ -114,7 +114,7 @@ mod tests {
     fn changed_words_replace_only_0_20_4_words_and_say_devices() {
         let old = read(include_str!("../words/en.json"));
         let changed = read(include_str!("../words/changed.json"));
-        assert_eq!(changed.len(), 6);
+        assert_eq!(changed.len(), 15);
         for (k, v) in &changed {
             assert!(old.contains_key(k), "{k} isn't one of 0.20.4's words");
             assert_ne!(old.get(k), Some(v));

@@ -80,6 +80,14 @@
     "w_online_connect": "Your cards go only to your own Plenty Connect server, when you join one.",
     "w_perm_label": "What Wallet asks for",
     "w_perm_camera": "Camera",
-    "w_perm_notifications": "Notifications"
+    "w_perm_notifications": "Notifications",
+    "w_bright_down": "Full brightness is off for this card",
+    "w_bright_turn_down": "Turn down",
+    "w_bright_turn_up": "Turn up",
+    "w_format_follows": "From the number you type",
+    "w_ie_tap": "Tap one to bring its file in. Choose what to export makes the ones marked In and out.",
+    "w_copy_number": "Copy the number",
+    "w_copied_number": "Number copied",
+    "w_f_kind": "Kind"
   }
 }

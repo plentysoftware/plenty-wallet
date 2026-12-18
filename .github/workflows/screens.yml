@@ -3,6 +3,7 @@ name: Screens
 # before, through plenty-apps' shared check): first open, the tabs, and every Settings page and button, the way a
 # person would tap them, on the six screens of the family check: a phone, large text, a small phone, a tablet,
 # sideways and dark. The app is built once for the emulator (x86_64), then checked on each screen.
+# tools/screens_seed.sh writes made-up cards before the first start, so the wallet and a card are pictured.
 # tools/screens-before.sh first allows screenshots (the made-up person answered "Allow screenshots?"), or
 # the app hides itself and every picture is black.
 # Screenshots and a report go to the ci-results branch: "screens" and "screens-<variant>" for main,
@@ -33,12 +34,8 @@ jobs:
         with:
           distribution: temurin
           java-version: "17"
-      - name: Slint with its screen-reader changes (fidderr/slint@a7e3398, the same download as on Declan's computer)
-        run: |
-          curl -sSL -o slint.tgz https://codeload.github.com/fidderr/slint/tar.gz/a7e339888d0b4067f283789df3dc60b3f446e124
-          echo "db4cfb48af49db3b717be18ac5c778db4ca66bc21262413992828c5fe4abf79b  slint.tgz" | sha256sum -c -
-          mkdir -p "$RUNNER_TEMP/slint" && tar -xzf slint.tgz -C "$RUNNER_TEMP/slint" --strip-components=1
-          sed -i "s#/home/plentydev/plenty/trial-deps/slint-a11y-a7e339888#$RUNNER_TEMP/slint#g" crates/app/Cargo.toml
+      - name: Slint from Plenty Core's one pinned source (tools/slint.sh, with the private keyboard)
+        run: bash plenty-core/tools/slint.sh
       - name: Android's platform 36, Rust for Android
         run: |
           yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" > /dev/null
@@ -76,7 +73,8 @@ jobs:
     name: screens (${{ matrix.variant }})
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    # a walk to Settings' last row, Privacy and security and About takes longer since Plenty Core 0.32.0
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       matrix:
@@ -103,7 +101,7 @@ jobs:
           emulator-options: -no-snapshot -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -camera-front none
           script: |
             adb install -r screens.apk
-            PLENTY_SCREEN_VARIANT=${{ matrix.variant }} bash tools/screens-before.sh org.plentysoftware.wallet.debug 
+            PLENTY_SCREEN_VARIANT=${{ matrix.variant }} bash tools/screens-before.sh org.plentysoftware.wallet.debug tools/screens_seed.sh
             for p in POST_NOTIFICATIONS; do adb shell pm grant org.plentysoftware.wallet.debug android.permission.$p || true; done
             bash -c 'set -o pipefail; PLENTY_SCREEN_VARIANTS=${{ matrix.variant }} python3 plenty-core/tools/screens.py org.plentysoftware.wallet.debug out 2>&1 | tee -a build.log'
       - name: Save the screenshots and report

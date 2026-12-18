@@ -97,12 +97,34 @@ pub type PagePicture = (u32, u32, Vec<u32>);
 pub trait AppPhone: Phone {
     /// Opens a link (the privacy policy, feedback, Help, a link on a pass's back).
     fn open_link(&self, _url: &str) {}
+    /// Copies a card's number, marked sensitive (Android's preview and keyboards don't show it).
+    fn copy_sensitive(&self, _text: &str) {}
+    /// Clears the clipboard if it still holds what was copied: false when Android didn't let the app look (it's in
+    /// the background), to try again when it's back.
+    fn clear_copied(&self) -> bool {
+        true
+    }
+    /// Is this app genuine? From how it's signed (None: the phone didn't say).
+    fn genuine(&self) -> Option<bool> {
+        None
+    }
+    /// Opened again while already open (a file shared in, a reminder, the app-settings button, a join link): where,
+    /// or None when nothing new came in. Some(None): opened plainly.
+    fn new_opening(&self) -> Option<Option<String>> {
+        None
+    }
+    /// Words another app shared to Wallet, when it was opened that way.
+    fn shared_text(&self) -> Option<String> {
+        None
+    }
     /// One of Android's own settings pages (`notifications`, `app`, `accessibility`).
     fn open_system(&self, _page: &str) {}
     /// Hide from screenshots.
     fn secure_screen(&self, _on: bool) {}
     /// Keeps the window out of screenshots while an ID card is on screen, whatever Hide from screenshots says.
     fn secure_while(&self, _on: bool) {}
+    /// New card and Edit card are open (card numbers): the keyboard is asked not to learn what's typed.
+    fn private_keyboard(&self, _on: bool) {}
     /// Full brightness (true) or the phone's own (false), while a barcode shows.
     fn full_brightness(&self, _on: bool) {}
     /// Keeps the screen on while a card is open.
@@ -148,6 +170,10 @@ pub trait AppPhone: Phone {
         then(None);
     }
     /// Picks a folder (kept across restarts): its address.
+    /// A photo from the phone's camera app: its bytes, or None.
+    fn take_photo(&self, then: GotFile) {
+        then(None)
+    }
     fn pick_folder(&self, then: GotText) {
         then(None);
     }
@@ -330,6 +356,16 @@ struct Ui {
     /// The card on its own screen, and whether its ID card is unlocked.
     card: Option<String>,
     unlocked: bool,
+    /// Full brightness turned down by a tap on its line, while this card shows.
+    dimmed: bool,
+    /// Is this app genuine? (About), asked once at the start.
+    genuine: Option<bool>,
+    /// The app's files folder (What this app sent's list is kept there), None on a computer.
+    files: Option<PathBuf>,
+    /// The phone's offset from UTC (ms), for What this app sent's days.
+    offset_ms: std::cell::Cell<i64>,
+    /// When the copied card number is cleared from the clipboard.
+    clip: plenty_privacy::clipboard::ClipTimer,
     /// Which photo shows on the card face: 0 the barcode, then Front, Back.
     photo_tab: i32,
     photo_names: Vec<String>,
@@ -406,6 +442,28 @@ impl Ui {
         self.t().own.person.clone()
     }
 
+    /// The privacy round's pieces Wallet turns on, Is this app genuine? and What this app sent.
+    fn privacy(&self) -> plenty_ui::privacy::Privacy {
+        let sent = self
+            .files
+            .as_deref()
+            .map(|f| plenty_privacy::sent::SentLog::load(&f.join(SENT_FILE)).summary())
+            .unwrap_or_default()
+            .into_iter()
+            .map(|x| plenty_ui::privacy::SentLine {
+                host: x.host,
+                times: x.times,
+                last: x.last,
+            })
+            .collect();
+        plenty_ui::privacy::Privacy {
+            pieces: pages::pieces(),
+            genuine: self.genuine,
+            sent,
+            now: (now_ms(), self.offset_ms.get()),
+        }
+    }
+
     fn ctx(&self) -> Ctx {
         let t = self.t();
         Ctx {
@@ -429,9 +487,52 @@ impl Ui {
                 ],
             )],
             lock: (t.lock.on, t.lock.after_ms),
-            online: vec![],
+            online: pages::online(),
             phone_first_day: self.first_day.get(),
+            privacy: self.privacy(),
         }
+    }
+}
+
+/// What this app sent's list, in the app's files folder (never synced or sent).
+const SENT_FILE: &str = "privacy-sent.json";
+
+/// Offline mode and the proxy from the settings, and What this app sent's recorder (at the start, when they change,
+/// and before a job run without the app open). A proxy that can't be used is refused and its problem given back.
+pub(crate) fn apply_outside(
+    shared: &plenty_ui::shared::Shared,
+    files: Option<&std::path::Path>,
+) -> Option<String> {
+    let problem = plenty_sync::outside::set(shared.offline, &shared.proxy)
+        .err()
+        .map(|e| e.to_string());
+    let path = files.map(|f| f.join(SENT_FILE));
+    plenty_sync::outside::set_recorder(path.map(|p| {
+        Box::new(move |address: &str| {
+            let _ = plenty_privacy::sent::record_in(&p, address, now_ms());
+        }) as Box<dyn Fn(&str) + Send + Sync>
+    }));
+    problem
+}
+
+/// A card's number was copied: it's cleared after Clear the clipboard's time (Privacy and security), if it's
+/// still there then.
+pub(crate) fn clip_copied(st: &mut Ui, phone: &dyn AppPhone) {
+    let after = st.t().shared.clipboard_clear_ms;
+    st.clip = plenty_privacy::clipboard::ClipTimer::new(after);
+    st.clip.copied(now_ms());
+    if after <= 0 {
+        return;
+    }
+    let _ = phone;
+    let ms = u64::try_from(after).unwrap_or(60_000);
+    slint::Timer::single_shot(std::time::Duration::from_millis(ms), kept::refresh_ui);
+}
+
+/// Clears the copied number when its time is up (the timer, or coming back to the app if Android said not now).
+pub(crate) fn clip_due(st: &mut Ui, phone: &dyn AppPhone) {
+    if st.clip.due(now_ms()) && phone.clear_copied() {
+        st.clip.cleared();
     }
 }
 
@@ -589,6 +690,16 @@ fn barcode_image(number: &str, format: &str) -> Option<slint::Image> {
 
 /// The pages Wallet fills, or None for Plenty Core to build.
 fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
+    if id == ids::PRIVACY {
+        // Plenty Core's own page (App lock, screenshots, Going online with offline mode and the proxy, What this app
+        // sent, the clipboard), then Wallet's ID cards and What leaves your phone
+        let cx = st.ctx();
+        let shared = st.t().shared.clone();
+        let mut nav = Nav::default();
+        nav.open(ids::PRIVACY);
+        let core = nav.page(&shared, &cx, &|_| None);
+        return Some(pages::privacy_on(&st.t(), core));
+    }
     let client = phone.client();
     let joined = client.as_ref().is_some_and(|c| c.is_joined());
     let a = pages::Allowed {
@@ -607,12 +718,6 @@ fn own_page(st: &Ui, phone: &dyn AppPhone, id: &str) -> Option<Page> {
     }
     let t = st.t();
     match id {
-        ids::PRIVACY => Some(pages::privacy(
-            &t,
-            t.lock.on,
-            t.lock.after_ms,
-            &pages::online(),
-        )),
         ids::BACKUPS => Some(wallet_logic::data::backups_page(
             &t,
             phone.has_backup_password(),
@@ -888,6 +993,15 @@ fn set_value(
     if changed {
         if key == "plenty_secure_screen" {
             phone.secure_screen(st.t().shared.hide_screens);
+        }
+        if key == "plenty_offline" || key == "plenty_proxy" {
+            let problem = {
+                let t = st.t();
+                apply_outside(&t.shared, st.files.as_deref())
+            };
+            if problem.is_some() {
+                say(win, problem);
+            }
         }
         if key == "plenty_widget_style" || key == "plenty_bar_color" || key == "plenty_accent_color"
         {
@@ -1191,6 +1305,36 @@ fn open_at(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, place: &str) {
     }
 }
 
+/// Opened again while already open (PlentyActivity's new intent: a file shared in, a reminder's Show pass, the
+/// widget, the app-settings button, a join link), handled as at the start; before 0.22.0 the app named Android's
+/// NativeActivity and lost these.
+fn opened_again(win: &WalletWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
+    let Some(opened) = phone.new_opening() else {
+        return;
+    };
+    let Ok(mut s) = st.try_borrow_mut() else {
+        return;
+    };
+    if !s.t().own.welcomed {
+        return;
+    }
+    if let Some(link) = opened.as_deref().and_then(|p| p.strip_prefix(JOIN_PLACE)) {
+        start_join(win, &mut s, phone.as_ref(), link);
+        return;
+    }
+    if let Some(place) = opened.as_deref() {
+        open_at(win, &mut s, phone.as_ref(), place);
+    }
+    let handed = phone.handed();
+    let none = handed.is_empty();
+    for f in handed {
+        adding::bring_file(win, &mut s, phone.as_ref(), f, None);
+    }
+    if let Some(words) = phone.shared_text().filter(|_| none) {
+        adding::new_with_number(win, &mut s, phone.as_ref(), &words);
+    }
+}
+
 /// Where Android's app-settings button opens the app (the shell's `SETTINGS_ACTION`, through 0.20.4's
 /// `SettingsEntry` alias).
 pub const SETTINGS_PLACE: &str = "settings";
@@ -1233,6 +1377,11 @@ pub fn run(
         chips: Vec::new(),
         card: None,
         unlocked: false,
+        dimmed: false,
+        genuine: phone.genuine(),
+        files: files.clone(),
+        offset_ms: std::cell::Cell::new(0),
+        clip: plenty_privacy::clipboard::ClipTimer::new(0),
         photo_tab: 0,
         photo_names: Vec::new(),
         undo: Vec::new(),
@@ -1343,8 +1492,12 @@ pub fn run(
         phone.log("start 8 handed");
         let handed = phone.handed();
         phone.log(&format!("start 8 handed {}", handed.len()));
+        let none = handed.is_empty();
         for f in handed {
             adding::bring_file(win, &mut st.borrow_mut(), phone.as_ref(), f, None);
+        }
+        if let Some(words) = phone.shared_text().filter(|_| none) {
+            adding::new_with_number(win, &mut st.borrow_mut(), phone.as_ref(), &words);
         }
     }
     phone.log("start 9 done");
@@ -1430,6 +1583,7 @@ fn wire(win: &WalletWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>) {
             let Ok(mut s) = st2.try_borrow_mut() else {
                 return;
             };
+            clip_due(&mut s, phone2.as_ref());
             if s.sync_now == SyncNow::Syncing {
                 let problem = s.t().own.last_problem.clone();
                 s.sync_now = match problem {
@@ -1480,6 +1634,13 @@ fn menu_picked(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, which: i32
             }
         }
         9 | 10 => adding::menu_picked(win, st, phone, which, i),
+        11 => {
+            if i == 0 {
+                adding::pick(win, phone, "image/*", "picture:");
+            } else {
+                adding::pick(win, phone, "application/pdf", "add:");
+            }
+        }
         _ => {}
     }
 }
@@ -2106,17 +2267,13 @@ fn settings_action(
             }
         }
         "whats_stored" => {
-            let body = wallet_logic::data::whats_stored(&st.t());
-            confirm(
-                win,
-                st,
-                "",
-                &w("plenty_whats_stored"),
-                &body,
-                &w("ok"),
-                "",
-                false,
-            );
+            // Plenty Core's words and sizes (0.32.0) with Wallet's own counts between them
+            let own: Vec<String> = wallet_logic::data::whats_stored(&st.t())
+                .lines()
+                .map(str::to_string)
+                .collect();
+            let (title, body) = plenty_ui::transfer::whats_stored(st.files.as_deref(), &own);
+            confirm(win, st, "", &title, &body, &w("ok"), "", false);
         }
         "backup_folder" => {
             let k = st.k.clone();
@@ -2184,7 +2341,15 @@ fn settings_action(
             }
         }
         "w_tile_add" => say(win, Some(w("w_tile_by_hand"))),
-        "w_other_app" => {}
+        // Other apps and files' PDF or picture: which one
+        pages::OTHER_PICTURE => menu(
+            win,
+            &[
+                (w("w_add_photo"), false, false),
+                (w("w_add_pdf"), false, false),
+            ],
+            11,
+        ),
         "w_allow_notifications" | "notifications" => {
             if phone.notifications_allowed() {
                 phone.open_system("notifications");
@@ -2212,6 +2377,12 @@ fn settings_action(
         "bin" => {
             show_bin(win, st, phone);
             win.set_screen(5);
+        }
+        // What this app sent's Clear this list
+        plenty_ui::privacy::CLEAR_SENT => {
+            if let Some(f) = st.files.as_deref() {
+                let _ = std::fs::remove_file(f.join(SENT_FILE));
+            }
         }
         other => {
             let app = st.ctx().app;
@@ -2317,6 +2488,11 @@ fn wire_settings(win: &WalletWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPho
                     open_colour(&win, &title, key, &palette, chosen);
                 }
             }
+            // Transfer between devices' buttons and What's stored (Plenty Core 0.32.0)
+            Tapped::Move(m) => {
+                settings_action(&win, &mut s, phone.as_ref(), m.id(), Some(row.base()))
+            }
+            Tapped::Open(url) => phone.open_link(&url),
             Tapped::Nothing => {}
         }
         if win.get_screen() == 1 {
@@ -2670,9 +2846,12 @@ fn wire_start(win: &WalletWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppPhone>
                         open_lock(&win, plenty_ui::lock::Purpose::Open, &lock);
                         return;
                     }
+                    clip_due(&mut s, phone2.as_ref());
                     if win.get_dialog() == 0 && win.get_menu() == 0 {
                         refresh(&win, &mut s, phone2.as_ref());
                     }
+                    drop(s);
+                    opened_again(&win, &st_life, &phone2);
                 } else {
                     if s.unlocked {
                         s.unlocked = false;

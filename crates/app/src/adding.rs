@@ -6,7 +6,7 @@ use std::rc::Rc;
 
 use slint::{ComponentHandle, ModelRc, SharedString, VecModel};
 use wallet::data::Format;
-use wallet::record::{Card, Incoming, COLOURS, ID, PASS};
+use wallet::record::{Card, Incoming, CARD, COLOURS, ID, PASS};
 use wallet::views;
 use wallet_logic::act::{self, Form, Saved};
 use wallet_logic::data::Brought;
@@ -125,7 +125,7 @@ fn add_row(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, s: i32, r: i32
     }
 }
 
-fn pick(win: &WalletWindow, phone: &dyn AppPhone, mime: &str, tag: &'static str) {
+pub(crate) fn pick(win: &WalletWindow, phone: &dyn AppPhone, mime: &str, tag: &'static str) {
     let w3 = win.as_weak();
     phone.pick_file(
         mime,
@@ -139,6 +139,45 @@ fn pick(win: &WalletWindow, phone: &dyn AppPhone, mime: &str, tag: &'static str)
             });
         }),
     );
+}
+
+/// Words shared to Wallet (a card's number copied from a message or a page): New card with that number and the
+/// barcode guessed from it, as 0.20.4 did (under 300 letters; anything longer isn't a number).
+pub(crate) fn new_with_number(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, words: &str) {
+    let words = words.trim();
+    if words.is_empty() || words.chars().count() >= 300 {
+        return;
+    }
+    let mut c = Card::new("", phone.now());
+    c.number = words.to_string();
+    c.format = wallet::barcode::guess(words);
+    open_form(win, st, phone, None, Some(Incoming::bare(c)));
+}
+
+/// Take a photo with the phone's camera app; it comes back as a picked picture would. The camera permission is asked
+/// for first (Android refuses the camera app to an app that has the permission in its list but not allowed).
+fn take_photo(win: &WalletWindow, phone: &dyn AppPhone, tag: &'static str) {
+    if !phone.camera_allowed() {
+        phone.ask("camera");
+        return;
+    }
+    let w3 = win.as_weak();
+    phone.take_photo(Box::new(move |got| {
+        let Some(bytes) = got else { return };
+        let _ = slint::invoke_from_event_loop(move || {
+            if let Some(win) = w3.upgrade() {
+                FILE_IN.with(|f| {
+                    *f.borrow_mut() = Some(Picked {
+                        bytes,
+                        name: "photo.jpg".into(),
+                        mime: "image/jpeg".into(),
+                        address: String::new(),
+                    })
+                });
+                win.invoke_file_in(tag.into());
+            }
+        });
+    }));
 }
 
 /// Scan the barcode (the Add a card shortcut too): the camera, then New card with the number and format.
@@ -169,6 +208,17 @@ fn scanned(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone) {
     };
     if text.starts_with(wallet::share::SEND_PREFIX) {
         received(win, st, phone, &text);
+        return;
+    }
+    // the Scan button beside New card's or Edit card's number: the number and its barcode go into the form
+    if win.get_screen() == 6 {
+        form_from_screen(win, st);
+        if let Some(f) = st.form.as_mut() {
+            f.form.card.number = text;
+            f.form.card.format = wallet::barcode::normalise(&format);
+            f.guessed = false;
+        }
+        show_form(win, st, phone);
         return;
     }
     let mut c = Card::new("", phone.now());
@@ -420,6 +470,7 @@ pub(crate) fn open_form(
         },
     };
     let guessed = !editing && form.card.number.is_empty();
+    phone.private_keyboard(true);
     st.form = Some(FormSt {
         start: form.clone(),
         form,
@@ -453,6 +504,10 @@ pub(crate) fn show_form(win: &WalletWindow, st: &Ui, phone: &dyn AppPhone) {
     );
     win.set_fm_is_id(c.is_id());
     win.set_fm_is_pass(c.is_pass());
+    win.set_fm_pass_file(!c.pass.is_empty());
+    win.set_fm_kind_label(w("w_f_kind").into());
+    win.set_fm_kind(c.kind_words().into());
+    win.set_fm_scan(w("w_add_scan").into());
     win.set_fm_editing(f.form.editing);
     win.set_fm_name_label(name_label.into());
     win.set_fm_name_hint(name_hint.into());
@@ -595,6 +650,7 @@ fn changed(st: &Ui) -> bool {
 }
 
 fn close_form(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone) {
+    phone.private_keyboard(false);
     let back_to = st
         .form
         .take()
@@ -617,6 +673,7 @@ fn save(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone) {
     match saved {
         Saved::Done(id) => {
             st.form = None;
+            phone.private_keyboard(false);
             crate::screens::open_card(win, st, phone, &id);
         }
         Saved::NeedsName => {
@@ -667,6 +724,18 @@ fn form_row(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
             options.push(("\u{0}new".into(), w("w_new_group")));
             choose(win, st, "group", &w("w_f_group"), options, &c.group);
         }
+        "scan" => scan(win, st, phone, false),
+        "kind" => {
+            let options = [CARD, PASS, ID]
+                .iter()
+                .map(|k| {
+                    let mut x = c.clone();
+                    x.kind = (*k).to_string();
+                    ((*k).to_string(), x.kind_words())
+                })
+                .collect();
+            choose(win, st, "kind", &w("w_f_kind"), options, &c.kind);
+        }
         "unit" => {
             let home = st.t().region(phone).currency;
             let options = views::units(&home)
@@ -702,7 +771,11 @@ fn form_row(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, what: &str) {
         }
         "front" | "back" => {
             st.date_for = what.into();
-            let mut items = vec![(w("w_photo_choose"), false, false)];
+            // Take a photo with the phone's camera app (Plenty Core's Pick::Photo), or choose one
+            let mut items = vec![
+                (w("w_photo_take"), false, false),
+                (w("w_photo_choose"), false, false),
+            ];
             let has = if what == "front" {
                 !c.front.is_empty()
             } else {
@@ -851,13 +924,11 @@ pub(crate) fn menu_picked(
         return;
     }
     let what = st.date_for.clone();
+    let tag = if what == "front" { "front:" } else { "back:" };
     if i == 0 {
-        pick(
-            win,
-            phone,
-            "image/*",
-            if what == "front" { "front:" } else { "back:" },
-        );
+        take_photo(win, phone, tag);
+    } else if i == 1 {
+        pick(win, phone, "image/*", tag);
     } else {
         if let Some(f) = st.form.as_mut() {
             if what == "front" {
@@ -913,6 +984,16 @@ pub(crate) fn chose(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone, what:
         "unit" => {
             if let Some(f) = st.form.as_mut() {
                 f.form.card.unit = v.to_string();
+            }
+            show_form(win, st, phone);
+        }
+        // Kind (0.20.4's chips): an ID card is never shared, so it's kept private
+        "kind" => {
+            if let Some(f) = st.form.as_mut() {
+                f.form.card.kind = v.to_string();
+                if f.form.card.is_id() {
+                    f.form.card.share = "private".into();
+                }
             }
             show_form(win, st, phone);
         }
