@@ -111,14 +111,37 @@ pub fn check_all(phone: &dyn Phone, http: &dyn Http, kept: &Mutex<Wallet>, by_ha
         }
         checked_ids(phone, &t)
     };
-    let n = ids
-        .iter()
-        .filter(|id| matches!(check_one(phone, http, kept, id), Outcome::Updated(..)))
-        .count();
+    let mut n = 0;
+    for id in &ids {
+        if !matches!(check_one(phone, http, kept, id), Outcome::Updated(..)) {
+            continue;
+        }
+        n += 1;
+        // in the background: a notice that it changed (0.20.4's "Updated with the latest…"); Check now says so itself
+        if !by_hand {
+            let name = lock(kept).store.get(id).map(|c| c.name.clone());
+            if let Some(name) = name {
+                phone.notify(&crate::phone::Note {
+                    id: updated_note_id(id),
+                    channel: "wallet_today".into(),
+                    title: name,
+                    text: crate::w("w_pass_updated"),
+                });
+            }
+        }
+    }
     let mut t = lock(kept);
     t.own.passes_checked = phone.now();
     t.save_app();
     n
+}
+
+/// A pass update's notice number: one for each pass (a newer update replaces it), clear of the reminders' numbers.
+pub fn updated_note_id(id: &str) -> i32 {
+    let h = id
+        .bytes()
+        .fold(7u32, |h, b| h.wrapping_mul(31).wrapping_add(u32::from(b)));
+    700_000 + i32::try_from(h % 100_000).unwrap_or(0)
 }
 
 /// Check now's dialog: "2 passes updated" or that none were.

@@ -69,6 +69,6 @@ pub const APP: &str = "wallet";
 /// The app's ID.
 pub const APP_ID: &str = "org.plentysoftware.wallet";
 /// The version.
-pub const VERSION: &str = "0.21.0";
+pub const VERSION: &str = "0.22.0";
 /// The kind name backups and Your data use.
 pub const KIND: &str = "wallet";

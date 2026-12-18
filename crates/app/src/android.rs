@@ -156,6 +156,10 @@ impl Phone for Android<'_> {
             );
         }
     }
+    fn on_wifi(&self) -> bool {
+        // Pass updates' "On Wi-Fi": Wi-Fi or another connection that isn't metered (before 0.22.0 any connection)
+        plenty_shell::media::unmetered(self.0)
+    }
     fn log(&self, line: &str) {
         self.0.log(line);
     }
@@ -211,6 +215,28 @@ impl crate::AppPhone for Android<'static> {
     fn open_link(&self, url: &str) {
         let _ = plenty_shell::files::open_link(self.0, url);
     }
+    fn copy_sensitive(&self, text: &str) {
+        let _ = plenty_shell::files::copy_sensitive(self.0, "Plenty Wallet", text);
+    }
+    fn clear_copied(&self) -> bool {
+        !matches!(
+            plenty_shell::files::clear_copied(self.0),
+            plenty_shell::files::Cleared::Later
+        )
+    }
+    fn genuine(&self) -> Option<bool> {
+        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
+            plenty_privacy::genuine::Genuine::Yes => Some(true),
+            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
+            plenty_privacy::genuine::Genuine::Unknown => None,
+        }
+    }
+    fn shared_text(&self) -> Option<String> {
+        plenty_shell::widget::opened_text(self.0)
+    }
+    fn new_opening(&self) -> Option<Option<String>> {
+        plenty_shell::widget::took_new_intent(self.0).then(|| opened_place(self.0))
+    }
     fn open_system(&self, page: &str) {
         let _ = plenty_shell::files::open_system(self.0, page);
     }
@@ -219,6 +245,11 @@ impl crate::AppPhone for Android<'static> {
     }
     fn secure_while(&self, on: bool) {
         let _ = plenty_shell::screen::secure_while(self.0, on);
+        // and kept out of a recording or a shared screen (Android 15 and newer: the privacy round)
+        let _ = plenty_shell::shield::sensitive(self.0, on);
+    }
+    fn private_keyboard(&self, on: bool) {
+        let _ = plenty_shell::shield::private_keyboard(self.0, on);
     }
     fn full_brightness(&self, on: bool) {
         let _ = plenty_shell::screen::brightness(self.0, on.then_some(1.0));
@@ -270,13 +301,26 @@ impl crate::AppPhone for Android<'static> {
     }
     fn pick_file(&self, mime: &str, then: Box<dyn FnOnce(Option<Picked>) + Send>) {
         let p = self.0;
-        let _ = plenty_shell::files::pick(
-            p,
-            &plenty_shell::files::Pick::Open(mime.into()),
-            move |got| {
-                then(got.and_then(|address| read_picked(p, &address)));
-            },
-        );
+        // a photo only through Android's photo picker, never the file picker, whose Recents shows people's own file
+        // names (Plenty Core 0.32.0)
+        let pick = if mime.starts_with("image/") {
+            plenty_shell::files::Pick::Image
+        } else {
+            plenty_shell::files::Pick::Open(mime.into())
+        };
+        let _ = plenty_shell::files::pick(p, &pick, move |got| {
+            then(got.and_then(|address| read_picked(p, &address)));
+        });
+    }
+    fn take_photo(&self, then: crate::GotFile) {
+        let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Photo, move |got| {
+            let bytes = got.as_deref().and_then(|path| {
+                let b = std::fs::read(path).ok();
+                let _ = std::fs::remove_file(path);
+                b
+            });
+            then(bytes.filter(|b| !b.is_empty() && b.len() as u64 <= MAX_FILE));
+        });
     }
     fn pick_folder(&self, then: crate::GotText) {
         let _ = plenty_shell::files::pick(self.0, &plenty_shell::files::Pick::Folder, then);
@@ -584,6 +628,8 @@ fn other_sync_here(
 fn background_hook(job: &str, p: &ShellPhone) -> bool {
     let files = p.files();
     let k = kept::kept(files.as_deref(), now());
+    // offline mode, the proxy and What this app sent hold for a job run without the app open too
+    crate::apply_outside(&kept::lock(&k).shared, files.as_deref());
     let phone = Hook(p);
     if job == WIDGETS_JOB {
         let _ = plenty_shell::widget::refresh_all(p);
@@ -749,6 +795,21 @@ impl plenty_sync::family::Door for WalletDoor<'_> {
     }
 }
 
+/// Where the app was asked to open: a reminder, the widget, a shortcut or the tile; a plentyconnect://join link (the
+/// server's QR code, opened by the camera); Android's app-settings button.
+fn opened_place(phone: &ShellPhone) -> Option<String> {
+    plenty_shell::widget::opened_at(phone, &[])
+        .or_else(|| {
+            plenty_shell::widget::opened_link(phone, "plentyconnect")
+                .map(|l| format!("{}{l}", crate::JOIN_PLACE))
+        })
+        .or_else(|| {
+            (plenty_shell::widget::opened_action(phone).as_deref()
+                == Some(plenty_shell::widget::SETTINGS_ACTION))
+            .then(|| crate::SETTINGS_PLACE.to_string())
+        })
+}
+
 fn door_hook(p: &ShellPhone) -> Option<Box<dyn plenty_sync::family::Door + '_>> {
     Some(Box::new(WalletDoor(p)))
 }
@@ -781,17 +842,7 @@ fn android_main(app: slint::android::AndroidApp) {
     };
     OPEN.store(true, Ordering::Relaxed);
     let files = phone.files();
-    let opened = plenty_shell::widget::opened_at(phone, &[])
-        .or_else(|| {
-            // a plentyconnect://join link (the server's QR code, opened by the camera)
-            plenty_shell::widget::opened_link(phone, "plentyconnect")
-                .map(|l| format!("{}{l}", crate::JOIN_PLACE))
-        })
-        .or_else(|| {
-            (plenty_shell::widget::opened_action(phone).as_deref()
-                == Some(plenty_shell::widget::SETTINGS_ACTION))
-            .then(|| crate::SETTINGS_PLACE.to_string())
-        });
+    let opened = opened_place(phone);
     if let Ok(w) = WalletWindow::new() {
         crate::run(&w, files, Rc::new(Android(phone)), opened);
         let _ = slint::ComponentHandle::run(&w);

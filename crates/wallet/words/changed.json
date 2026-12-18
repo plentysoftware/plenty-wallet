@@ -1,11 +1,20 @@
 {
-  "about": "Words the design handover of 14 December 2026 rewords on purpose (§4 #15: Plenty Core's words, \"your other devices\" and \"Transfer between devices\"). Each replaces the 0.20.4 word with the same key in en.json.",
+  "about": "Words the design handover of 14 December 2026 rewords on purpose (§4 #15: Plenty Core's words, \"your other devices\" and \"Transfer between devices\"). Each replaces the 0.20.4 word with the same key in en.json. Also Add to your wallet's shorter lines and the empty wallet naming every way in (the phone click-through, 18 December 2026).",
   "words": {
     "w_id_private": "ID cards are only ever yours. They save to your server and your other devices like everything else, but they're never shared with anyone.",
     "w_id_private_phone": "ID cards are only ever yours, and they stay on this phone: they're never sent to your server, your other devices or a sync folder, and never shared.",
     "w_ids_phone_only_info": "ID cards are never sent to Plenty Connect, your other devices or a sync folder, and any copies already on Plenty Connect are taken off. Exports leave them out unless you tick them yourself.",
     "w_ids_phone_only_confirm": "Your ID cards will stay on this phone and nowhere else. Their copies on Plenty Connect are taken off at the next sync, and they aren't sent to your other devices or a sync folder, so a new phone or a reinstall won't get them back. Export everything and Transfer between devices leave them out too: to take them with you, use Choose what to export and tick them (it asks for your fingerprint).\n\nYour other devices will put their copies in their recycle bins, where you can bring them back within 30 days.",
     "w_leaves_text": "Only what you send: to your own Plenty Connect server if you join one, to your other devices or a folder if you set that up, to a pass's issuer when it checks for a new gate or time, and to the app or person you choose when you share or export. Add to calendar puts a card's name and dates on your own calendar on Plenty Connect (or hands them to the calendar app you pick), never its number or barcode. ID cards are never shared, stay out of shortcuts, the widget and the Quick Settings tile, and ask for your fingerprint before they're exported.",
-    "w_send_once_info": "A QR code their Plenty Wallet scans (Settings, Your data, Transfer between devices, Receive), photos and pass included. Nothing goes through a server."
+    "w_send_once_info": "A QR code their Plenty Wallet scans (Settings, Your data, Transfer between devices, Receive), photos and pass included. Nothing goes through a server.",
+    "w_add_scan_info": "Point the camera at it",
+    "w_add_photo_info": "Finds the barcode in it",
+    "w_add_type_info": "The barcode follows the number",
+    "w_add_gift_info": "Scan it, then add what's on it",
+    "w_add_id_info": "A licence or Medicare card, locked",
+    "w_add_pass_info": "Boarding passes, events, cinema",
+    "w_add_pdf_info": "Each ticket with its page",
+    "w_add_other_app_info": "Catima, FossWallet, PassAndroid",
+    "w_empty_hint": "Add loyalty cards, gift cards, ID cards, tickets and passes: scan one, type its number, or bring in a photo, a .pkpass, a PDF or another wallet app's cards."
   }
 }

@@ -343,6 +343,9 @@ pub enum MenuItem {
     MoveToGroup,
     /// Share (never an ID card).
     Share,
+    /// Copy the number (a card with one; never an ID card): copied marked sensitive and cleared after a while
+    /// (Settings › Privacy and security › Clear the clipboard).
+    CopyNumber,
     /// Add to home screen (never an ID card).
     AddToHome,
     /// Add to calendar (when it has a date).
@@ -363,6 +366,9 @@ pub fn menu(c: &Card, me: Option<&str>) -> Vec<MenuItem> {
     v.push(MenuItem::MoveToGroup);
     if !c.is_id() {
         v.push(MenuItem::Share);
+        if !c.number.trim().is_empty() {
+            v.push(MenuItem::CopyNumber);
+        }
         v.push(MenuItem::AddToHome);
     }
     if !calendar::choices(c).is_empty() {
@@ -382,6 +388,7 @@ impl MenuItem {
             MenuItem::Star => "w_star",
             MenuItem::MoveToGroup => "w_move_to_group",
             MenuItem::Share => "w_share",
+            MenuItem::CopyNumber => "w_copy_number",
             MenuItem::AddToHome => "w_add_to_home",
             MenuItem::AddToCalendar => "w_add_to_calendar",
             MenuItem::Archive if c.archived => "w_unarchive",
@@ -553,7 +560,11 @@ pub fn name_field(c: &Card) -> (String, String) {
 /// The barcode row: "EAN-13 · guessed" while the format follows the number.
 pub fn format_row(c: &Card, guessed: bool) -> String {
     let l = crate::barcode::label(&c.format);
-    if guessed && !c.number.is_empty() {
+    if guessed && c.number.is_empty() {
+        // nothing typed yet: the barcode follows the number, so "No barcode" isn't promised (the phone
+        // click-through, 18 Dec 2026: it said "No barcode, just the number", then saved a UPC-A barcode)
+        w("w_format_follows")
+    } else if guessed {
         format!("{l} · {}", w("w_guessed"))
     } else {
         l
@@ -724,7 +735,16 @@ mod tests {
         use MenuItem::*;
         assert_eq!(
             menu(a, None),
-            [Edit, Star, MoveToGroup, Share, AddToHome, Archive, Delete]
+            [
+                Edit,
+                Star,
+                MoveToGroup,
+                Share,
+                CopyNumber,
+                AddToHome,
+                Archive,
+                Delete
+            ]
         );
         let id = s.get("i").unwrap();
         assert_eq!(menu(id, None), [Edit, Star, MoveToGroup, Archive, Delete]);
@@ -753,6 +773,8 @@ mod tests {
         t.share = "private".into();
         assert!(!can_edit(&t, Some("me")));
         assert_eq!(Star.words(a), "Star it");
+        assert_eq!(CopyNumber.words(a), "Copy the number");
+        assert!(!menu(s.get("b").unwrap(), None).contains(&CopyNumber));
         assert_eq!(
             where_kept(a, "Shared with the household"),
             "On your account"
@@ -814,6 +836,11 @@ mod tests {
         assert_eq!(save_check(&c), SaveCheck::Ok);
         assert_eq!(tidy_for_save(&c).name, "Gym");
         assert_eq!(format_row(&c, true), "Code 128 · guessed");
+        let mut empty = c.clone();
+        empty.number.clear();
+        empty.format = "NONE".into();
+        assert_eq!(format_row(&empty, true), "From the number you type");
+        assert_eq!(format_row(&empty, false), "No barcode, just the number");
         assert_eq!(name_field(&c).0, "Name");
         c.kind = ID.into();
         assert_eq!(

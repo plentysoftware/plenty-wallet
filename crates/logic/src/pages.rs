@@ -18,6 +18,8 @@ pub const GROUPS: &str = "w_groups";
 pub const PASS_UPDATES: &str = "w_pass_updates";
 /// Other apps and files (from Your data).
 pub const OTHER_APPS: &str = "w_other_apps";
+/// Other apps and files' PDF or picture row: a picture or a PDF to bring in.
+pub const OTHER_PICTURE: &str = "w_other_picture";
 
 /// What Settings' main page holds (Plenty Core builds it in the fixed order).
 pub fn app() -> App {
@@ -60,6 +62,11 @@ pub fn app() -> App {
             make::note(&w("w_shortcuts_note")),
         ],
         bottom_bar: false,
+        // Wallet's export can take a password; it doesn't carry the Plenty Connect details (STATUS, 15 Dec)
+        export: plenty_ui::settings::Export {
+            password: true,
+            connect: false,
+        },
     }
 }
 
@@ -210,12 +217,20 @@ pub fn page(t: &Wallet, id: &str, a: Allowed, r: &wallet::format::Region) -> Opt
             ))
         }
         OTHER_APPS => {
-            let mut rows: Vec<Row> = vec![make::note(&w("w_ie_intro"))];
+            // each row brings that app's file in (they looked like rows and did nothing: the alignment findings,
+            // 17 Dec 2026); a picture goes through Android's photo picker, a PDF through the file picker
+            let mut rows: Vec<Row> = vec![make::note(&w("w_ie_intro")), make::note(&w("w_ie_tap"))];
+            let picture = w("w_fmt_picture");
             for (name, line, way) in wallet::data::other_apps() {
+                let id = if name == picture {
+                    OTHER_PICTURE
+                } else {
+                    "choose_import"
+                };
                 rows.push(Row::Action {
                     title: name,
                     info: Some(line),
-                    id: "w_other_app",
+                    id,
                     value: Some(way),
                     danger: false,
                     icon: None,
@@ -283,7 +298,15 @@ pub fn page(t: &Wallet, id: &str, a: Allowed, r: &wallet::format::Region) -> Opt
 /// Privacy and security: Plenty Core's page (App lock, Hide from screenshots, Going online), then **ID cards**
 /// (Lock ID cards, Keep ID cards on this phone only, the ID line) and **What leaves your phone**.
 pub fn privacy(t: &Wallet, lock_on: bool, lock_after: i64, online: &[Row]) -> Page {
-    let mut p = plenty_ui::settings::privacy(lock_on, lock_after, t.shared.hide_screens, online);
+    privacy_on(
+        t,
+        plenty_ui::settings::privacy(lock_on, lock_after, t.shared.hide_screens, online),
+    )
+}
+
+/// Wallet's sections (ID cards, What leaves your phone) added to Plenty Core's Privacy and security page, which
+/// already holds the privacy round's rows Wallet turns on ([`pieces`]).
+pub fn privacy_on(t: &Wallet, mut p: Page) -> Page {
     let mut ids: Vec<Row> = wallet::settings::id_rows()
         .into_iter()
         .filter_map(|x| row(t, x))
@@ -298,6 +321,21 @@ pub fn privacy(t: &Wallet, lock_on: bool, lock_after: i64, online: &[Row]) -> Pa
         rows: vec![make::note(&w("w_leaves_text"))],
     });
     p
+}
+
+/// The privacy round's pieces Wallet turns on (Plenty Core's docs/PRIVACY-ROUND.md): clearing a copied card number
+/// from the clipboard, and, as Wallet goes online for pass updates, offline mode, a proxy or Tor for them, and What
+/// this app sent. Not Share privately or plain file names: every photo is drawn again smaller when it's added (no
+/// location or hidden details are kept) and a shared barcode is drawn fresh. Not Lock exports: Wallet's exports
+/// already ask for a password of their own (0.20.4's).
+pub fn pieces() -> plenty_ui::privacy::Pieces {
+    plenty_ui::privacy::Pieces {
+        clipboard: true,
+        offline: true,
+        proxy: true,
+        sent: true,
+        ..Default::default()
+    }
 }
 
 /// Privacy's Going online rows: only your own Plenty Connect server, and a pass's own address for pass updates.
@@ -381,6 +419,9 @@ mod tests {
         assert!(rows(&n).iter().any(|x| x == "Allow notifications"));
         let pr = privacy(&t, false, 0, &online());
         assert!(rows(&pr).iter().any(|x| x == "Lock ID cards"));
+        let ps = pieces();
+        assert!(ps.clipboard && ps.offline && ps.proxy && ps.sent);
+        assert!(!ps.share_privately && !ps.lock_exports && !ps.private_notifications);
         assert_eq!(kinds(&t).len(), 2);
         assert_eq!(
             set(&p, &mut t, "lock_ids", &Value::Bool(false)),
