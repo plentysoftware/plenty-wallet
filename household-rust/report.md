@@ -2,9 +2,8 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
-- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
-- Leave and join again: the app wasn't joined to Plenty Connect after the reinstall (its Plenty Connect page offers to join)
+- Nothing happened after tapping **Settings > Your data > Choose what to export > Plenty Wallet backup**
+- Fresh install after Plenty Connect was joined: the app didn't join through Use Plenty Connect?
 - screenshots allowed in org.plentysoftware.wallet.debug before its first start (run-as)
 
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
@@ -27,134 +26,169 @@ Plenty Connect app: joined
 ![light: main screen](shots/002-light-main-screen.png)  
 light: main screen
 
-![light: main screen: From your old phone (card), Card](shots/003-light-main-screen-from-your-old-phone-card-card.png)  
-light: main screen: From your old phone (card), Card
-
-- light: main screen: opened From your old phone (card), Card
-
-![light: main screen: From your old phone (card), Card > Star it (changed)](shots/004-light-main-screen-from-your-old-phone-card-card-star-it-chan.png)  
-light: main screen: From your old phone (card), Card > Star it (changed)
-
-![light: main screen: From your old phone (card), Card > Edit (changed)](shots/005-light-main-screen-from-your-old-phone-card-card-edit-changed.png)  
-light: main screen: From your old phone (card), Card > Edit (changed)
-
-![light: main screen: From your old phone (card), Card > More (changed)](shots/006-light-main-screen-from-your-old-phone-card-card-more-changed.png)  
-light: main screen: From your old phone (card), Card > More (changed)
-
-![light: main screen: From your other phone (card), Card](shots/007-light-main-screen-from-your-other-phone-card-card.png)  
-light: main screen: From your other phone (card), Card
-
-- light: main screen: opened From your other phone (card), Card
-
-![light: main screen: From your other phone (card), Card > Star it (changed)](shots/008-light-main-screen-from-your-other-phone-card-card-star-it-ch.png)  
-light: main screen: From your other phone (card), Card > Star it (changed)
-
-![light: main screen: From your other phone (card), Card > Edit (changed)](shots/009-light-main-screen-from-your-other-phone-card-card-edit-chang.png)  
-light: main screen: From your other phone (card), Card > Edit (changed)
-
-![light: main screen: From your other phone (card), Card > More (changed)](shots/010-light-main-screen-from-your-other-phone-card-card-more-chang.png)  
-light: main screen: From your other phone (card), Card > More (changed)
-
-![light: tab Add a card or pass](shots/011-light-tab-add-a-card-or-pass.png)  
-light: tab Add a card or pass
-
-![light: top bar Change the order](shots/012-light-top-bar-change-the-order.png)  
-light: top bar Change the order
-
-![light: top bar Change the order: Most used first](shots/013-light-top-bar-change-the-order-most-used-first.png)  
-light: top bar Change the order: Most used first
-
-![light: top bar From your other phone (card), Card](shots/014-light-top-bar-from-your-other-phone-card-card.png)  
-light: top bar From your other phone (card), Card
-
-![light: settings](shots/015-light-settings.png)  
+![light: settings](shots/003-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/016-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/004-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
-- Settings > Plenty Connect > Sync now: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect](shots/005-settings-plenty-connect-join-plenty-connect.png)  
+Settings > Plenty Connect > Join Plenty Connect
 
-![Settings > Plenty Connect > Sync now (changed)](shots/017-settings-plenty-connect-sync-now-changed.png)  
-Settings > Plenty Connect > Sync now (changed)
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes
+![Settings > Plenty Connect > Join Plenty Connect > Scan the QR code](shots/006-settings-plenty-connect-join-plenty-connect-scan-the-qr-code.png)  
+Settings > Plenty Connect > Join Plenty Connect > Scan the QR code
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Scan the QR code: opened a dialog
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
+- Settings > Plenty Connect > Join Plenty Connect > Paste: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Paste (changed)](shots/007-settings-plenty-connect-join-plenty-connect-paste-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Paste (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
+- Settings > Plenty Connect > Join Plenty Connect > Join: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
+![Settings > Plenty Connect > Join Plenty Connect > Join (changed)](shots/008-settings-plenty-connect-join-plenty-connect-join-changed.png)  
+Settings > Plenty Connect > Join Plenty Connect > Join (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
+![Settings > Other ways to sync](shots/009-settings-other-ways-to-sync.png)  
+Settings > Other ways to sync
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
+- Settings > Other ways to sync: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
+![Settings > Other ways to sync > Sync with another device, Off](shots/010-settings-other-ways-to-sync-sync-with-another-device-off.png)  
+Settings > Other ways to sync > Sync with another device, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
+![Settings > Other ways to sync > Sync with another device, Off > Pair a device](shots/011-settings-other-ways-to-sync-sync-with-another-device-off-pai.png)  
+Settings > Other ways to sync > Sync with another device, Off > Pair a device
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
+- Settings > Other ways to sync > Sync with another device, Off > Pair a device: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
+![Settings > Other ways to sync > Sync through a folder, Off](shots/012-settings-other-ways-to-sync-sync-through-a-folder-off.png)  
+Settings > Other ways to sync > Sync through a folder, Off
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
+- Settings > Other ways to sync > Sync through a folder, Off > Choose folder, None: opened another app (com.google.android.documentsui)
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
+- Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
+![Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)](shots/013-settings-other-ways-to-sync-sync-through-a-folder-off-lock-t.png)  
+Settings > Other ways to sync > Sync through a folder, Off > Lock the sync files, With the backup password (changed)
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
+![Settings > Your data](shots/014-settings-your-data.png)  
+Settings > Your data
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
+- Settings > Your data: opened a new screen
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
+![Settings > Your data > Choose what to export](shots/015-settings-your-data-choose-what-to-export.png)  
+Settings > Your data > Choose what to export
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
+- Settings > Your data > Choose what to export: opened a new screen
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets
+- Settings > Your data > Choose what to export > Plenty Wallet backup: **nothing happened**
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets: opened a new screen
+- Settings > Your data > Choose what to export > Catima: changed something on the page
+
+![Settings > Your data > Choose what to export > Catima (changed)](shots/016-settings-your-data-choose-what-to-export-catima-changed.png)  
+Settings > Your data > Choose what to export > Catima (changed)
+
+- Settings > Your data > Choose what to export > Apple Wallet passes: changed something on the page
+
+![Settings > Your data > Choose what to export > Apple Wallet passes (changed)](shots/017-settings-your-data-choose-what-to-export-apple-wallet-passes.png)  
+Settings > Your data > Choose what to export > Apple Wallet passes (changed)
+
+- Settings > Your data > Choose what to export > Spreadsheet: changed something on the page
+
+![Settings > Your data > Choose what to export > Spreadsheet (changed)](shots/018-settings-your-data-choose-what-to-export-spreadsheet-changed.png)  
+Settings > Your data > Choose what to export > Spreadsheet (changed)
+
+- Settings > Your data > Choose what to export > Select all: changed something on the page
+
+![Settings > Your data > Choose what to export > Select all (changed)](shots/019-settings-your-data-choose-what-to-export-select-all-changed.png)  
+Settings > Your data > Choose what to export > Select all (changed)
+
+- Settings > Your data > Choose what to export > Select none: changed something on the page
+
+![Settings > Your data > Choose what to export > Select none (changed)](shots/020-settings-your-data-choose-what-to-export-select-none-changed.png)  
+Settings > Your data > Choose what to export > Select none (changed)
+
+- Settings > Your data > Choose what to export > Tick something to export: changed something on the page
+
+![Settings > Your data > Choose what to export > Tick something to export (changed)](shots/021-settings-your-data-choose-what-to-export-tick-something-to-e.png)  
+Settings > Your data > Choose what to export > Tick something to export (changed)
+
+- Settings > Your data > Choose what to import: opened another app (com.google.android.documentsui)
+
+![Settings > Your data > Transfer between devices](shots/022-settings-your-data-transfer-between-devices.png)  
+Settings > Your data > Transfer between devices
+
+- Settings > Your data > Transfer between devices: opened a new screen
+
+- Settings > Your data > Transfer between devices > Save to a folder: changed something on the page
+
+![Settings > Your data > Transfer between devices > Save to a folder (changed)](shots/023-settings-your-data-transfer-between-devices-save-to-a-folder.png)  
+Settings > Your data > Transfer between devices > Save to a folder (changed)
+
+![Settings > Your data > Other apps and files](shots/024-settings-your-data-other-apps-and-files.png)  
+Settings > Your data > Other apps and files
+
+- Settings > Your data > Other apps and files: opened a new screen
+
+- Settings > Your data > Other apps and files > Plenty Wallet backup, In and out: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Other apps and files > Catima, In and out: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Other apps and files > FossWallet, In and out: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Other apps and files > PassAndroid, In only: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Other apps and files > Apple Wallet passes, In and out: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Other apps and files > Spreadsheet, In and out: opened another app (com.google.android.documentsui)
+
+- Settings > Your data > Other apps and files > PDF or picture, In only: changed something on the page
+
+![Settings > Your data > Other apps and files > PDF or picture, In only (changed)](shots/025-settings-your-data-other-apps-and-files-pdf-or-picture-in-on.png)  
+Settings > Your data > Other apps and files > PDF or picture, In only (changed)
+
+- Settings > Your data > What's stored: changed something on the page
+
+![Settings > Your data > What's stored (changed)](shots/026-settings-your-data-what-s-stored-changed.png)  
+Settings > Your data > What's stored (changed)
+
+![Settings > Backups](shots/027-settings-backups.png)  
+Settings > Backups
+
+- Settings > Backups: opened a new screen
+
+- Settings > Backups > Backup folder, Not chosen: opened another app (com.google.android.documentsui)
+
+- Settings > Backups > How often, Off: changed something on the page
+
+![Settings > Backups > How often, Off (changed)](shots/028-settings-backups-how-often-off-changed.png)  
+Settings > Backups > How often, Off (changed)
+
+![Settings > Backups > Keep, The newest 7](shots/029-settings-backups-keep-the-newest-7.png)  
+Settings > Backups > Keep, The newest 7
+
+- Settings > Backups > Keep, The newest 7: opened a new screen
+
+![Settings > Backups > Keep, The newest 7 > The newest 2](shots/030-settings-backups-keep-the-newest-7-the-newest-2.png)  
+Settings > Backups > Keep, The newest 7 > The newest 2
+
+- Settings > Backups > Keep, The newest 7 > The newest 2: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:gTMaV1dKigfBd8psVPHxrLoxoqVMB9lJgXo4SNjJWN2XwN_IOg", "dev_VtuUM0Mc.", "removed", null], ["s1:3o42DdoaYcTyB__VtQxDumedaayqZ__p5UQo-J60g6uzLsqR_Wo", "dev_GsnfRANB.", "on", null], ["s1:t2GtCHLiBCJHxHsNtvSSk4rYlxSnmUEvyQiZ1LUv9nN7YXN-R9oHRBK2c1eBxgl5UlRYh2hq", "dev_tLYFZ5aF.", "on", null]], "records": {"wallet": {"dev_GsnfRANB.": 1, "dev_tLYFZ5aF.": 1}}}
-
-- screenshots allowed in org.plentysoftware.wallet.debug before its first start (run-as)
-
-- uninstalled and installed again: {"devices": [["s1:gTMaV1dKigfBd8psVPHxrLoxoqVMB9lJgXo4SNjJWN2XwN_IOg", "dev_VtuUM0Mc.", "removed", null], ["s1:3o42DdoaYcTyB__VtQxDumedaayqZ__p5UQo-J60g6uzLsqR_Wo", "dev_GsnfRANB.", "on", null], ["s1:t2GtCHLiBCJHxHsNtvSSk4rYlxSnmUEvyQiZ1LUv9nN7YXN-R9oHRBK2c1eBxgl5UlRYh2hq", "dev_tLYFZ5aF.", "on", null]], "records": {"wallet": {"dev_GsnfRANB.": 1, "dev_tLYFZ5aF.": 1}}}
-
-![reinstalled: main screen](shots/029-reinstalled-main-screen.png)  
-reinstalled: main screen
-
-![Plenty Connect page](shots/030-plenty-connect-page.png)  
-Plenty Connect page
-
-![Plenty Connect page: no Disconnect this app](shots/031-plenty-connect-page-no-disconnect-this-app.png)  
-Plenty Connect page: no Disconnect this app
+- first install, after the Plenty Connect app: {"devices": [["s1:vj85Sa48z-rwdj78Mgc38nGWEFk7n5XmPa5y-vUjD84a5JVFgA", "dev_YKWfpBNS.", "removed", null], ["s1:Eo1vpW1xdBEuV9oveuTcgeydblVucvXAzyJiONuwLhg3u3VZDYY", "dev_qAgNCJSD.", "on", null]], "records": {"wallet": {"dev_YKWfpBNS.": 1, "dev_qAgNCJSD.": 1}}}
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -172,5 +206,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-BFRjnj
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-awErGf
 ```
