@@ -2,7 +2,6 @@
 
 ## Problems
 
-- Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
 - Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
 - Leave and join again: the app wasn't joined to Plenty Connect after the reinstall (its Plenty Connect page offers to join)
 - screenshots allowed in org.plentysoftware.wallet before its first start (su)
@@ -85,75 +84,33 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: changed something on the page
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes
 
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
-
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
-Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets
-
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets: opened a new screen
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: opened a new screen
 
 
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:p0zVkJkFQQDLNvZlP8axKATRWC2b1Gm2QdZq3D_-vJC5rM_IXw", "dev_LzC0dRQ7.", "removed", null], ["s1:9zcf6dvDbbA60Ir16YLKJq8ghgMWJRZLS1mhSLEjwuv7eM2osis", "dev_M1H_x-UO.", "on", null], ["s1:P7Ct6CGjAIGw1N-RAnl0k5vNZLPjvmDcQD8phcVvsIjRkrEVN70d21hkRHIuxSU7_2hbbkQ5", "dev_p2Z_P2ow.", "on", null]], "records": {"wallet": {"dev_M1H_x-UO.": 1, "dev_p2Z_P2ow.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:-d_lI9B6aT-Pk20BAuyUrSiubGan207hqMzHWCDNpXn51ORWMw", "dev_xihoYfIC.", "removed", null], ["s1:Ah52dcv5c0ZcgjHiovnhZQkctJYyoa0sLzVAFVuba7cr511ZBbU", "dev_qJDUILPT.", "on", null], ["s1:tCVALcQHcNfxoHegoVnmSJAFa2Nz4DkXTPoaoEGTjq696uPzuyJEx7sIm20Qx1cHUke8Ipe6", "dev_YF4jv70Z.", "on", null]], "records": {"wallet": {"dev_YF4jv70Z.": 1, "dev_qJDUILPT.": 1}}}
 
 - screenshots allowed in org.plentysoftware.wallet before its first start (su)
 
-- uninstalled and installed again: {"devices": [["s1:p0zVkJkFQQDLNvZlP8axKATRWC2b1Gm2QdZq3D_-vJC5rM_IXw", "dev_LzC0dRQ7.", "removed", null], ["s1:9zcf6dvDbbA60Ir16YLKJq8ghgMWJRZLS1mhSLEjwuv7eM2osis", "dev_M1H_x-UO.", "on", null], ["s1:P7Ct6CGjAIGw1N-RAnl0k5vNZLPjvmDcQD8phcVvsIjRkrEVN70d21hkRHIuxSU7_2hbbkQ5", "dev_p2Z_P2ow.", "on", null]], "records": {"wallet": {"dev_M1H_x-UO.": 1, "dev_p2Z_P2ow.": 1}}}
+- uninstalled and installed again: {"devices": [["s1:-d_lI9B6aT-Pk20BAuyUrSiubGan207hqMzHWCDNpXn51ORWMw", "dev_xihoYfIC.", "removed", null], ["s1:Ah52dcv5c0ZcgjHiovnhZQkctJYyoa0sLzVAFVuba7cr511ZBbU", "dev_qJDUILPT.", "on", null], ["s1:tCVALcQHcNfxoHegoVnmSJAFa2Nz4DkXTPoaoEGTjq696uPzuyJEx7sIm20Qx1cHUke8Ipe6", "dev_YF4jv70Z.", "on", null]], "records": {"wallet": {"dev_YF4jv70Z.": 1, "dev_qJDUILPT.": 1}}}
 
-![reinstalled: main screen](shots/029-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/021-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/030-plenty-connect-page.png)  
+![Plenty Connect page](shots/022-plenty-connect-page.png)  
 Plenty Connect page
 
-![Plenty Connect page: no Disconnect this app](shots/031-plenty-connect-page-no-disconnect-this-app.png)  
+![Plenty Connect page: no Disconnect this app](shots/023-plenty-connect-page-no-disconnect-this-app.png)  
 Plenty Connect page: no Disconnect this app
 # The test household
 
@@ -172,5 +129,5 @@ Plenty Connect page: no Disconnect this app
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.34.0 on port 8787, data in /tmp/household-cZuSEg
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-7HuPF5
 ```

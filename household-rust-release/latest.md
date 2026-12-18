@@ -1,15 +1,24 @@
 # household-rust-release: success
 
-- commit: 5fade9d99bc57599c740e2060c53495454e4c9d4
+- commit: a234729c99723a8a02a292743ad95f868aa18e53
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/50248886287
-- time: 2026-12-18T08:06:54Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/50394641636
+- time: 2026-12-18T22:11:43Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/MyContextWrapper.kt:44:16 'field locale: Locale!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:333:38 'fun getDrawable(p0: Int): Drawable!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:143:28 'static field PROTOCOL_MSN: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:144:28 'static field PROTOCOL_ICQ: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:145:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
@@ -78,13 +87,13 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connec
 > Task :app:mergeFossReleaseJavaResource
 > Task :app:expandFossReleaseArtProfileWildcards
 > Task :app:minifyFossReleaseWithR8
-> Task :app:compileFossReleaseArtProfile
 > Task :app:convertShrunkResourcesToBinaryFossRelease
+> Task :app:compileFossReleaseArtProfile
 > Task :app:optimizeFossReleaseResources
 > Task :app:packageFossRelease
 > Task :app:createFossReleaseApkListingFileRedirect
 > Task :app:assembleFossRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797580257130.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797631032941.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -94,7 +103,7 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 4m 3s
+BUILD SUCCESSFUL in 4m 15s
 69 actionable tasks: 69 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
 - screenshots allowed in org.plentysoftware.wallet before its first start (su)
@@ -112,22 +121,13 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 - Settings > Plenty Connect: opened a new screen
 - Settings > Plenty Connect > Sync now: changed something on the page
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: **nothing happened**
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
-- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets: opened a new screen
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes: changed something on the page
+- Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: opened a new screen
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:p0zVkJkFQQDLNvZlP8axKATRWC2b1Gm2QdZq3D_-vJC5rM_IXw", "dev_LzC0dRQ7.", "removed", null], ["s1:9zcf6dvDbbA60Ir16YLKJq8ghgMWJRZLS1mhSLEjwuv7eM2osis", "dev_M1H_x-UO.", "on", null], ["s1:P7Ct6CGjAIGw1N-RAnl0k5vNZLPjvmDcQD8phcVvsIjRkrEVN70d21hkRHIuxSU7_2hbbkQ5", "dev_p2Z_P2ow.", "on", null]], "records": {"wallet": {"dev_M1H_x-UO.": 1, "dev_p2Z_P2ow.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:-d_lI9B6aT-Pk20BAuyUrSiubGan207hqMzHWCDNpXn51ORWMw", "dev_xihoYfIC.", "removed", null], ["s1:Ah52dcv5c0ZcgjHiovnhZQkctJYyoa0sLzVAFVuba7cr511ZBbU", "dev_qJDUILPT.", "on", null], ["s1:tCVALcQHcNfxoHegoVnmSJAFa2Nz4DkXTPoaoEGTjq696uPzuyJEx7sIm20Qx1cHUke8Ipe6", "dev_YF4jv70Z.", "on", null]], "records": {"wallet": {"dev_YF4jv70Z.": 1, "dev_qJDUILPT.": 1}}}
 - screenshots allowed in org.plentysoftware.wallet before its first start (su)
-- uninstalled and installed again: {"devices": [["s1:p0zVkJkFQQDLNvZlP8axKATRWC2b1Gm2QdZq3D_-vJC5rM_IXw", "dev_LzC0dRQ7.", "removed", null], ["s1:9zcf6dvDbbA60Ir16YLKJq8ghgMWJRZLS1mhSLEjwuv7eM2osis", "dev_M1H_x-UO.", "on", null], ["s1:P7Ct6CGjAIGw1N-RAnl0k5vNZLPjvmDcQD8phcVvsIjRkrEVN70d21hkRHIuxSU7_2hbbkQ5", "dev_p2Z_P2ow.", "on", null]], "records": {"wallet": {"dev_M1H_x-UO.": 1, "dev_p2Z_P2ow.": 1}}}
-3 problems
+- uninstalled and installed again: {"devices": [["s1:-d_lI9B6aT-Pk20BAuyUrSiubGan207hqMzHWCDNpXn51ORWMw", "dev_xihoYfIC.", "removed", null], ["s1:Ah52dcv5c0ZcgjHiovnhZQkctJYyoa0sLzVAFVuba7cr511ZBbU", "dev_qJDUILPT.", "on", null], ["s1:tCVALcQHcNfxoHegoVnmSJAFa2Nz4DkXTPoaoEGTjq696uPzuyJEx7sIm20Qx1cHUke8Ipe6", "dev_YF4jv70Z.", "on", null]], "records": {"wallet": {"dev_YF4jv70Z.": 1, "dev_qJDUILPT.": 1}}}
+2 problems
 ```
