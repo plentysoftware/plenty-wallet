@@ -10,37 +10,43 @@ The app's language: en-AU.
 
 ## sideways
 
-- `001.png` sideways: main screen
-- `002.png` sideways: Settings
-- `003.png` sideways: Settings › Plenty Connect
+- `001.png` sideways: Join Plenty Connect
+- `002.png` sideways: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` sideways: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` sideways: main screen
+- `005.png` sideways: Settings
+- `006.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `004.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `005.png` sideways: Settings › Other ways to sync
+- `007.png` sideways: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `008.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `006.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `009.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `010.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `008.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `011.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
   - Lock the sync files, With the backup password: did nothing on screen
-- `009.png` sideways: Settings › Your data
+- `012.png` sideways: Settings › Your data
   - Your data: opened Your data
   - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `010.png` sideways: Settings › Your data › Transfer between devices
+- `013.png` sideways: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `011.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `012.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-- `013.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `014.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `015.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `016.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: did nothing on screen
-- `014.png` sideways: Settings › Your data › Other apps and files
+- `017.png` sideways: Settings › Your data › Other apps and files
   - Other apps and files: opened Other apps and files
   - Plenty Wallet backup, In and out: opened another app or Android's own screen
   - Catima, In and out: opened another app or Android's own screen
@@ -48,62 +54,57 @@ The app's language: en-AU.
   - PassAndroid, In only: opened another app or Android's own screen
   - Apple Wallet passes, In and out: opened another app or Android's own screen
   - Spreadsheet, In and out: opened another app or Android's own screen
-- `015.png` sideways: Settings › Your data › Other apps and files › PDF or picture, In only (over the page)
+- `018.png` sideways: Settings › Your data › Other apps and files › PDF or picture, In only (over the page)
   - PDF or picture, In only: changed the page
   - From a photo or screenshot: opened another app or Android's own screen
-- `016.png` sideways: Settings › Your data › What's stored (over the page)
+- `019.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `017.png` sideways: Settings › Backups
+- `020.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `018.png` sideways: Settings › Backups › How often, Off (over the page)
+- `021.png` sideways: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `019.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+- `022.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
   - Keep, The newest 7: opened a dialog
-- `020.png` sideways: Settings › Backups › Password for backups (switched)
+- `023.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `021.png` sideways: Settings › Backups › Cancel (over the page)
+- `024.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `022.png` sideways: Settings › Backups › Back up now, Never (over the page)
+- `025.png` sideways: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
   - Recycle bin: did nothing on screen
-- `023.png` sideways: Settings › Showing a card
+- `026.png` sideways: Settings › Showing a card
   - Showing a card: opened Showing a card
-- `024.png` sideways: Settings › Showing a card › Full brightness (switched)
+- `027.png` sideways: Settings › Showing a card › Full brightness (switched)
   - Full brightness: switched on, then back
-- `025.png` sideways: Settings › Showing a card › Keep the screen on (switched)
+- `028.png` sideways: Settings › Showing a card › Keep the screen on (switched)
   - Keep the screen on: switched (no change shown), then back
-- `026.png` sideways: Settings › Showing a card › Look, Stacked like a wallet (over the page)
+- `029.png` sideways: Settings › Showing a card › Look, Stacked like a wallet (over the page)
   - Look, Stacked like a wallet: opened a dialog
   - Order, Most used first: did nothing on screen
-- `027.png` sideways: Settings › Groups
+- `030.png` sideways: Settings › Groups
   - Groups: opened Groups
-- `028.png` sideways: Settings › Groups › Shopping, 2 cards (over the page)
+- `031.png` sideways: Settings › Groups › Shopping, 2 cards (over the page)
   - Shopping, 2 cards: changed the page
-- `029.png` sideways: Settings › Groups › Rename (over the page)
+- `032.png` sideways: Settings › Groups › Rename (over the page)
   - Rename: opened a dialog
-- `030.png` sideways: Settings › Groups › Tickets, 1 card (over the page)
+- `033.png` sideways: Settings › Groups › Tickets, 1 card (over the page)
   - Tickets, 1 card: changed the page
-- `031.png` sideways: Settings › Groups › ID, 0 cards (over the page)
+- `034.png` sideways: Settings › Groups › ID, 0 cards (over the page)
   - ID, 0 cards: changed the page
-- `032.png` sideways: Settings › Groups › Fuel, 0 cards (over the page)
+- `035.png` sideways: Settings › Groups › Fuel, 0 cards (over the page)
   - Fuel, 0 cards: changed the page
-  - New group: did nothing on screen
-- `033.png` sideways: Settings › Pass updates
-  - Pass updates: opened Pass updates
-- `034.png` sideways: Settings › Pass updates › Pass updates, Any connection (over the page)
-  - Pass updates, Any connection: opened a dialog
-- `035.png` sideways: Settings › Pass updates › Check now (over the page)
-  - Check now: changed the page
-- `036.png` sideways: Settings › Notifications
+- `036.png` sideways: Settings › Groups › New group (over the page)
+  - New group: opened a dialog
+  - Pass updates: did nothing on screen
+- `037.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `037.png` sideways: Settings › Notifications › On the day of a pass (switched)
+- `038.png` sideways: Settings › Notifications › On the day of a pass (switched)
   - On the day of a pass: switched on, then back
   - Before a flight, 3 hours before: did nothing on screen
-- `038.png` sideways: Settings › Notifications › Before anything else, 2 hours before (over the page)
+- `039.png` sideways: Settings › Notifications › Before anything else, 2 hours before (over the page)
   - Before anything else, 2 hours before: opened a dialog
-- `039.png` sideways: Settings › Notifications › Before a card runs out, Two weeks before (over the page)
-  - Before a card runs out, Two weeks before: opened a dialog
+  - Before a card runs out, Two weeks before: did nothing on screen
 - `040.png` sideways: Settings › Notifications › Gift card balance (switched)
   - Gift card balance: switched on, then back
   - Notification settings: opened another app or Android's own screen
@@ -163,11 +164,11 @@ The app's language: en-AU.
   - Energy, Region default: Kilojoules (kJ): opened a dialog
 - `065.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
   - Date format, Region default: 18/12/2026: opened a dialog
-- `066.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
-  - Time format, Region default: 12-hour: opened a dialog
-- `067.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - Time format, Region default: 12-hour: did nothing on screen
+- `066.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-  - Format: did nothing on screen
+- `067.png` sideways: Settings › Format
+  - Format: opened Format
 - `068.png` sideways: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
 - `069.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
@@ -186,15 +187,24 @@ The app's language: en-AU.
   - Keep ID cards on this phone only: switched on, then back
 - `076.png` sideways: Settings › Privacy and security › Cancel (over the page)
   - Cancel: changed the page
-  - Help: did nothing on screen
-- `077.png` sideways: Settings › About
+- `077.png` sideways: Settings › Help
+  - Help: opened Help
+  - How do I add a card?: did nothing on screen
+  - How are ID cards kept safe?: did nothing on screen
+  - The shop's scanner won't read my card: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `078.png` sideways: Settings › About
   - About: opened About
-- `078.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+- `079.png` sideways: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `079.png` sideways: Settings › About › Core version, 0.31.2 (over the page)
-  - Core version, 0.31.2: changed the page
+- `080.png` sideways: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
   - Privacy: opened another app or Android's own screen
-  - Plenty Software: opened another app or Android's own screen
+  - Plenty Software: did nothing on screen
