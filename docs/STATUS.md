@@ -2,7 +2,7 @@
 
 ## Version
 
-Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at ba01e3c`), VERSION_CODE 16 (APKs 161, 162, 163), on Plenty Core 0.15.0 (bc4b5da, Wallet's pieces). Before it: 0.20.4 (beta), Kotlin.
+Next: **0.22.0** on branch `rust` (below). Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at ba01e3c`), VERSION_CODE 16 (APKs 161, 162, 163), on Plenty Core 0.15.0 (bc4b5da, Wallet's pieces). Before it: 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -32,6 +32,38 @@ Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at ba01e3c
 - The takeover from 0.20.4 on the phone (no 0.20.4 install to update; the real Wallet isn't touched); the engine's takeover tests pass.
 - Once, after updating the debug build over one that had stopped answering, the app waited at its start; not seen again on a fresh install with the same cards (start-up steps now go to the log).
 - Help, Send feedback, Plenty Software, Source code (they open the browser or email).
+
+## 0.22.0 (the alignment round, 18 Dec): on branch `rust`, not released
+
+- **0.22.0 ready:** 5fade9d on `rust`: Build 50244629705 (green on its second try: the first stopped in Gradle's packaging with no error of ours), Screens 50244629679 (all six screens, 111 pictures on the phone walk, no problems; the walk now reaches Settings' end with made-up cards), Household 50248886287 (debug and release, green). Plenty Core at `main` 43bf3ad (0.32.0 content), VERSION_CODE 17. Not released and not on `main`: the main session releases.
+- **Plenty Core 0.32.0's list:** `Tapped::Move` (Transfer's six and What's stored, through Wallet's own answers, which were already there) and `Tapped::Open`; `sync_restoring`: Wallet keeps its own round (`kept::sync`), which already ran `client.restore` with its `Restorer` before every round, and its `AppInfo` already sent `group` and `install`; `tools/slint.sh` in Build, Release, Screens and `tools/build-rust.sh`; `GPL-3.0-only`; photos only through `files::Pick::Image` (Add a picture, a card's photos, Other apps and files' picture). From older Cores: `PlentyActivity` (a file shared in, a reminder, the widget, the app-settings button or a join link while open), FirstOpen's `whole-icon`, the privacy round (below), `settings::App.export` (a password, no Plenty Connect details).
+- **Privacy round:** Clear the clipboard (Copy the number), offline mode, a proxy for pass updates, What this app sent (`files/privacy-sent.json`), Is this app genuine? in About, ID cards kept out of recordings and shared screens (`shield::sensitive`), the private keyboard while New card or Edit card is open. Not Share privately or plain names (photos are drawn again smaller when added; a shared barcode is drawn fresh) and not Lock exports (Wallet's exports have their own password).
+- **Phone click-through (18 Dec) fixed:** Back after Save on New card left the app (the window now takes Back's focus back on every screen change); New card said "No barcode" before a number (now "From the number you type"); the colours moved below the fields; a card's top bar names its kind, so the name isn't said twice; the full-brightness line is a button (Turn down / Turn up); Add to your wallet's lines shortened and the empty wallet names every way in. Join Plenty Connect's camera-only route and missing paste wait for Core 0.33.0's join (the brief: leave joining).
+- **Alignment findings (part 1 §0 and §5) fixed:** rows that did nothing (Permissions, Help, Plenty Software, Other apps and files: each row now brings its file in, a picture through the photo picker), wrapped rows, the gesture bar, Privacy last in About and Going online's words (Core 0.32.0), the privacy round, `PlentyActivity`, Screens with made-up cards before the first start (`tools/screens_seed.sh`) and a whole walk's time, Household's black pictures (plenty-apps' shared check now allows screenshots first), Take a photo, Pass updates' On Wi-Fi (an unmetered network, `media::unmetered`).
+
+## Feature parity (0.22.0)
+
+Against 0.20.4 (Kotlin, `main` before the rewrite), the design handover, REWRITE.md and the Standard.
+
+- [x] The wallet: stacked or a list, chips (All, groups, Archived), Coming up with logos, search, three orders, starred first, selecting (Star, Archive, Delete with Undo, Move to a group)
+- [x] A card: face, barcode at full brightness with the screen kept on (now with a tap to turn it down), photos front and back and full screen, facts, notes, a pass's back fields, cancelled passes, ID cards locked with Unlock
+- [x] A card's ⋮: Edit, Star, Move to a group, Share, Copy the number (new), Add to home screen, Add to calendar, Archive, Delete / Remove from my wallet
+- [x] Gift cards: the amount on adding, Update balance both ways, balance history
+- [x] Adding: scan, a photo or screenshot (Which barcode?), type the number, a gift card, an ID card, .pkpass and .pkpasses, PDF tickets, another wallet app, files shared in
+- [x] Words shared in start New card with that number (0.20.4's ReceiveActivity; back in 0.22.0)
+- [x] New card / Edit card: name, number with Scan beside it (back in 0.22.0), barcode with "· guessed", shown words, Kind: Card, Pass or ticket, ID card (0.20.4's chips; back in 0.22.0), colours and the wheel, group, balance and unit, dates, photos (Take a photo, new in 0.22.0; Choose a picture), notes, Where it's kept and Who sees it, Delete, Throw away your changes?
+- [x] Share: Send to a phone nearby, the .pkpass, the barcode picture (with a white border again in 0.22.0), as words; never an ID card
+- [x] Import and export: Plenty Wallet backup, Catima (with a password or not), FossWallet, PassAndroid, Apple passes, a spreadsheet, PDF and pictures; Choose what to export
+- [x] Settings: Showing a card, Groups, Pass updates (Check now), Notifications, Permissions, Make it yours with the widget, Privacy and security (App lock, Hide from screenshots, Lock ID cards, ID cards on this phone only, the privacy round), Your data, Backups, Recycle bin, Help, About
+- [x] Reminders: a pass on the day with Show pass, expiry, a gift card low or running out; a notice when a pass updates itself in the background (back in 0.22.0)
+- [x] Pass updates: any connection, On Wi-Fi (really unmetered from 0.22.0) or off
+- [x] Widget (today's pass first), icon shortcuts with Add a card, the Quick Settings tile, Add to home screen
+- [x] Plenty Connect, Who sees it, the server's reasons, Add to calendar on the server; sync with another device; sync through a folder; backups to a folder
+- [ ] Add the Quick Settings tile asks Android (0.20.4's `requestAddTileService`): Plenty Core has no tile request yet (a Core item; Wallet says how to add it by hand)
+- [ ] Choose what to export › Your Plenty Connect details: waits for Core 0.33.0's Join Plenty Connect (the brief: joining is left until then)
+- [ ] The barcode picture's number printed under it: Rust has no text drawing in Plenty Core yet (a Core item); the picture has the barcode and a white border
+- [ ] Sideways and tablets with the card beside the list (handover §5.1): not in 0.20.4 either; it needs a design of its own for Declan (the Screens check pictures sideways from 0.22.0)
+- Dropped on purpose by the handover: holding a card opens selecting (0.20.4 opened its ⋮), and the empty wallet's Bring in (on first open).
 
 ## Decisions made for Declan
 
