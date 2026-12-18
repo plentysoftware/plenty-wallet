@@ -1,17 +1,15 @@
 # household-rust: success
 
-- commit: a83310f92884f235c5d1e1aa7f1bbcbd4b2ec145
+- commit: 5fade9d99bc57599c740e2060c53495454e4c9d4
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/49892390580
-- time: 2026-12-16T20:34:12Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/50248886287
+- time: 2026-12-18T08:05:53Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/SimpleContactsHelper.kt:385:22 'fun into(p0: Int, p1: Int): FutureTarget<Bitmap!>!' is deprecated. Deprecated in Java.
-w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:141:28 'static field PROTOCOL_AIM: Int' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:25 'class Im : Any, ContactsContract.CommonDataKinds.CommonColumns, ContactsContract.DataColumnsWithJoins' is deprecated. Deprecated in Java.
 w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/plenty-apps/commons/src/main/kotlin/org/fossify/commons/helpers/VcfExporter.kt:142:28 'static field PROTOCOL_YAHOO: Int' is deprecated. Deprecated in Java.
@@ -86,7 +84,7 @@ w: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connec
 > Task :app:packageFossDebug
 > Task :app:createFossDebugApkListingFileRedirect
 > Task :app:assembleFossDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797451881296.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1797580380071.json
 
 [Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/android/build/reports/problems/problems-report.html
 
@@ -96,13 +94,15 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 1m 45s
+BUILD SUCCESSFUL in 1m 43s
 62 actionable tasks: 62 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
+- screenshots allowed in org.plentysoftware.wallet.debug before its first start (run-as)
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Plenty Connect app first
 
+- screenshots allowed in org.plentysoftware.connect.debug before its first start (run-as)
 - the Plenty Connect app joined the test household
 
 ## light
@@ -126,8 +126,8 @@ Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 ## Scenarios (checked on the server)
 
-- first install, after the Plenty Connect app: {"devices": [["s1:YR7HvTzJjLpdACSnNYWqpdXyqz-b8rGIaUqgsT-DLfApM-UpAA", "dev_8TEIs-5u.", "removed", null], ["s1:NeVHIFs4TMlN07FLpIeCJQeXmySAj2PeA6vM_Vs0l08jywK0-Eg", "dev_Q2mTrlJs.", "on", null], ["s1:GnYsy_LWK9D3QKJbMt91k0q-qLL3-iMvBSmtkRdHNDd3eo53Iwr6rq0xLWEiDcnBGPESAJq8", "dev_gNnlPqCj.", "on", null]], "records": {"wallet": {"dev_Q2mTrlJs.": 1, "dev_gNnlPqCj.": 1}}}
-- uninstalled and installed again: {"devices": [["s1:YR7HvTzJjLpdACSnNYWqpdXyqz-b8rGIaUqgsT-DLfApM-UpAA", "dev_8TEIs-5u.", "removed", null], ["s1:NeVHIFs4TMlN07FLpIeCJQeXmySAj2PeA6vM_Vs0l08jywK0-Eg", "dev_Q2mTrlJs.", "on", null], ["s1:GnYsy_LWK9D3QKJbMt91k0q-qLL3-iMvBSmtkRdHNDd3eo53Iwr6rq0xLWEiDcnBGPESAJq8", "dev_gNnlPqCj.", "removed", "dev_5m3lRbKc79nO"], ["s1:GnYsy_LWK9D3QKJbMt91k0q-qLL3-iMvBSmtkRdHNDd3eo53Iwr6rq0xLWEiDcnBGPESAJq8", "dev_5m3lRbKc.", "on", null]], "records": {"wallet": {"dev_5m3lRbKc.": 1, "dev_Q2mTrlJs.": 1}}}
-- left and joined again: {"devices": [["s1:YR7HvTzJjLpdACSnNYWqpdXyqz-b8rGIaUqgsT-DLfApM-UpAA", "dev_8TEIs-5u.", "removed", null], ["s1:NeVHIFs4TMlN07FLpIeCJQeXmySAj2PeA6vM_Vs0l08jywK0-Eg", "dev_Q2mTrlJs.", "on", null], ["s1:GnYsy_LWK9D3QKJbMt91k0q-qLL3-iMvBSmtkRdHNDd3eo53Iwr6rq0xLWEiDcnBGPESAJq8", "dev_gNnlPqCj.", "removed", "dev_5m3lRbKc79nO"], ["s1:GnYsy_LWK9D3QKJbMt91k0q-qLL3-iMvBSmtkRdHNDd3eo53Iwr6rq0xLWEiDcnBGPESAJq8", "dev_5m3lRbKc.", "on", null], ["s1:GnYsy_LWK9D3QKJbMt91k0q-qLL3-iMvBSmtkRdHNDd3eo53Iwr6rq0xLWEiDcnBGPESAJq8", "dev_DLOcRiTl.", "on", null]], "records": {"wallet": {"dev_5m3lRbKc.": 1, "dev_Q2mTrlJs.": 1}}}
-37 problems
+- first install, after the Plenty Connect app: {"devices": [["s1:gTMaV1dKigfBd8psVPHxrLoxoqVMB9lJgXo4SNjJWN2XwN_IOg", "dev_VtuUM0Mc.", "removed", null], ["s1:3o42DdoaYcTyB__VtQxDumedaayqZ__p5UQo-J60g6uzLsqR_Wo", "dev_GsnfRANB.", "on", null], ["s1:t2GtCHLiBCJHxHsNtvSSk4rYlxSnmUEvyQiZ1LUv9nN7YXN-R9oHRBK2c1eBxgl5UlRYh2hq", "dev_tLYFZ5aF.", "on", null]], "records": {"wallet": {"dev_GsnfRANB.": 1, "dev_tLYFZ5aF.": 1}}}
+- screenshots allowed in org.plentysoftware.wallet.debug before its first start (run-as)
+- uninstalled and installed again: {"devices": [["s1:gTMaV1dKigfBd8psVPHxrLoxoqVMB9lJgXo4SNjJWN2XwN_IOg", "dev_VtuUM0Mc.", "removed", null], ["s1:3o42DdoaYcTyB__VtQxDumedaayqZ__p5UQo-J60g6uzLsqR_Wo", "dev_GsnfRANB.", "on", null], ["s1:t2GtCHLiBCJHxHsNtvSSk4rYlxSnmUEvyQiZ1LUv9nN7YXN-R9oHRBK2c1eBxgl5UlRYh2hq", "dev_tLYFZ5aF.", "on", null]], "records": {"wallet": {"dev_GsnfRANB.": 1, "dev_tLYFZ5aF.": 1}}}
+3 problems
 ```
