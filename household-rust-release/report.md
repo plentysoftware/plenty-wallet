@@ -2,48 +2,18 @@
 
 ## Problems
 
-- The screenshot for **light: first open 1** came out empty
-- The screenshot for **light: main screen** came out empty
-- The screenshot for **light: main screen: From your old phone (card), Card** came out empty
-- The screenshot for **light: main screen: From your old phone (card), Card > Star it (changed)** came out empty
-- The screenshot for **light: main screen: From your old phone (card), Card > Edit (changed)** came out empty
-- The screenshot for **light: main screen: From your old phone (card), Card > More (changed)** came out empty
-- The screenshot for **light: main screen: From your other phone (card), Card** came out empty
-- The screenshot for **light: main screen: From your other phone (card), Card > Star it (changed)** came out empty
-- The screenshot for **light: main screen: From your other phone (card), Card > Edit (changed)** came out empty
-- The screenshot for **light: main screen: From your other phone (card), Card > More (changed)** came out empty
-- The screenshot for **light: tab Add a card or pass** came out empty
-- The screenshot for **light: top bar Change the order** came out empty
-- The screenshot for **light: top bar Change the order: Most used first** came out empty
-- The screenshot for **light: top bar From your other phone (card), Card** came out empty
-- The screenshot for **light: settings** came out empty
-- The screenshot for **Settings > Plenty Connect** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync now (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes** came out empty
 - Nothing happened after tapping **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 15 minutes**
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)** came out empty
-- The screenshot for **Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets** came out empty
-- The screenshot for **reinstalled: first open 1** came out empty
-- The screenshot for **reinstalled: after Use Plenty Connect** came out empty
-- The screenshot for **reinstalled: first open 2** came out empty
-- The screenshot for **reinstalled: main screen** came out empty
-- The screenshot for **Plenty Connect page** came out empty
-- The screenshot for **left Plenty Connect** came out empty
-- The screenshot for **join screen** came out empty
-- Leave and join again: the app got a new device instead of its own back (its things aren't its own any more)
+- Reinstall: the new install didn't get a device of its own (it would write over the old install's things)
+- Leave and join again: the app wasn't joined to Plenty Connect after the reinstall (its Plenty Connect page offers to join)
+- screenshots allowed in org.plentysoftware.wallet before its first start (su)
+
 Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
 
 ## Plenty Connect app first
 
+
+- screenshots allowed in org.plentysoftware.connect before its first start (su)
 
 ![Plenty Connect app: joined](shots/001-plenty-connect-app-joined.png)  
 Plenty Connect app: joined
@@ -54,66 +24,63 @@ Plenty Connect app: joined
 ## light
 
 
-![light: first open 1](shots/002-light-first-open-1.png)  
-light: first open 1
-
-![light: main screen](shots/003-light-main-screen.png)  
+![light: main screen](shots/002-light-main-screen.png)  
 light: main screen
 
-![light: main screen: From your old phone (card), Card](shots/004-light-main-screen-from-your-old-phone-card-card.png)  
+![light: main screen: From your old phone (card), Card](shots/003-light-main-screen-from-your-old-phone-card-card.png)  
 light: main screen: From your old phone (card), Card
 
 - light: main screen: opened From your old phone (card), Card
 
-![light: main screen: From your old phone (card), Card > Star it (changed)](shots/005-light-main-screen-from-your-old-phone-card-card-star-it-chan.png)  
+![light: main screen: From your old phone (card), Card > Star it (changed)](shots/004-light-main-screen-from-your-old-phone-card-card-star-it-chan.png)  
 light: main screen: From your old phone (card), Card > Star it (changed)
 
-![light: main screen: From your old phone (card), Card > Edit (changed)](shots/006-light-main-screen-from-your-old-phone-card-card-edit-changed.png)  
+![light: main screen: From your old phone (card), Card > Edit (changed)](shots/005-light-main-screen-from-your-old-phone-card-card-edit-changed.png)  
 light: main screen: From your old phone (card), Card > Edit (changed)
 
-![light: main screen: From your old phone (card), Card > More (changed)](shots/007-light-main-screen-from-your-old-phone-card-card-more-changed.png)  
+![light: main screen: From your old phone (card), Card > More (changed)](shots/006-light-main-screen-from-your-old-phone-card-card-more-changed.png)  
 light: main screen: From your old phone (card), Card > More (changed)
 
-![light: main screen: From your other phone (card), Card](shots/008-light-main-screen-from-your-other-phone-card-card.png)  
+![light: main screen: From your other phone (card), Card](shots/007-light-main-screen-from-your-other-phone-card-card.png)  
 light: main screen: From your other phone (card), Card
 
 - light: main screen: opened From your other phone (card), Card
 
-![light: main screen: From your other phone (card), Card > Star it (changed)](shots/009-light-main-screen-from-your-other-phone-card-card-star-it-ch.png)  
+![light: main screen: From your other phone (card), Card > Star it (changed)](shots/008-light-main-screen-from-your-other-phone-card-card-star-it-ch.png)  
 light: main screen: From your other phone (card), Card > Star it (changed)
 
-![light: main screen: From your other phone (card), Card > Edit (changed)](shots/010-light-main-screen-from-your-other-phone-card-card-edit-chang.png)  
+![light: main screen: From your other phone (card), Card > Edit (changed)](shots/009-light-main-screen-from-your-other-phone-card-card-edit-chang.png)  
 light: main screen: From your other phone (card), Card > Edit (changed)
 
-![light: main screen: From your other phone (card), Card > More (changed)](shots/011-light-main-screen-from-your-other-phone-card-card-more-chang.png)  
+![light: main screen: From your other phone (card), Card > More (changed)](shots/010-light-main-screen-from-your-other-phone-card-card-more-chang.png)  
 light: main screen: From your other phone (card), Card > More (changed)
 
-![light: tab Add a card or pass](shots/012-light-tab-add-a-card-or-pass.png)  
+![light: tab Add a card or pass](shots/011-light-tab-add-a-card-or-pass.png)  
 light: tab Add a card or pass
 
-![light: top bar Change the order](shots/013-light-top-bar-change-the-order.png)  
+![light: top bar Change the order](shots/012-light-top-bar-change-the-order.png)  
 light: top bar Change the order
 
-![light: top bar Change the order: Most used first](shots/014-light-top-bar-change-the-order-most-used-first.png)  
+![light: top bar Change the order: Most used first](shots/013-light-top-bar-change-the-order-most-used-first.png)  
 light: top bar Change the order: Most used first
 
-![light: top bar From your other phone (card), Card](shots/015-light-top-bar-from-your-other-phone-card-card.png)  
+![light: top bar From your other phone (card), Card](shots/014-light-top-bar-from-your-other-phone-card-card.png)  
 light: top bar From your other phone (card), Card
 
-![light: settings](shots/016-light-settings.png)  
+![light: settings](shots/015-light-settings.png)  
 light: settings
 
-![Settings > Plenty Connect](shots/017-settings-plenty-connect.png)  
+![Settings > Plenty Connect](shots/016-settings-plenty-connect.png)  
 Settings > Plenty Connect
 
 - Settings > Plenty Connect: opened a new screen
 
 - Settings > Plenty Connect > Sync now: changed something on the page
 
-![Settings > Plenty Connect > Sync now (changed)](shots/018-settings-plenty-connect-sync-now-changed.png)  
+![Settings > Plenty Connect > Sync now (changed)](shots/017-settings-plenty-connect-sync-now-changed.png)  
 Settings > Plenty Connect > Sync now (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes](shots/018-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes: opened a new screen
@@ -122,50 +89,50 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)](shots/019-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 30 minutes (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)](shots/020-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every hour (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)](shots/021-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 6 hours (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)](shots/022-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Sync now, Synced (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)](shots/023-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Every 12 hours (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)](shots/024-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Once a day (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)](shots/025-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Encrypted link, On (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)](shots/026-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cancel (changed)
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use: changed something on the page
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)](shots/027-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Use (changed)
 
-![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets](shots/029-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
+![Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets](shots/028-settings-plenty-connect-sync-in-the-background-every-15-minu.png)  
 Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets
 
 - Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, passes and tickets: opened a new screen
@@ -174,32 +141,20 @@ Settings > Plenty Connect > Sync in the background, Every 15 minutes > Cards, pa
 ## Scenarios (checked on the server)
 
 
-- first install, after the Plenty Connect app: {"devices": [["s1:uW3mvPvsZSM1rRrpLAIxydQpgVF8wLuOZLC4QmrAWMhhyzzJrQ", "dev_P7gcZ3kq.", "removed", null], ["s1:Fnw1zn2ME-Ynn7X9Fht4quZl85_ovBEmxoOxJckUJGpozXQ46Vw", "dev_Z7zRzjdv.", "on", null], ["s1:N8vEYJcU8qNbVkcsmWqsFyq9eKFWql4_WRTeKVoFTofIQzZyCbEx2H7QmN0-814GKv76ofLf", "dev_Rzkv8LCs.", "on", null]], "records": {"wallet": {"dev_Rzkv8LCs.": 1, "dev_Z7zRzjdv.": 1}}}
+- first install, after the Plenty Connect app: {"devices": [["s1:p0zVkJkFQQDLNvZlP8axKATRWC2b1Gm2QdZq3D_-vJC5rM_IXw", "dev_LzC0dRQ7.", "removed", null], ["s1:9zcf6dvDbbA60Ir16YLKJq8ghgMWJRZLS1mhSLEjwuv7eM2osis", "dev_M1H_x-UO.", "on", null], ["s1:P7Ct6CGjAIGw1N-RAnl0k5vNZLPjvmDcQD8phcVvsIjRkrEVN70d21hkRHIuxSU7_2hbbkQ5", "dev_p2Z_P2ow.", "on", null]], "records": {"wallet": {"dev_M1H_x-UO.": 1, "dev_p2Z_P2ow.": 1}}}
 
-![reinstalled: first open 1](shots/030-reinstalled-first-open-1.png)  
-reinstalled: first open 1
+- screenshots allowed in org.plentysoftware.wallet before its first start (su)
 
-![reinstalled: after Use Plenty Connect](shots/031-reinstalled-after-use-plenty-connect.png)  
-reinstalled: after Use Plenty Connect
+- uninstalled and installed again: {"devices": [["s1:p0zVkJkFQQDLNvZlP8axKATRWC2b1Gm2QdZq3D_-vJC5rM_IXw", "dev_LzC0dRQ7.", "removed", null], ["s1:9zcf6dvDbbA60Ir16YLKJq8ghgMWJRZLS1mhSLEjwuv7eM2osis", "dev_M1H_x-UO.", "on", null], ["s1:P7Ct6CGjAIGw1N-RAnl0k5vNZLPjvmDcQD8phcVvsIjRkrEVN70d21hkRHIuxSU7_2hbbkQ5", "dev_p2Z_P2ow.", "on", null]], "records": {"wallet": {"dev_M1H_x-UO.": 1, "dev_p2Z_P2ow.": 1}}}
 
-![reinstalled: first open 2](shots/032-reinstalled-first-open-2.png)  
-reinstalled: first open 2
-
-- uninstalled and installed again: {"devices": [["s1:uW3mvPvsZSM1rRrpLAIxydQpgVF8wLuOZLC4QmrAWMhhyzzJrQ", "dev_P7gcZ3kq.", "removed", null], ["s1:Fnw1zn2ME-Ynn7X9Fht4quZl85_ovBEmxoOxJckUJGpozXQ46Vw", "dev_Z7zRzjdv.", "on", null], ["s1:N8vEYJcU8qNbVkcsmWqsFyq9eKFWql4_WRTeKVoFTofIQzZyCbEx2H7QmN0-814GKv76ofLf", "dev_Rzkv8LCs.", "removed", "dev_xLeBr_mx6y1I"], ["s1:N8vEYJcU8qNbVkcsmWqsFyq9eKFWql4_WRTeKVoFTofIQzZyCbEx2H7QmN0-814GKv76ofLf", "dev_xLeBr_mx.", "on", null]], "records": {"wallet": {"dev_Z7zRzjdv.": 1, "dev_xLeBr_mx.": 1}}}
-
-![reinstalled: main screen](shots/033-reinstalled-main-screen.png)  
+![reinstalled: main screen](shots/029-reinstalled-main-screen.png)  
 reinstalled: main screen
 
-![Plenty Connect page](shots/034-plenty-connect-page.png)  
+![Plenty Connect page](shots/030-plenty-connect-page.png)  
 Plenty Connect page
 
-![left Plenty Connect](shots/035-left-plenty-connect.png)  
-left Plenty Connect
-
-![join screen](shots/036-join-screen.png)  
-join screen
-
-- left and joined again: {"devices": [["s1:uW3mvPvsZSM1rRrpLAIxydQpgVF8wLuOZLC4QmrAWMhhyzzJrQ", "dev_P7gcZ3kq.", "removed", null], ["s1:Fnw1zn2ME-Ynn7X9Fht4quZl85_ovBEmxoOxJckUJGpozXQ46Vw", "dev_Z7zRzjdv.", "on", null], ["s1:N8vEYJcU8qNbVkcsmWqsFyq9eKFWql4_WRTeKVoFTofIQzZyCbEx2H7QmN0-814GKv76ofLf", "dev_Rzkv8LCs.", "removed", "dev_xLeBr_mx6y1I"], ["s1:N8vEYJcU8qNbVkcsmWqsFyq9eKFWql4_WRTeKVoFTofIQzZyCbEx2H7QmN0-814GKv76ofLf", "dev_xLeBr_mx.", "on", null], ["s1:N8vEYJcU8qNbVkcsmWqsFyq9eKFWql4_WRTeKVoFTofIQzZyCbEx2H7QmN0-814GKv76ofLf", "dev_L8NjGeJp.", "on", null]], "records": {"wallet": {"dev_Z7zRzjdv.": 1, "dev_xLeBr_mx.": 1}}}
+![Plenty Connect page: no Disconnect this app](shots/031-plenty-connect-page-no-disconnect-this-app.png)  
+Plenty Connect page: no Disconnect this app
 # The test household
 
 - Declan (admin): the app on the emulator joins as him.
@@ -217,5 +172,5 @@ join screen
 ## Server log
 ```
 plenty-connect: not set up yet. Open the web page and use this setup code: TEST-HOUS-EHLD
-Plenty Connect 0.33.0 on port 8787, data in /tmp/household-nyd8ZL
+Plenty Connect 0.34.0 on port 8787, data in /tmp/household-cZuSEg
 ```
