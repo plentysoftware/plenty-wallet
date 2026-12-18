@@ -4,159 +4,197 @@
 
 None.
 
+The app's language: en-AU.
+
+(sideways: Android didn't turn the screen; it's made 2400 × 1080 instead)
+
 ## sideways
 
 - `001.png` sideways: main screen
 - `002.png` sideways: Settings
 - `003.png` sideways: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-  - Scan the QR code: opened another app or Android's own screen
-- `004.png` sideways: Settings › Plenty Connect › OK (over the page)
-  - OK: changed the page
-- `005.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
+- `004.png` sideways: Settings › Plenty Connect › Paste a join link (over the page)
   - Paste a join link: opened a dialog
-- `006.png` sideways: Settings › Other ways to sync
+- `005.png` sideways: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off
+- `006.png` sideways: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `008.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `007.png` sideways: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `009.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
+- `008.png` sideways: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `010.png` sideways: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
-  - Lock the sync files, With the backup password: opened a dialog
-- `011.png` sideways: Settings › Your data
+  - Lock the sync files, With the backup password: did nothing on screen
+- `009.png` sideways: Settings › Your data
   - Your data: opened Your data
-- `012.png` sideways: Settings › Your data › Choose what to export
-  - Choose what to export: opened Choose what to export
-- `013.png` sideways: Settings › Your data › Choose what to export › Plenty Wallet backup (switched)
-  - Plenty Wallet backup: switched (no change shown), then back
-- `014.png` sideways: Settings › Your data › Choose what to export › Catima (switched)
-  - Catima: switched on, then back
-- `015.png` sideways: Settings › Your data › Choose what to export › Apple Wallet passes (switched)
-  - Apple Wallet passes: switched on, then back
-- `016.png` sideways: Settings › Your data › Choose what to export › Spreadsheet (switched)
-  - Spreadsheet: switched on, then back
-  - Select all: did nothing on screen
-  - Select none: did nothing on screen
-  - Tick something to export: did nothing on screen
+  - Choose what to export: did nothing on screen
   - Choose what to import: opened another app or Android's own screen
-- `017.png` sideways: Settings › Your data › Transfer between devices
+- `010.png` sideways: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `018.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+- `011.png` sideways: Settings › Your data › Transfer between devices › Save to a folder (over the page)
   - Save to a folder: opened a dialog
-- `019.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
+- `012.png` sideways: Settings › Your data › Transfer between devices › Share (over the page)
   - Share: opened a dialog
-- `020.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `013.png` sideways: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `021.png` sideways: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
-- `022.png` sideways: Settings › Your data › Other apps and files
+  - Scan another device's code: did nothing on screen
+- `014.png` sideways: Settings › Your data › Other apps and files
   - Other apps and files: opened Other apps and files
-  - Plenty Wallet backup, In and out: did nothing on screen
-  - Catima, In and out: did nothing on screen
-  - FossWallet, In and out: did nothing on screen
-  - PassAndroid, In only: did nothing on screen
-  - Apple Wallet passes, In and out: did nothing on screen
-  - Spreadsheet, In and out: did nothing on screen
-  - PDF or picture, In only: did nothing on screen
-- `023.png` sideways: Settings › Your data › What's stored (over the page)
+  - Plenty Wallet backup, In and out: opened another app or Android's own screen
+  - Catima, In and out: opened another app or Android's own screen
+  - FossWallet, In and out: opened another app or Android's own screen
+  - PassAndroid, In only: opened another app or Android's own screen
+  - Apple Wallet passes, In and out: opened another app or Android's own screen
+  - Spreadsheet, In and out: opened another app or Android's own screen
+- `015.png` sideways: Settings › Your data › Other apps and files › PDF or picture, In only (over the page)
+  - PDF or picture, In only: changed the page
+  - From a photo or screenshot: opened another app or Android's own screen
+- `016.png` sideways: Settings › Your data › What's stored (over the page)
   - What's stored: opened a dialog
-- `024.png` sideways: Settings › Backups
+- `017.png` sideways: Settings › Backups
   - Backups: opened Backups
   - Backup folder, Not chosen: opened another app or Android's own screen
-- `025.png` sideways: Settings › Backups › How often, Off (over the page)
+- `018.png` sideways: Settings › Backups › How often, Off (over the page)
   - How often, Off: opened a dialog
-- `026.png` sideways: Settings › Backups › Keep, The newest 7 (a list of 9)
-  - Keep, The newest 7: opened a list of 9 choices
-- `027.png` sideways: Settings › Backups › Password for backups (switched)
+- `019.png` sideways: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `020.png` sideways: Settings › Backups › Password for backups (switched)
   - Password for backups: switched on, then back
-- `028.png` sideways: Settings › Backups › Cancel (over the page)
+- `021.png` sideways: Settings › Backups › Cancel (over the page)
   - Cancel: changed the page
-- `029.png` sideways: Settings › Backups › Back up now, Never (over the page)
+- `022.png` sideways: Settings › Backups › Back up now, Never (over the page)
   - Back up now, Never: changed the page
-- `030.png` sideways: Settings › Recycle bin
-  - Recycle bin: opened Recycle bin
-- `031.png` sideways: Settings › Recycle bin › Use the recycle bin (switched)
-  - Use the recycle bin: switched on, then back
-- `032.png` sideways: Settings › Recycle bin › Cancel (over the page)
-  - Cancel: changed the page
-- `033.png` sideways: Settings › Showing a card
+  - Recycle bin: did nothing on screen
+- `023.png` sideways: Settings › Showing a card
   - Showing a card: opened Showing a card
-- `034.png` sideways: Settings › Showing a card › Full brightness (switched)
+- `024.png` sideways: Settings › Showing a card › Full brightness (switched)
   - Full brightness: switched on, then back
-- `035.png` sideways: Settings › Showing a card › Keep the screen on (switched)
-  - Keep the screen on: switched on, then back
-- `036.png` sideways: Settings › Showing a card › Look, Stacked like a wallet (over the page)
+- `025.png` sideways: Settings › Showing a card › Keep the screen on (switched)
+  - Keep the screen on: switched (no change shown), then back
+- `026.png` sideways: Settings › Showing a card › Look, Stacked like a wallet (over the page)
   - Look, Stacked like a wallet: opened a dialog
-- `037.png` sideways: Settings › Showing a card › Order, Most used first (over the page)
-  - Order, Most used first: opened a dialog
-- `038.png` sideways: Settings › Groups
+  - Order, Most used first: did nothing on screen
+- `027.png` sideways: Settings › Groups
   - Groups: opened Groups
-- `039.png` sideways: Settings › Groups › Shopping, 0 cards (over the page)
-  - Shopping, 0 cards: changed the page
-- `040.png` sideways: Settings › Groups › Rename (over the page)
+- `028.png` sideways: Settings › Groups › Shopping, 2 cards (over the page)
+  - Shopping, 2 cards: changed the page
+- `029.png` sideways: Settings › Groups › Rename (over the page)
   - Rename: opened a dialog
-- `041.png` sideways: Settings › Groups › Tickets, 0 cards (over the page)
-  - Tickets, 0 cards: changed the page
-- `042.png` sideways: Settings › Groups › ID, 0 cards (over the page)
+- `030.png` sideways: Settings › Groups › Tickets, 1 card (over the page)
+  - Tickets, 1 card: changed the page
+- `031.png` sideways: Settings › Groups › ID, 0 cards (over the page)
   - ID, 0 cards: changed the page
-- `043.png` sideways: Settings › Groups › Fuel, 0 cards (over the page)
+- `032.png` sideways: Settings › Groups › Fuel, 0 cards (over the page)
   - Fuel, 0 cards: changed the page
-- `044.png` sideways: Settings › Groups › New group (over the page)
-  - New group: changed the page
-- `045.png` sideways: Settings › Pass updates
+  - New group: did nothing on screen
+- `033.png` sideways: Settings › Pass updates
   - Pass updates: opened Pass updates
-- `046.png` sideways: Settings › Pass updates › Pass updates, Any connection (over the page)
+- `034.png` sideways: Settings › Pass updates › Pass updates, Any connection (over the page)
   - Pass updates, Any connection: opened a dialog
-- `047.png` sideways: Settings › Pass updates › Check now (over the page)
+- `035.png` sideways: Settings › Pass updates › Check now (over the page)
   - Check now: changed the page
-- `048.png` sideways: Settings › Notifications
+- `036.png` sideways: Settings › Notifications
   - Notifications: opened Notifications
-- `049.png` sideways: Settings › Notifications › On the day of a pass (switched)
+- `037.png` sideways: Settings › Notifications › On the day of a pass (switched)
   - On the day of a pass: switched on, then back
-- `050.png` sideways: Settings › Notifications › Before a flight, 3 hours before (over the page)
-  - Before a flight, 3 hours before: opened a dialog
-- `051.png` sideways: Settings › Notifications › Before anything else, 2 hours before (over the page)
+  - Before a flight, 3 hours before: did nothing on screen
+- `038.png` sideways: Settings › Notifications › Before anything else, 2 hours before (over the page)
   - Before anything else, 2 hours before: opened a dialog
-- `052.png` sideways: Settings › Notifications › Before a card runs out, Two weeks before (over the page)
+- `039.png` sideways: Settings › Notifications › Before a card runs out, Two weeks before (over the page)
   - Before a card runs out, Two weeks before: opened a dialog
-- `053.png` sideways: Settings › Notifications › Gift card balance (switched)
+- `040.png` sideways: Settings › Notifications › Gift card balance (switched)
   - Gift card balance: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `054.png` sideways: Settings › Permissions
+- `041.png` sideways: Settings › Permissions
   - Permissions: opened Permissions
-  - Camera, Not allowed. To scan a card's barcode, and to take photos of the front and back of a card.: did nothing on screen
+  - Camera, Not allowed. To scan a card's barcode, and to take photos of the front and back of a card.: opened another app or Android's own screen
   - Notifications, Allowed. For reminders: a pass on the day, a card about to run out, and a gift card running low.: did nothing on screen
   - App permissions: opened another app or Android's own screen
-- `055.png` sideways: Settings › Make it yours
-  - Make it yours: opened Make it yours
-  - Add the widget: did nothing on screen
-- `056.png` sideways: Settings › Make it yours › Add the Quick Settings tile (over the page)
-  - Add the Quick Settings tile: changed the page
-- `057.png` sideways: Settings › Make it yours › Widget style, Match the app (over the page)
-  - Widget style, Match the app: opened a dialog
-- `058.png` sideways: Settings › Make it yours › Match the app (switched)
-  - Match the app: switched (no change shown), then back
-- `059.png` sideways: Settings › Make it yours › Light (switched)
-  - Light: switched on, then back
-- `060.png` sideways: Settings › Make it yours › Dark (switched)
-  - Dark: switched on, then back
-  - Theme, Follow phone: did nothing on screen
-- `061.png` sideways: Settings › Make it yours › Cancel (over the page)
+  - Make it yours: did nothing on screen
+- `042.png` sideways: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `043.png` sideways: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `044.png` sideways: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched (no change shown), then back
+- `045.png` sideways: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched (no change shown), then back
+- `046.png` sideways: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `047.png` sideways: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `048.png` sideways: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `049.png` sideways: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `050.png` sideways: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `051.png` sideways: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `052.png` sideways: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `053.png` sideways: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `054.png` sideways: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched (no change shown), then back
+- `055.png` sideways: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `056.png` sideways: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `057.png` sideways: Settings › Language and region
+  - Language and region: opened Language and region
+- `058.png` sideways: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `059.png` sideways: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `060.png` sideways: Settings › Language and region › Format
+  - Format: opened Format
+- `061.png` sideways: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+  - Temperature, Region default: Celsius (°C): did nothing on screen
+- `062.png` sideways: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `063.png` sideways: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `064.png` sideways: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `065.png` sideways: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `066.png` sideways: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `067.png` sideways: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+  - Format: did nothing on screen
+- `068.png` sideways: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `069.png` sideways: Settings › Privacy and security › App lock, Off (a list of 12)
+  - App lock, Off: opened a list of 12 choices
+- `070.png` sideways: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `071.png` sideways: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `072.png` sideways: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `073.png` sideways: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `074.png` sideways: Settings › Privacy and security › Lock ID cards (switched)
+  - Lock ID cards: switched on, then back
+- `075.png` sideways: Settings › Privacy and security › Keep ID cards on this phone only (switched)
+  - Keep ID cards on this phone only: switched on, then back
+- `076.png` sideways: Settings › Privacy and security › Cancel (over the page)
   - Cancel: changed the page
-- `062.png` sideways: Settings › Make it yours › App colour (a list of 10)
-  - App colour: opened a list of 10 choices
-- `063.png` sideways: Settings › Make it yours › Accent (a list of 10)
-  - Accent: opened a list of 10 choices
-- `064.png` sideways: Settings › Make it yours › Same colours in every Plenty app (switched)
-  - Same colours in every Plenty app: switched on, then back
-- `065.png` sideways: Settings › Make it yours › Style, Plenty (over the page)
-  - Style, Plenty: opened a dialog
-- `066.png` sideways: Settings › Make it yours › Corners, Round (over the page)
-  - Corners, Round: opened a dialog
-- `067.png` sideways: Settings › Make it yours › Spacing, Normal (over the page)
-  - Spacing, Normal: opened a dialog
+  - Help: did nothing on screen
+- `077.png` sideways: Settings › About
+  - About: opened About
+- `078.png` sideways: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `079.png` sideways: Settings › About › Core version, 0.31.2 (over the page)
+  - Core version, 0.31.2: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
