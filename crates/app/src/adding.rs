@@ -39,6 +39,8 @@ pub(crate) struct ExportSt {
     ids: Vec<String>,
     ticked: Vec<String>,
     settings: bool,
+    /// Your Plenty Connect details (0.20.4's tick, back in 0.22.0): joined, the household and the sync interval.
+    connect: bool,
 }
 
 thread_local! {
@@ -1035,6 +1037,7 @@ pub(crate) fn open_export(win: &WalletWindow, st: &mut Ui, phone: &dyn AppPhone)
         ids,
         ticked,
         settings: false,
+        connect: false,
     });
     win.set_ex_format(0);
     show_export(win, st, phone);
@@ -1083,7 +1086,10 @@ fn show_export(win: &WalletWindow, st: &Ui, phone: &dyn AppPhone) {
     win.set_ex_settings(e.settings);
     win.set_ex_connect_label(w("w_export_connect").into());
     win.set_ex_connect_line(w("w_export_connect_info").into());
-    win.set_ex_connect(false);
+    // only when this phone is joined: the details tell the other phone to join the same household
+    let joined = phone.client().is_some_and(|c| c.is_joined());
+    win.set_ex_show_connect(plenty && joined);
+    win.set_ex_connect(e.connect && joined);
     win.set_ex_warn(
         if wallet::data::warn_unlocked(e.format, phone.has_backup_password()) {
             w("w_export_unlocked_text")
@@ -1092,7 +1098,12 @@ fn show_export(win: &WalletWindow, st: &Ui, phone: &dyn AppPhone) {
         }
         .into(),
     );
-    let (label, can) = wallet::data::button(n, e.format, plenty && e.settings, false);
+    let (label, can) = wallet::data::button(
+        n,
+        e.format,
+        plenty && e.settings,
+        plenty && e.connect && joined,
+    );
     win.set_ex_button(label.into());
     win.set_ex_can(can);
 }
@@ -1169,9 +1180,27 @@ pub(crate) fn export_go(
     catima_password: Option<String>,
 ) {
     let ids = ticked_cards(st);
-    let Some((format, settings)) = st.export.as_ref().map(|e| (e.format, e.settings)) else {
+    let Some((format, settings, connect)) = st
+        .export
+        .as_ref()
+        .map(|e| (e.format, e.settings, e.connect))
+    else {
         return;
     };
+    // connect.json as Plenty Core's Export everything reads it (`everything::connect_after`): joined, the household
+    // and the sync interval, never the keys
+    let connect = phone
+        .client()
+        .filter(|c| connect && format == Format::Plenty && c.is_joined())
+        .map(|c| {
+            serde_json::json!({
+                "joined": true,
+                "house": c.server_name().unwrap_or_default(),
+                "interval": st.t().own.sync_minutes,
+            })
+            .to_string()
+            .into_bytes()
+        });
     let out = {
         let t = st.t();
         wallet_logic::data::export(
@@ -1180,7 +1209,7 @@ pub(crate) fn export_go(
             format,
             &ids,
             settings && format == Format::Plenty,
-            None,
+            connect,
             catima_password.as_deref(),
         )
     };
@@ -1281,8 +1310,10 @@ pub(crate) fn wire(win: &WalletWindow, st: &Rc<RefCell<Ui>>, phone: &Rc<dyn AppP
     on!(win, st, phone, on_ex_extras, || {
         let mut s = st.borrow_mut();
         let on = win.get_ex_settings();
+        let connect = win.get_ex_connect();
         if let Some(e) = s.export.as_mut() {
             e.settings = on;
+            e.connect = connect;
         }
         show_export(&win, &s, phone.as_ref());
     });

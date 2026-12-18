@@ -669,6 +669,9 @@ fn share_way(
             let png = wallet::barcode::encode(&c.number, &c.format, wd, ht).and_then(|m| {
                 let (px, pw, ph) = wallet::barcode::to_pixels(&m, 1);
                 let (px, pw, ph) = with_margin(&px, pw, ph, QUIET);
+                // the card's number printed under it, as 0.20.4's picture had (Plenty Core 0.33.0)
+                let (px, pw, ph) = plenty_codes::draw::words_under(&px, pw, c.caption(), 40)
+                    .unwrap_or((px, pw, ph));
                 plenty_ui::picture::Picture::from_argb(pw as u32, ph as u32, px)?
                     .to_png()
                     .ok()

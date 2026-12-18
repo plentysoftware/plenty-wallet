@@ -24,6 +24,7 @@ plenty-backup = { path = "../../plenty-core/crates/plenty-backup" }
 plenty-crypto = { path = "../../plenty-core/crates/plenty-crypto" }
 plenty-model = { path = "../../plenty-core/crates/plenty-model" }
 plenty-privacy = { path = "../../plenty-core/crates/plenty-privacy" }
+plenty-codes = { path = "../../plenty-core/crates/plenty-codes" }
 serde_json = { version = "1", features = ["preserve_order"] }
 slint = { path = "../../../slint/api/rs/slint", default-features = false, features = ["std", "compat-1-2", "backend-android-activity-06", "accessibility", "renderer-femtovg"] }
 

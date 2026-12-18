@@ -225,11 +225,46 @@ impl crate::AppPhone for Android<'static> {
         )
     }
     fn genuine(&self) -> Option<bool> {
-        match plenty_privacy::genuine::verdict(&plenty_shell::signer::digests(self.0)) {
-            plenty_privacy::genuine::Genuine::Yes => Some(true),
-            plenty_privacy::genuine::Genuine::NotOurs => Some(false),
-            plenty_privacy::genuine::Genuine::Unknown => None,
-        }
+        plenty_shell::privacy_round::genuine(self.0)
+    }
+    fn join_host(
+        &self,
+        syncs: Vec<String>,
+        join: Box<dyn Fn(plenty_sync::link::JoinLink, bool) -> Result<(), String>>,
+    ) -> Option<Rc<dyn plenty_ui::join_start::Host>> {
+        let p: &'static ShellPhone = self.0;
+        Some(Rc::new(
+            plenty_shell::join::ShellJoin::new(
+                p,
+                &wallet_logic::w("app_name"),
+                move || client(p).is_some_and(|c| c.is_joined() && !c.needs_rejoin()),
+                join,
+            )
+            .with_syncs(syncs),
+        ))
+    }
+    fn feedback_details(&self) -> String {
+        let a = plenty_shell::crash::about(self.0);
+        plenty_ui::feedback::details(
+            &a.name,
+            Some(&a.version),
+            None,
+            &a.android,
+            a.api,
+            &a.maker,
+            &a.model,
+        )
+    }
+    fn request_tile(&self, then: Box<dyn FnOnce(Option<bool>) + Send>) {
+        use plenty_shell::widget::TileAnswer;
+        let r = plenty_shell::widget::request_tile(self.0, "", move |a| {
+            then(match a {
+                TileAnswer::Added | TileAnswer::AlreadyAdded => Some(true),
+                TileAnswer::NotAdded => Some(false),
+                TileAnswer::Unsupported | TileAnswer::Failed => None,
+            })
+        });
+        let _ = r;
     }
     fn shared_text(&self) -> Option<String> {
         plenty_shell::widget::opened_text(self.0)
