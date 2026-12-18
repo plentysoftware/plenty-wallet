@@ -8,217 +8,252 @@ The app's language: en-AU.
 
 ## large-text
 
-- `001.png` large-text: main screen
-- `002.png` large-text: Settings
-- `003.png` large-text: Settings › Plenty Connect
+- `001.png` large-text: Join Plenty Connect
+- `002.png` large-text: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` large-text: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` large-text: main screen
+- `005.png` large-text: Settings
+- `006.png` large-text: Settings › Plenty Connect
   - Plenty Connect: opened Plenty Connect
-- `004.png` large-text: Settings › Plenty Connect › Paste a join link (over the page)
-  - Paste a join link: opened a dialog
-- `005.png` large-text: Settings › Other ways to sync
+- `007.png` large-text: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `008.png` large-text: Settings › Other ways to sync
   - Other ways to sync: opened Other ways to sync
-- `006.png` large-text: Settings › Other ways to sync › Sync with another device, Off
+- `009.png` large-text: Settings › Other ways to sync › Sync with another device, Off
   - Sync with another device, Off: opened Sync with another device
-- `007.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+- `010.png` large-text: Settings › Other ways to sync › Sync with another device, Off › Pair a device
   - Pair a device: opened Pair a device
-- `008.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
+- `011.png` large-text: Settings › Other ways to sync › Sync through a folder, Off
   - Sync through a folder, Off: opened Sync through a folder
   - Choose folder, None: opened another app or Android's own screen
-- `009.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+- `012.png` large-text: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
   - Lock the sync files, With the backup password: opened a dialog
-- `010.png` large-text: Settings › Your data
+- `013.png` large-text: Settings › Your data
   - Your data: opened Your data
-- `011.png` large-text: Settings › Your data › Choose what to export
+- `014.png` large-text: Settings › Your data › Choose what to export
   - Choose what to export: opened Choose what to export
-- `012.png` large-text: Settings › Your data › Choose what to export › Plenty Wallet backup (switched)
+- `015.png` large-text: Settings › Your data › Choose what to export › Plenty Wallet backup (switched)
   - Plenty Wallet backup: switched (no change shown), then back
-- `013.png` large-text: Settings › Your data › Choose what to export › Catima (switched)
+- `016.png` large-text: Settings › Your data › Choose what to export › Catima (switched)
   - Catima: switched on, then back
-- `014.png` large-text: Settings › Your data › Choose what to export › Apple Wallet passes (switched)
+- `017.png` large-text: Settings › Your data › Choose what to export › Apple Wallet passes (switched)
   - Apple Wallet passes: switched on, then back
-- `015.png` large-text: Settings › Your data › Choose what to export › Spreadsheet (switched)
+- `018.png` large-text: Settings › Your data › Choose what to export › Spreadsheet (switched)
   - Spreadsheet: switched on, then back
   - Export 5 cards: opened another app or Android's own screen
   - Select all: did nothing on screen
-- `016.png` large-text: Settings › Your data › Choose what to export › Select none (over the page)
+- `019.png` large-text: Settings › Your data › Choose what to export › Select none (over the page)
   - Select none: changed the page
-- `017.png` large-text: Settings › Your data › Choose what to export › FreshMart Rewards. Card · Shopping (switched)
+- `020.png` large-text: Settings › Your data › Choose what to export › FreshMart Rewards. Card · Shopping (switched)
   - FreshMart Rewards. Card · Shopping: switched on, then back
-- `018.png` large-text: Settings › Your data › Choose what to export › FreshMart Rewards (switched)
+- `021.png` large-text: Settings › Your data › Choose what to export › FreshMart Rewards (switched)
   - FreshMart Rewards: switched on, then back
-- `019.png` large-text: Settings › Your data › Choose what to export › Flight TSV to BNE. Pass or ticket · Tickets (switched)
+- `022.png` large-text: Settings › Your data › Choose what to export › Flight TSV to BNE. Pass or ticket · Tickets (switched)
   - Flight TSV to BNE. Pass or ticket · Tickets: switched (no change shown), then back
-- `020.png` large-text: Settings › Your data › Choose what to export › Flight TSV to BNE (switched)
+- `023.png` large-text: Settings › Your data › Choose what to export › Flight TSV to BNE (switched)
   - Flight TSV to BNE: switched on, then back
   - Tick something to export: did nothing on screen
-- `021.png` large-text: Settings › Your data › Choose what to export › Hardware gift card. Card · Shopping (switched)
+- `024.png` large-text: Settings › Your data › Choose what to export › Hardware gift card. Card · Shopping (switched)
   - Hardware gift card. Card · Shopping: switched on, then back
-- `022.png` large-text: Settings › Your data › Choose what to export › Hardware gift card (switched)
+- `025.png` large-text: Settings › Your data › Choose what to export › Hardware gift card (switched)
   - Hardware gift card: switched on, then back
-- `023.png` large-text: Settings › Your data › Choose what to export › Library card. Card (switched)
+- `026.png` large-text: Settings › Your data › Choose what to export › Library card. Card (switched)
   - Library card. Card: switched on, then back
-- `024.png` large-text: Settings › Your data › Choose what to export › Library card (switched)
+- `027.png` large-text: Settings › Your data › Choose what to export › Library card (switched)
   - Library card: switched on, then back
-- `025.png` large-text: Settings › Your data › Choose what to export › Gym membership. Card (switched)
+- `028.png` large-text: Settings › Your data › Choose what to export › Gym membership. Card (switched)
   - Gym membership. Card: switched on, then back
-- `026.png` large-text: Settings › Your data › Choose what to export › Gym membership (switched)
+- `029.png` large-text: Settings › Your data › Choose what to export › Gym membership (switched)
   - Gym membership: switched on, then back
-- `027.png` large-text: Settings › Your data › Choose what to export › Your settings and look. Reminders, colours, how cards show. Never your app lock. (switched)
+- `030.png` large-text: Settings › Your data › Choose what to export › Your settings and look. Reminders, colours, how cards show. Never your app lock. (switched)
   - Your settings and look. Reminders, colours, how cards show. Never your app lock.: switched on, then back
-- `028.png` large-text: Settings › Your data › Choose what to export › Your settings and look (switched)
+- `031.png` large-text: Settings › Your data › Choose what to export › Your settings and look (switched)
   - Your settings and look: switched on, then back
   - Choose what to import: opened another app or Android's own screen
-- `029.png` large-text: Settings › Your data › Transfer between devices
+- `032.png` large-text: Settings › Your data › Transfer between devices
   - Transfer between devices: opened Move your data
-- `030.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
-  - Save to a folder: opened a dialog
-- `031.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
-  - Share: opened a dialog
-- `032.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+- `033.png` large-text: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `034.png` large-text: Settings › Your data › Transfer between devices › Share (over the page)
+  - Share: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+- `035.png` large-text: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
   - Send to a device nearby: opened a dialog
   - From a file: opened another app or Android's own screen
-  - Scan another device's code: opened another app or Android's own screen
-- `033.png` large-text: Settings › Your data › Transfer between devices › OK (over the page)
-  - OK: changed the page
   - Other apps and files: did nothing on screen
-  - What's stored: did nothing on screen
+- `036.png` large-text: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
   - Backups: did nothing on screen
-- `034.png` large-text: Settings › Recycle bin
+- `037.png` large-text: Settings › Recycle bin
   - Recycle bin: opened Recycle bin
-- `035.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
+- `038.png` large-text: Settings › Recycle bin › Use the recycle bin (switched)
   - Use the recycle bin: switched on, then back
-- `036.png` large-text: Settings › Recycle bin › Cancel (over the page)
+- `039.png` large-text: Settings › Recycle bin › Cancel (over the page)
   - Cancel: changed the page
-- `037.png` large-text: Settings › Showing a card
+- `040.png` large-text: Settings › Showing a card
   - Showing a card: opened Showing a card
-- `038.png` large-text: Settings › Showing a card › Full brightness (switched)
+- `041.png` large-text: Settings › Showing a card › Full brightness (switched)
   - Full brightness: switched on, then back
-- `039.png` large-text: Settings › Showing a card › Keep the screen on (switched)
+- `042.png` large-text: Settings › Showing a card › Keep the screen on (switched)
   - Keep the screen on: switched on, then back
-- `040.png` large-text: Settings › Showing a card › Look, Stacked like a wallet (over the page)
+- `043.png` large-text: Settings › Showing a card › Look, Stacked like a wallet (over the page)
   - Look, Stacked like a wallet: opened a dialog
-- `041.png` large-text: Settings › Showing a card › Order, Most used first (over the page)
+- `044.png` large-text: Settings › Showing a card › Order, Most used first (over the page)
   - Order, Most used first: opened a dialog
-  - Groups: did nothing on screen
-- `042.png` large-text: Settings › Pass updates
+- `045.png` large-text: Settings › Groups
+  - Groups: opened Groups
+- `046.png` large-text: Settings › Groups › Shopping, 2 cards (over the page)
+  - Shopping, 2 cards: changed the page
+- `047.png` large-text: Settings › Groups › Rename (over the page)
+  - Rename: opened a dialog
+- `048.png` large-text: Settings › Groups › Tickets, 1 card (over the page)
+  - Tickets, 1 card: changed the page
+- `049.png` large-text: Settings › Groups › ID, 0 cards (over the page)
+  - ID, 0 cards: changed the page
+- `050.png` large-text: Settings › Groups › Fuel, 0 cards (over the page)
+  - Fuel, 0 cards: changed the page
+- `051.png` large-text: Settings › Groups › New group (over the page)
+  - New group: opened a dialog
+- `052.png` large-text: Settings › Pass updates
   - Pass updates: opened Pass updates
-- `043.png` large-text: Settings › Pass updates › Pass updates, Any connection (over the page)
+- `053.png` large-text: Settings › Pass updates › Pass updates, Any connection (over the page)
   - Pass updates, Any connection: opened a dialog
-- `044.png` large-text: Settings › Pass updates › Check now (over the page)
+- `054.png` large-text: Settings › Pass updates › Check now (over the page)
   - Check now: changed the page
-- `045.png` large-text: Settings › Notifications
+- `055.png` large-text: Settings › Notifications
   - Notifications: opened Notifications
-- `046.png` large-text: Settings › Notifications › On the day of a pass (switched)
+- `056.png` large-text: Settings › Notifications › On the day of a pass (switched)
   - On the day of a pass: switched on, then back
-- `047.png` large-text: Settings › Notifications › Before a flight, 3 hours before (over the page)
+- `057.png` large-text: Settings › Notifications › Before a flight, 3 hours before (over the page)
   - Before a flight, 3 hours before: opened a dialog
-- `048.png` large-text: Settings › Notifications › Before anything else, 2 hours before (over the page)
+- `058.png` large-text: Settings › Notifications › Before anything else, 2 hours before (over the page)
   - Before anything else, 2 hours before: opened a dialog
-- `049.png` large-text: Settings › Notifications › Before a card runs out, Two weeks before (over the page)
+- `059.png` large-text: Settings › Notifications › Before a card runs out, Two weeks before (over the page)
   - Before a card runs out, Two weeks before: opened a dialog
-- `050.png` large-text: Settings › Notifications › Gift card balance (switched)
+- `060.png` large-text: Settings › Notifications › Gift card balance (switched)
   - Gift card balance: switched on, then back
   - Notification settings: opened another app or Android's own screen
-- `051.png` large-text: Settings › Permissions
+- `061.png` large-text: Settings › Permissions
   - Permissions: opened Permissions
   - Camera, Not allowed. To scan a card's barcode, and to take photos of the front and back of a card.: opened another app or Android's own screen
   - Notifications, Allowed. For reminders: a pass on the day, a card about to run out, and a gift card running low.: opened another app or Android's own screen
   - App permissions: opened another app or Android's own screen
-- `052.png` large-text: Settings › Make it yours
+- `062.png` large-text: Settings › Make it yours
   - Make it yours: opened Make it yours
   - Add the widget: opened another app or Android's own screen
-- `053.png` large-text: Settings › Make it yours › Add the Quick Settings tile (over the page)
-  - Add the Quick Settings tile: changed the page
-- `054.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
+- `063.png` large-text: Settings › Make it yours › Add the Quick Settings tile
+  - Add the Quick Settings tile: opened 
+- `064.png` large-text: Settings › Make it yours › Widget style, Match the app (over the page)
   - Widget style, Match the app: opened a dialog
-- `055.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
+- `065.png` large-text: Settings › Make it yours › Theme, Follow phone (over the page)
   - Theme, Follow phone: opened a dialog
-- `056.png` large-text: Settings › Make it yours › App colour (a list of 10)
-  - App colour: opened a list of 10 choices
-- `057.png` large-text: Settings › Make it yours › Accent (a list of 10)
+  - App colour: did nothing on screen
+- `066.png` large-text: Settings › Make it yours › Accent (a list of 10)
   - Accent: opened a list of 10 choices
-- `058.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
+- `067.png` large-text: Settings › Make it yours › Same colours in every Plenty app (switched)
   - Same colours in every Plenty app: switched on, then back
-- `059.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
+- `068.png` large-text: Settings › Make it yours › Style, Plenty (over the page)
   - Style, Plenty: opened a dialog
-- `060.png` large-text: Settings › Make it yours › Corners, Round (over the page)
+- `069.png` large-text: Settings › Make it yours › Corners, Round (over the page)
   - Corners, Round: opened a dialog
-- `061.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
+- `070.png` large-text: Settings › Make it yours › Spacing, Normal (over the page)
   - Spacing, Normal: opened a dialog
-- `062.png` large-text: Settings › Accessibility
+- `071.png` large-text: Settings › Accessibility
   - Accessibility: opened Accessibility
-- `063.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
+- `072.png` large-text: Settings › Accessibility › Text size, Normal (over the page)
   - Text size, Normal: opened a dialog
-- `064.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+- `073.png` large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
   - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
-- `065.png` large-text: Settings › Accessibility › Bold text (switched)
+- `074.png` large-text: Settings › Accessibility › Bold text (switched)
   - Bold text: switched on, then back
-- `066.png` large-text: Settings › Accessibility › High contrast (switched)
+- `075.png` large-text: Settings › Accessibility › High contrast (switched)
   - High contrast: switched on, then back
-- `067.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+- `076.png` large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
   - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
-- `068.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
+- `077.png` large-text: Settings › Accessibility › Easier reading spacing (switched)
   - Easier reading spacing: switched on, then back
-- `069.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
+- `078.png` large-text: Settings › Accessibility › Show ticks on switches (switched)
   - Show ticks on switches: switched on, then back
-- `070.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+- `079.png` large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
   - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
-- `071.png` large-text: Settings › Accessibility › Bigger buttons (switched)
+- `080.png` large-text: Settings › Accessibility › Bigger buttons (switched)
   - Bigger buttons: switched on, then back
-- `072.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+- `081.png` large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
   - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
-- `073.png` large-text: Settings › Accessibility › No swiping (switched)
+- `082.png` large-text: Settings › Accessibility › No swiping (switched)
   - No swiping: switched on, then back
-- `074.png` large-text: Settings › Accessibility › Less motion (switched)
+- `083.png` large-text: Settings › Accessibility › Less motion (switched)
   - Less motion: switched on, then back
-- `075.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+- `084.png` large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
   - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
-- `076.png` large-text: Settings › Accessibility › Messages stay longer (switched)
+- `085.png` large-text: Settings › Accessibility › Messages stay longer (switched)
   - Messages stay longer: switched on, then back
   - Phone's accessibility settings: opened another app or Android's own screen
-  - Language and region: did nothing on screen
-- `077.png` large-text: Settings › Format
+- `086.png` large-text: Settings › Language and region
+  - Language and region: opened Language and region
+- `087.png` large-text: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `088.png` large-text: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `089.png` large-text: Settings › Language and region › Format
   - Format: opened Format
-- `078.png` large-text: Settings › Format › Units, Region default: Metric (over the page)
+- `090.png` large-text: Settings › Language and region › Format › Units, Region default: Metric (over the page)
   - Units, Region default: Metric: opened a dialog
-- `079.png` large-text: Settings › Format › Temperature, Region default: Celsius (°C) (over the page)
+- `091.png` large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
   - Temperature, Region default: Celsius (°C): opened a dialog
-- `080.png` large-text: Settings › Format › Currency, Region default: AUD (a list of 9)
-  - Currency, Region default: AUD: opened a list of 9 choices
-- `081.png` large-text: Settings › Format › Thousands marks, $1,234.00 (over the page)
+- `092.png` large-text: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `093.png` large-text: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
   - Thousands marks, $1,234.00: opened a dialog
-- `082.png` large-text: Settings › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+- `094.png` large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
   - Energy, Region default: Kilojoules (kJ): opened a dialog
-- `083.png` large-text: Settings › Format › Date format, Region default: 18/12/2026 (a list of 9)
-  - Date format, Region default: 18/12/2026: opened a list of 9 choices
-- `084.png` large-text: Settings › Format › Time format, Region default: 12-hour (over the page)
+- `095.png` large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026 (over the page)
+  - Date format, Region default: 18/12/2026: opened a dialog
+- `096.png` large-text: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
   - Time format, Region default: 12-hour: opened a dialog
-- `085.png` large-text: Settings › Format › First day of the week, Region default: Monday (over the page)
+- `097.png` large-text: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
   - First day of the week, Region default: Monday: opened a dialog
-- `086.png` large-text: Settings › Privacy and security
+- `098.png` large-text: Settings › Format
+  - Format: opened Format
+- `099.png` large-text: Settings › Privacy and security
   - Privacy and security: opened Privacy and security
-- `087.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
+- `100.png` large-text: Settings › Privacy and security › App lock, Off (a list of 16)
   - App lock, Off: opened a list of 16 choices
-- `088.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
+- `101.png` large-text: Settings › Privacy and security › Hide from screenshots (switched)
   - Hide from screenshots: switched on, then back
-- `089.png` large-text: Settings › Privacy and security › Offline mode (switched)
+- `102.png` large-text: Settings › Privacy and security › Offline mode (switched)
   - Offline mode: switched on, then back
-- `090.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+- `103.png` large-text: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
   - Use a proxy or Tor, Off: opened a dialog
-- `091.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
+- `104.png` large-text: Settings › Privacy and security › What this app sent. Nothing this month
   - What this app sent. Nothing this month: opened What this app sent
-- `092.png` large-text: Settings › Privacy and security › Lock ID cards (switched)
+- `105.png` large-text: Settings › Privacy and security › Lock ID cards (switched)
   - Lock ID cards: switched on, then back
-- `093.png` large-text: Settings › Privacy and security › Keep ID cards on this phone only (switched)
+- `106.png` large-text: Settings › Privacy and security › Keep ID cards on this phone only (switched)
   - Keep ID cards on this phone only: switched on, then back
-  - Help: opened another app or Android's own screen
-- `094.png` large-text: Settings › About
+- `107.png` large-text: Settings › Privacy and security › Cancel (over the page)
+  - Cancel: changed the page
+- `108.png` large-text: Settings › Help
+  - Help: opened Help
+  - How do I add a card?: did nothing on screen
+  - How are ID cards kept safe?: did nothing on screen
+  - The shop's scanner won't read my card: did nothing on screen
+  - Is it really free? What's the catch?: did nothing on screen
+  - Do I need a server or an account?: did nothing on screen
+  - How do I keep my things safe?: did nothing on screen
+  - How do I get updates?: did nothing on screen
+  - More help on the web: opened another app or Android's own screen
+- `109.png` large-text: Settings › About
   - About: opened About
-- `095.png` large-text: Settings › About › App version, 0.22.0 (over the page)
+- `110.png` large-text: Settings › About › App version, 0.22.0 (over the page)
   - App version, 0.22.0: changed the page
-- `096.png` large-text: Settings › About › Core version, 0.31.2 (over the page)
-  - Core version, 0.31.2: changed the page
+- `111.png` large-text: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
   - Made by, Plenty Software: opened another app or Android's own screen
   - What's new: opened another app or Android's own screen
   - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
-  - Privacy: opened another app or Android's own screen
-  - Plenty Software: did nothing on screen
+  - Privacy: did nothing on screen
+  - Plenty Software: opened another app or Android's own screen

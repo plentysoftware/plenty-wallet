@@ -1,133 +1,133 @@
 # screens-rust-large-text: success
 
-- commit: 5fade9d99bc57599c740e2060c53495454e4c9d4
+- commit: a234729c99723a8a02a292743ad95f868aa18e53
 - ref: rust
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/50244629679
-- time: 2026-12-18T07:55:46Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/50373186116
+- time: 2026-12-18T20:41:23Z
 
 ## Errors
 ```
 ```
 ## End of the log
 ```
-warning: plenty-wallet@0.22.0: 5971 |             viewport-height: rows.preferred-height;
-warning: plenty-wallet@0.22.0:      |             ^^^^^^^^^^^^^^^
-    Finished `release` profile [optimized] target(s) in 3m 03s
-     Copying libraries to /home/runner/work/plenty-wallet/plenty-wallet/crates/app/jniLibs
-To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
-Daemon will be stopped at the end of the build 
-> Task :app:preBuild UP-TO-DATE
-> Task :app:preDebugBuild UP-TO-DATE
-> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
-> Task :app:generateDebugResources
-> Task :app:packageDebugResources
-> Task :shell:preBuild UP-TO-DATE
-> Task :shell:preDebugBuild UP-TO-DATE
-> Task :shell:processDebugNavigationResources
-> Task :app:processDebugNavigationResources
-> Task :shell:generateDebugResources
-> Task :shell:packageDebugResources
-> Task :shell:javaPreCompileDebug
-> Task :app:generateDebugAssets UP-TO-DATE
-> Task :shell:generateDebugAssets UP-TO-DATE
-> Task :app:javaPreCompileDebug
-> Task :shell:parseDebugLocalResources
-> Task :app:parseDebugLocalResources
-> Task :shell:mergeDebugAssets
-> Task :shell:generateDebugRFile
-> Task :app:generateDebugRFile
-> Task :app:mergeDebugAssets
-> Task :shell:compileDebugKotlin NO-SOURCE
-
-> Task :shell:compileDebugJavaWithJavac
-Note: Some input files use or override a deprecated API.
-Note: Recompile with -Xlint:deprecation for details.
-
-> Task :app:compressDebugAssets
-> Task :shell:bundleLibCompileToJarDebug
-> Task :app:generateDebugGlobalSynthetics
-> Task :app:compileDebugKotlin NO-SOURCE
-> Task :app:compileDebugJavaWithJavac
-> Task :app:compressDebugJavaRes NO-SOURCE
-> Task :shell:compressDebugJavaRes NO-SOURCE
-> Task :app:mergeDebugJavaResource
-> Task :app:desugarDebugFileDependencies
-> Task :app:checkDebugDuplicateClasses
-> Task :shell:bundleLibRuntimeToDirDebug
-> Task :app:mapDebugSourceSetPaths
-> Task :shell:writeDebugAarMetadata
-> Task :app:checkDebugAarMetadata
-> Task :app:compileDebugNavigationResources
-> Task :app:mergeLibDexDebug
-> Task :app:createDebugCompatibleScreenManifests
-> Task :app:extractDeepLinksDebug
-> Task :shell:extractDeepLinksDebug
-> Task :shell:mapDebugSourceSetPaths
-> Task :shell:compileDebugLibraryResources
-
-> Task :shell:processDebugManifest
-/home/runner/work/plenty-wallet/plenty-wallet/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:95:9-96:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:95 to replace other declarations but no other declaration present
-
-> Task :app:mergeDebugResources
-> Task :app:mergeDebugJniLibFolders
-
-> Task :app:processDebugMainManifest
-/home/runner/work/plenty-wallet/plenty-wallet/android/app/src/main/AndroidManifest.xml:19:37-70 Warning:
-	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
-The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-wallet/plenty-wallet/android/app/src/debug/AndroidManifest.xml Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:0 to remove other declarations but no other declaration present
-
-> Task :app:processDebugManifest
-> Task :shell:mergeDebugJniLibFolders
-> Task :shell:mergeDebugNativeLibs NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectOnly
-> Task :app:processDebugManifestForPackage
-> Task :app:mergeDebugNativeLibs
-> Task :app:mergeExtDexDebug
-> Task :app:processDebugResources
-> Task :app:validateSigningDebug
-> Task :app:dexBuilderDebug
-> Task :app:mergeProjectDexDebug
-> Task :app:writeDebugAppMetadata
-> Task :app:writeDebugSigningConfigVersions
-
-> Task :app:stripDebugDebugSymbols
-Unable to strip the following libraries, packaging them as they are: libplenty_wallet.so. Run with --info option to learn more.
-
-> Task :shell:checkDebugAarMetadata
-> Task :shell:stripDebugDebugSymbols NO-SOURCE
-> Task :shell:copyDebugJniLibsProjectAndLocalJars
-
-> Task :app:packageDebug
-There are no .so files available to package in the APK for armeabi-v7a.
-There are no .so files available to package in the APK for arm64-v8a.
-
-> Task :shell:extractDebugAnnotations
-> Task :shell:extractDeepLinksForAarDebug
-> Task :shell:mergeDebugGeneratedProguardFiles
-> Task :shell:mergeDebugConsumerProguardFiles
-> Task :shell:prepareDebugArtProfile
-> Task :shell:prepareLintJarForPublish
-> Task :shell:mergeDebugJavaResource
-> Task :app:createDebugApkListingFileRedirect
-> Task :app:assembleDebug
-> Task :shell:syncDebugLibJars
-> Task :shell:bundleDebugAar
-> Task :shell:assembleDebug
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1797577521722.json
-
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/android/build/reports/problems/problems-report.html
-
-Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
-
-You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
-
-For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
-
-BUILD SUCCESSFUL in 1m 22s
-63 actionable tasks: 63 executed
-Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-96 screenshots, 0 problems: out/report.md
+walk: large-text: Settings › Your data › Choose what to export › Select all
+walk: large-text: Settings › Your data › Choose what to export › Select none
+walk: large-text: Settings › Your data › Choose what to export › FreshMart Rewards. Card · Shopping
+walk: large-text: Settings › Your data › Choose what to export › FreshMart Rewards
+walk: large-text: Settings › Your data › Choose what to export › Flight TSV to BNE. Pass or ticket · Tickets
+walk: large-text: Settings › Your data › Choose what to export › Flight TSV to BNE
+walk: large-text: Settings › Your data › Choose what to export › Tick something to export
+walk: large-text: Settings › Your data › Choose what to export › Hardware gift card. Card · Shopping
+walk: large-text: Settings › Your data › Choose what to export › Hardware gift card
+walk: large-text: Settings › Your data › Choose what to export › Library card. Card
+walk: large-text: Settings › Your data › Choose what to export › Library card
+walk: large-text: Settings › Your data › Choose what to export › Gym membership. Card
+walk: large-text: Settings › Your data › Choose what to export › Gym membership
+walk: large-text: Settings › Your data › Choose what to export › Your settings and look. Reminders, colours, how cards show. Never your app lock.
+walk: large-text: Settings › Your data › Choose what to export › Your settings and look
+walk: large-text: Settings › Your data › Choose what to import
+walk: large-text: Settings › Your data › Transfer between devices
+walk: large-text: Settings › Your data › Transfer between devices › Save to a folder
+walk: large-text: Settings › Your data › Transfer between devices › Share
+walk: large-text: Settings › Your data › Transfer between devices › Send to a device nearby
+walk: large-text: Settings › Your data › Transfer between devices › From a file
+walk: large-text: Settings › Your data › Other apps and files
+walk: large-text: Settings › Your data › What's stored
+walk: large-text: Settings › Backups
+walk: large-text: Settings › Recycle bin
+walk: large-text: Settings › Recycle bin › Use the recycle bin
+walk: large-text: Settings › Recycle bin › Cancel
+walk: large-text: Settings › Showing a card
+walk: large-text: Settings › Showing a card › Full brightness
+walk: large-text: Settings › Showing a card › Keep the screen on
+walk: large-text: Settings › Showing a card › Look, Stacked like a wallet
+walk: large-text: Settings › Showing a card › Order, Most used first
+walk: large-text: Settings › Groups
+walk: large-text: Settings › Groups › Shopping, 2 cards
+walk: large-text: Settings › Groups › Rename
+walk: large-text: Settings › Groups › Tickets, 1 card
+walk: large-text: Settings › Groups › ID, 0 cards
+walk: large-text: Settings › Groups › Fuel, 0 cards
+walk: large-text: Settings › Groups › New group
+walk: large-text: Settings › Pass updates
+walk: large-text: Settings › Pass updates › Pass updates, Any connection
+walk: large-text: Settings › Pass updates › Check now
+walk: large-text: Settings › Notifications
+walk: large-text: Settings › Notifications › On the day of a pass
+walk: large-text: Settings › Notifications › Before a flight, 3 hours before
+walk: large-text: Settings › Notifications › Before anything else, 2 hours before
+walk: large-text: Settings › Notifications › Before a card runs out, Two weeks before
+walk: large-text: Settings › Notifications › Gift card balance
+walk: large-text: Settings › Notifications › Notification settings
+walk: large-text: Settings › Permissions
+walk: large-text: Settings › Permissions › Camera, Not allowed. To scan a card's barcode, and to take photos of the front and back of a card.
+walk: large-text: Settings › Permissions › Notifications, Allowed. For reminders: a pass on the day, a card about to run out, and a gift card running low.
+walk: large-text: Settings › Permissions › App permissions
+walk: large-text: Settings › Make it yours
+walk: large-text: Settings › Make it yours › Add the widget
+walk: large-text: Settings › Make it yours › Add the Quick Settings tile
+walk: large-text: Settings › Make it yours › Widget style, Match the app
+walk: large-text: Settings › Make it yours › Theme, Follow phone
+walk: large-text: Settings › Make it yours › App colour
+walk: large-text: Settings › Make it yours › Accent
+walk: large-text: Settings › Make it yours › Same colours in every Plenty app
+walk: large-text: Settings › Make it yours › Style, Plenty
+walk: large-text: Settings › Make it yours › Corners, Round
+walk: large-text: Settings › Make it yours › Spacing, Normal
+walk: large-text: Settings › Accessibility
+walk: large-text: Settings › Accessibility › Text size, Normal
+walk: large-text: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read.
+walk: large-text: Settings › Accessibility › Bold text
+walk: large-text: Settings › Accessibility › High contrast
+walk: large-text: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia.
+walk: large-text: Settings › Accessibility › Easier reading spacing
+walk: large-text: Settings › Accessibility › Show ticks on switches
+walk: large-text: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized.
+walk: large-text: Settings › Accessibility › Bigger buttons
+walk: large-text: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead.
+walk: large-text: Settings › Accessibility › No swiping
+walk: large-text: Settings › Accessibility › Less motion
+walk: large-text: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer.
+walk: large-text: Settings › Accessibility › Messages stay longer
+walk: large-text: Settings › Accessibility › Phone's accessibility settings
+walk: large-text: Settings › Language and region
+walk: large-text: Settings › Language and region › Language, English
+walk: large-text: Settings › Language and region › Region, As the phone: Australia
+walk: large-text: Settings › Language and region › Format
+walk: large-text: Settings › Language and region › Format › Units, Region default: Metric
+walk: large-text: Settings › Language and region › Format › Temperature, Region default: Celsius (°C)
+walk: large-text: Settings › Language and region › Format › Currency, Region default: AUD
+walk: large-text: Settings › Language and region › Format › Thousands marks, $1,234.00
+walk: large-text: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ)
+walk: large-text: Settings › Language and region › Format › Date format, Region default: 18/12/2026
+walk: large-text: Settings › Language and region › Format › Time format, Region default: 12-hour
+walk: large-text: Settings › Language and region › Format › First day of the week, Region default: Monday
+walk: large-text: Settings › Format
+walk: large-text: Settings › Privacy and security
+walk: large-text: Settings › Privacy and security › App lock, Off
+walk: large-text: Settings › Privacy and security › Hide from screenshots
+walk: large-text: Settings › Privacy and security › Offline mode
+walk: large-text: Settings › Privacy and security › Use a proxy or Tor, Off
+walk: large-text: Settings › Privacy and security › What this app sent. Nothing this month
+walk: large-text: Settings › Privacy and security › Lock ID cards
+walk: large-text: Settings › Privacy and security › Keep ID cards on this phone only
+walk: large-text: Settings › Privacy and security › Cancel
+walk: large-text: Settings › Help
+walk: large-text: Settings › Help › How do I add a card?
+walk: large-text: Settings › Help › How are ID cards kept safe?
+walk: large-text: Settings › Help › The shop's scanner won't read my card
+walk: large-text: Settings › Help › Is it really free? What's the catch?
+walk: large-text: Settings › Help › Do I need a server or an account?
+walk: large-text: Settings › Help › How do I keep my things safe?
+walk: large-text: Settings › Help › How do I get updates?
+walk: large-text: Settings › Help › More help on the web
+walk: large-text: Settings › About
+walk: large-text: Settings › About › App version, 0.22.0
+walk: large-text: Settings › About › Core version, 0.33.0
+walk: large-text: Settings › About › Made by, Plenty Software
+walk: large-text: Settings › About › What's new
+walk: large-text: Settings › About › This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.
+walk: large-text: Settings › About › Privacy
+walk: large-text: Settings › Plenty Software
+111 screenshots, 0 problems: out/report.md
 ```
