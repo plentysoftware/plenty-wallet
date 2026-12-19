@@ -2,7 +2,9 @@
 
 ## Version
 
-Next: **0.22.0** on branch `rust` (below). Released: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at ba01e3c`), VERSION_CODE 16 (APKs 161, 162, 163), on Plenty Core 0.15.0 (bc4b5da, Wallet's pieces). Before it: 0.20.4 (beta), Kotlin.
+Released: **0.22.0 (beta)**, 19 Dec 2026, from `rust` a234729 (pushed to `main` as that exact commit), on Plenty Core v0.33.0 (b75dbcd), VERSION_CODE 17 (APKs 171, 172, 173). Green on a234729: Build 50373186138, Screens 50373186116, Household 50394641636; Release 50406542617 (release and tell-fdroid green); all three APKs (arm64 26 MB, armv7 19 MB, x86_64 30 MB) checked with `apksigner`: SHA-256 `1a5e1a45…d83b`, the family key. Releases on GitHub now: 0.22.0 and 0.21.0 (the fallback); **0.20.4's release was deleted** (its tag kept).
+
+Before it: **0.21.0 (beta), rewritten in Rust** (15 Dec 2026, `v0.21.0 at ba01e3c`), VERSION_CODE 16 (APKs 161, 162, 163), on Plenty Core 0.15.0 (bc4b5da, Wallet's pieces); 0.20.4 (beta), Kotlin.
 
 ## The Rust rewrite (branch `rust`)
 
@@ -33,7 +35,7 @@ Next: **0.22.0** on branch `rust` (below). Released: **0.21.0 (beta), rewritten 
 - Once, after updating the debug build over one that had stopped answering, the app waited at its start; not seen again on a fresh install with the same cards (start-up steps now go to the log).
 - Help, Send feedback, Plenty Software, Source code (they open the browser or email).
 
-## 0.22.0 (the alignment round, 18 Dec): on branch `rust`, not released
+## 0.22.0 (the alignment round, 18 Dec): released 19 Dec (see Version)
 
 - **0.22.0 ready (19 Dec):** a234729 on `rust`, Plenty Core v0.33.0 (b75dbcd), VERSION_CODE 17: Build 50373186138 (green on its second try: the first stopped in Gradle's packaging with no cause shown, as on 18 Dec), Screens 50373186116 (all six; small-phone re-run after GitHub couldn't be reached), Household 50248886287's successor 50394641636 (debug and release). Before: 5fade9d (Core 0.32.0 content) green on Build 50244629705, Screens 50244629679, Household 50248886287. Not released here: Wallet's release is another helper's (the coordinator, 19 Dec).
 - **Plenty Core v0.33.0 (19 Dec, a234729):** the submodule at v0.33.0 (b75dbcd). Join Plenty Connect through Core's one flow (`join_glue!`, `ShellJoin` in `android.rs`, `open_join` from first open and `Tapped::Join`; Wallet's own Use Plenty Connect? screen, paste dialog and join scanning deleted, Transfer's scan kept; a link from outside read with `JoinLink::read`); Help (`HelpScreen`, Wallet's three questions, More help on the web) and Send feedback (`FeedbackScreen`, email or GitHub); two columns on a tablet or sideways (a card beside the wallet, ListDetail's widths); the privacy round through `plenty_shell::privacy_round`; Add the Quick Settings tile asks Android (`widget::request_tile`); the number under a shared barcode (`plenty_codes::draw::words_under`); Choose what to export's Your Plenty Connect details (`connect.json`); `ChoiceDialog`; the text dialog's box takes the focus; debug builds signed with the family's debug key in the repo (`android/app/debug.keystore`, as Talk's). Household is plenty-apps' shared check, whose screens.py does the reinstall and leave-and-join-again itself, so there's no app-owned walk line to change.
