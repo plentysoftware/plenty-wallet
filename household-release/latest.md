@@ -1,88 +1,106 @@
-# household-release: failure
+# household-release: success
 
 - commit: 5be93e8518507f07fa526c0494c0b5435a5ace3b
 - ref: main
-- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/52181120437
-- time: 2026-12-27T23:13:09Z
+- run: https://github.com/plentysoftware/plenty-wallet/actions/runs/52186741826
+- time: 2026-12-27T23:38:24Z
 
 ## Errors
 ```
-error: could not compile `cfg-if` (lib) due to 1 previous error
-warning: build failed, waiting for other jobs to finish...
-note: If the build failed due to a missing target, you can run this command:
-note: 
-note:     rustup target install x86_64-linux-android
 ```
 ## End of the log
 ```
+> Task :shell:mergeReleaseGeneratedProguardFiles
+> Task :shell:exportReleaseConsumerProguardFiles
+> Task :app:processReleaseNavigationResources
+> Task :app:parseReleaseLocalResources
+> Task :app:generateReleaseRFile
+> Task :shell:bundleLibCompileToJarRelease
+> Task :app:javaPreCompileRelease
+> Task :app:compileReleaseKotlin NO-SOURCE
+> Task :app:compileReleaseJavaWithJavac
+> Task :shell:prepareReleaseArtProfile
+> Task :app:mergeReleaseArtProfile
+> Task :shell:writeReleaseAarMetadata
+> Task :app:mapReleaseSourceSetPaths
+> Task :app:checkReleaseAarMetadata
+> Task :app:compileReleaseNavigationResources
+> Task :app:createReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksRelease
+> Task :shell:extractDeepLinksRelease
 
 > Task :shell:processReleaseManifest
-/home/runner/work/plenty-wallet/plenty-wallet/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:108:9-109:96 Warning:
-	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:108 to replace other declarations but no other declaration present
+/home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/app/plenty-core/crates/plenty-shell/android/src/main/AndroidManifest.xml:139:9-140:96 Warning:
+	activity#com.journeyapps.barcodescanner.CaptureActivity@android:screenOrientation was tagged at AndroidManifest.xml:139 to replace other declarations but no other declaration present
 
-> Task :app:mergeReleaseJavaResource
+> Task :app:mergeReleaseResources
 
 > Task :app:processReleaseMainManifest
-/home/runner/work/plenty-wallet/plenty-wallet/android/app/src/main/AndroidManifest.xml:19:37-70 Warning:
+/home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/app/android/app/src/main/AndroidManifest.xml:7:86-119 Warning:
 	android:extractNativeLibs should not be specified in this source AndroidManifest.xml file. See https://d.android.com/guide/topics/manifest/application-element#extractNativeLibs for more information.
 The AGP Upgrade Assistant can remove the attribute from the AndroidManifest.xml file and update the build file accordingly. See https://d.android.com/studio/build/agp-upgrade-assistant for more information.
-/home/runner/work/plenty-wallet/plenty-wallet/android/app/src/main/AndroidManifest.xml:17:5-94 Warning:
-	uses-permission#android.permission.USE_FINGERPRINT was tagged at AndroidManifest.xml:17 to remove other declarations but no other declaration present
 
 > Task :app:processReleaseManifest
+> Task :shell:mapReleaseSourceSetPaths
+> Task :app:processReleaseManifestForPackage
+> Task :shell:compileReleaseLibraryResources
+> Task :shell:bundleLibRuntimeToJarRelease
+> Task :app:extractProguardFiles
+> Task :app:compressReleaseJavaRes NO-SOURCE
+> Task :shell:compressReleaseJavaRes NO-SOURCE
+> Task :app:mergeReleaseJavaResource
 > Task :app:mergeReleaseStartupProfile
 > Task :app:generateReleaseAssets UP-TO-DATE
 > Task :shell:generateReleaseAssets UP-TO-DATE
 > Task :shell:mergeReleaseAssets
 > Task :app:mergeReleaseAssets
 > Task :app:compressReleaseAssets
+> Task :app:processReleaseResources
 > Task :app:extractReleaseVersionControlInfo
+> Task :app:mergeReleaseGeneratedProguardFiles
 > Task :shell:createFullJarRelease
 > Task :shell:extractProguardFiles
+> Task :app:expandReleaseArtProfileWildcards
 > Task :shell:generateReleaseLintModel
 > Task :shell:prepareLintJarForPublish
-> Task :shell:checkReleaseAarMetadata
 > Task :app:generateReleaseLintVitalReportModel
+> Task :shell:checkReleaseAarMetadata
 > Task :shell:extractDeepLinksForAarRelease
 > Task :shell:extractReleaseAnnotations
 > Task :shell:mergeReleaseConsumerProguardFiles
-> Task :app:processReleaseManifestForPackage
 > Task :shell:mergeReleaseJavaResource
 > Task :shell:syncReleaseLibJars
 > Task :shell:bundleReleaseLocalLintAar
+> Task :shell:lintVitalAnalyzeRelease
 > Task :shell:writeReleaseLintModelMetadata
+> Task :app:lintVitalAnalyzeRelease
 > Task :shell:generateReleaseLintVitalModel
-> Task :app:processReleaseResources
+> Task :app:lintVitalReportRelease
+> Task :app:lintVitalRelease
 > Task :app:collectReleaseDependencies
-> Task :app:mergeReleaseGeneratedProguardFiles
 > Task :app:sdkReleaseDependencyData
 > Task :app:writeReleaseAppMetadata
 > Task :app:writeReleaseSigningConfigVersions
-> Task :app:expandReleaseArtProfileWildcards
-> Task :shell:lintVitalAnalyzeRelease
-> Task :app:lintVitalAnalyzeRelease
-> Task :app:lintVitalReportRelease
-> Task :app:lintVitalRelease
+> Task :shell:stripReleaseDebugSymbols NO-SOURCE
+> Task :shell:copyReleaseJniLibsProjectAndLocalJars
+> Task :shell:bundleReleaseAar
+> Task :shell:mergeReleaseResources
+> Task :shell:verifyReleaseResources
+> Task :shell:assembleRelease
 > Task :app:minifyReleaseWithR8
-
-The Daemon will expire after the build after running out of JVM Metaspace.
-The project memory settings are likely not configured or are configured to an insufficient value.
-The daemon will restart for the next build, which may increase subsequent build times.
-These settings can be adjusted by setting 'org.gradle.jvmargs' in 'gradle.properties'.
-The currently configured max heap space is '512 MiB' and the configured max metaspace is '384 MiB'.
-For more information on how to set these values, please refer to https://docs.gradle.org/9.8.2/userguide/build_environment.html#sec:configuring_jvm_memory in the Gradle documentation.
-To disable this warning, set 'org.gradle.daemon.performance.disable-logging=true'.
-
 > Task :app:convertShrunkResourcesToBinaryRelease
 > Task :app:optimizeReleaseResources
 > Task :app:compileReleaseArtProfile
+
 > Task :app:packageRelease
+There are no .so files available to package in the APK for armeabi-v7a.
+There are no .so files available to package in the APK for arm64-v8a.
+
 > Task :app:createReleaseApkListingFileRedirect
 > Task :app:assembleRelease
-> Task :app:checkRelease
-gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798412796963.json
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798414045995.json
 
-[Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/android/build/reports/problems/problems-report.html
+[Incubating] Problems report is available at: file:///home/runner/work/plenty-wallet/plenty-wallet/.household/plenty-connect/app/android/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
 
@@ -90,49 +108,26 @@ You can use '--warning-mode all' to show the individual deprecation warnings and
 
 For more on this, please refer to https://docs.gradle.org/9.8.2/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
 
-BUILD SUCCESSFUL in 6m 8s
-80 actionable tasks: 80 executed
+BUILD SUCCESSFUL in 56s
+83 actionable tasks: 83 executed
 Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.8.2/userguide/configuration_cache_enabling.html
-/tmp/tmp.o7v2ykPaqu/slint.tgz: OK
-Slint patched for the private keyboard.
-Slint a7e339888d0b4067f283789df3dc60b3f446e124 with the private keyboard, the swipe fix and the warm GL context is in /home/runner/work/plenty-wallet/plenty-wallet/.household/slint.
-info: syncing channel updates for 1.101.0-x86_64-unknown-linux-gnu
-info: latest update on 2026-12-24 for version 1.101.0 (4fe83d837 2026-12-22)
-info: downloading 5 components
-warn: the missing active toolchain `1.101.0-x86_64-unknown-linux-gnu` has been auto-installed
-warn: this might cause rustup commands to take longer time to finish than expected
-info: you may opt out with `RUSTUP_AUTO_INSTALL=0` or `rustup set auto-install disable`
-warning: Environment variable `ANDROID_NDK_HOME = "/usr/local/lib/android/sdk/ndk/30.0.16248370"` doesn't match `ANDROID_NDK_ROOT = "/usr/local/lib/android/sdk/ndk/27.3.13750724"`
-    Building x86_64 (x86_64-linux-android)
-    Updating crates.io index
- Downloading crates ...
-  Downloaded ecdsa v0.17.1
-  Downloaded block-buffer v0.12.3
-  Downloaded signature v3.0.0
-  Downloaded proc-macro-error-attr3 v3.1.1
-  Downloaded cipher v0.5.3
-  Downloaded proc-macro-error3 v3.1.1
-  Downloaded serdect v0.4.3
-  Downloaded pem-rfc7468 v1.0.0
-  Downloaded rfc6979 v0.6.0
-  Downloaded rusqlite v0.41.1
-  Downloaded curve25519-dalek v5.1.0
-  Downloaded zip v9.10.0
-  Downloaded libsqlite3-sys v0.39.1
-   Compiling proc-macro2 v1.0.107
-   Compiling quote v1.0.47
-   Compiling unicode-ident v1.0.27
-   Compiling libc v0.2.191
-   Compiling cfg-if v1.0.5
-error[E0463]: can't find crate for `core`
-  |
-  = note: the `x86_64-linux-android` target may not be installed
-  = help: consider downloading the target with `rustup target add x86_64-linux-android`
+- screenshots allowed in org.plentysoftware.wallet before its first start (su)
+Screen: normal, 1080x2400, text 1x (set up by the workflow)
 
-For more information about this error, try `rustc --explain E0463`.
-error: could not compile `cfg-if` (lib) due to 1 previous error
-warning: build failed, waiting for other jobs to finish...
-note: If the build failed due to a missing target, you can run this command:
-note: 
-note:     rustup target install x86_64-linux-android
+## Plenty Connect app first
+
+- screenshots allowed in org.plentysoftware.connect before its first start (su)
+
+## light
+
+- Settings > Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect: opened a new screen
+- Settings > Plenty Connect > Join Plenty Connect > Yes, use Plenty Connect: opened a new screen
+
+## Scenarios (checked on the server)
+
+- first install, after the Plenty Connect app: {"devices": [["s1:65Xvx6Sguu834H2VL65SHBnp7PgZhM1d6iyHlhW-K7qSG0a6rw", "dev_wSdx61nx.", "removed", null], ["s1:_lUdyFCqJ0khAsf3BepVzz54II9RW-Ra218dCunul9ltpIH-6gg", "dev_DjVQNzYn.", "on", null], ["s1:3kCHi4y6bEN2yPyc3YN3UV7grHZQIJPXUjw3W-wg97J0ZEYjg18ArZ-thdLxhvHppm0fPsI4", "dev_FD6pOnZh.", "on", null]], "records": {"wallet": {"dev_DjVQNzYn.": 1, "dev_FD6pOnZh.": 1}}}
+- screenshots allowed in org.plentysoftware.wallet before its first start (su)
+- uninstalled and installed again: {"devices": [["s1:65Xvx6Sguu834H2VL65SHBnp7PgZhM1d6iyHlhW-K7qSG0a6rw", "dev_wSdx61nx.", "removed", null], ["s1:_lUdyFCqJ0khAsf3BepVzz54II9RW-Ra218dCunul9ltpIH-6gg", "dev_DjVQNzYn.", "on", null], ["s1:3kCHi4y6bEN2yPyc3YN3UV7grHZQIJPXUjw3W-wg97J0ZEYjg18ArZ-thdLxhvHppm0fPsI4", "dev_FD6pOnZh.", "on", null]], "records": {"wallet": {"dev_DjVQNzYn.": 1, "dev_FD6pOnZh.": 1}}}
+3 problems
 ```
