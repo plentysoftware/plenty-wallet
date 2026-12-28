@@ -1,0 +1,268 @@
+# Screens check: org.plentysoftware.wallet.debug
+
+## Problems
+
+None.
+
+The app's language: en-AU.
+
+## small-phone
+
+- `001.png` small-phone: Join Plenty Connect
+- `002.png` small-phone: Join Plenty Connect › why the camera
+  - (Android asked for the camera: Don't allow)
+- `003.png` small-phone: Join Plenty Connect, the camera refused or none
+  - Join Plenty Connect: Scan and Paste together; backed out to Plenty Connect
+- `004.png` small-phone: main screen
+- `005.png` small-phone: Settings
+- `006.png` small-phone: Settings › Plenty Connect
+  - Plenty Connect: opened Plenty Connect
+- `007.png` small-phone: Settings › Plenty Connect › Join Plenty Connect
+  - Join Plenty Connect: opened Join Plenty Connect (walked on its own above), then back
+- `008.png` small-phone: Settings › Other ways to sync
+  - Other ways to sync: opened Other ways to sync
+- `009.png` small-phone: Settings › Other ways to sync › Sync with another device, Off
+  - Sync with another device, Off: opened Sync with another device
+- `010.png` small-phone: Settings › Other ways to sync › Sync with another device, Off › Pair a device
+  - Pair a device: opened Pair a device
+- `011.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off
+  - Sync through a folder, Off: opened Sync through a folder
+  - Choose folder, None: opened another app or Android's own screen
+- `012.png` small-phone: Settings › Other ways to sync › Sync through a folder, Off › Lock the sync files, With the backup password (over the page)
+  - Lock the sync files, With the backup password: opened a dialog
+- `013.png` small-phone: Settings › Your data
+  - Your data: opened Your data
+- `014.png` small-phone: Settings › Your data › Choose what to export
+  - Choose what to export: opened Choose what to export
+- `015.png` small-phone: Settings › Your data › Choose what to export › Plenty Wallet backup (switched)
+  - Plenty Wallet backup: switched (no change shown), then back
+- `016.png` small-phone: Settings › Your data › Choose what to export › Catima (switched)
+  - Catima: switched on, then back
+- `017.png` small-phone: Settings › Your data › Choose what to export › Apple Wallet passes (switched)
+  - Apple Wallet passes: switched on, then back
+- `018.png` small-phone: Settings › Your data › Choose what to export › Spreadsheet (switched)
+  - Spreadsheet: switched on, then back
+  - Select all: did nothing on screen
+- `019.png` small-phone: Settings › Your data › Choose what to export › Select none (over the page)
+  - Select none: changed the page
+- `020.png` small-phone: Settings › Your data › Choose what to export › FreshMart Rewards. Card · Shopping (switched)
+  - FreshMart Rewards. Card · Shopping: switched on, then back
+- `021.png` small-phone: Settings › Your data › Choose what to export › FreshMart Rewards (switched)
+  - FreshMart Rewards: switched on, then back
+  - Tick something to export: did nothing on screen
+- `022.png` small-phone: Settings › Your data › Choose what to export › Flight TSV to BNE. Pass or ticket · Tickets (switched)
+  - Flight TSV to BNE. Pass or ticket · Tickets: switched on, then back
+- `023.png` small-phone: Settings › Your data › Choose what to export › Flight TSV to BNE (switched)
+  - Flight TSV to BNE: switched on, then back
+- `024.png` small-phone: Settings › Your data › Choose what to export › Hardware gift card. Card · Shopping (switched)
+  - Hardware gift card. Card · Shopping: switched on, then back
+- `025.png` small-phone: Settings › Your data › Choose what to export › Hardware gift card (switched)
+  - Hardware gift card: switched on, then back
+- `026.png` small-phone: Settings › Your data › Choose what to export › Library card. Card (switched)
+  - Library card. Card: switched on, then back
+- `027.png` small-phone: Settings › Your data › Choose what to export › Library card (switched)
+  - Library card: switched on, then back
+- `028.png` small-phone: Settings › Your data › Choose what to export › Gym membership. Card (switched)
+  - Gym membership. Card: switched (no change shown), then back
+- `029.png` small-phone: Settings › Your data › Choose what to export › Gym membership (switched)
+  - Gym membership: switched (no change shown), then back
+- `030.png` small-phone: Settings › Your data › Choose what to export › Your settings and look. Reminders, colours, how cards show. Never your app lock. (switched)
+  - Your settings and look. Reminders, colours, how cards show. Never your app lock.: switched on, then back
+- `031.png` small-phone: Settings › Your data › Choose what to export › Your settings and look (switched)
+  - Your settings and look: switched on, then back
+  - Choose what to import: opened another app or Android's own screen
+- `032.png` small-phone: Settings › Your data › Transfer between devices
+  - Transfer between devices: opened Move your data
+- `033.png` small-phone: Settings › Your data › Transfer between devices › Save to a folder (over the page)
+  - Save to a folder: opened a dialog asking for a password: No password
+  - No password: opened another app or Android's own screen
+  - Share: did nothing on screen
+- `034.png` small-phone: Settings › Your data › Transfer between devices › Send to a device nearby (over the page)
+  - Send to a device nearby: opened a dialog
+  - From a file: opened another app or Android's own screen
+- `035.png` small-phone: Settings › Your data › Other apps and files
+  - Other apps and files: opened Other apps and files
+  - Plenty Wallet backup, In and out: opened another app or Android's own screen
+  - Catima, In and out: opened another app or Android's own screen
+  - FossWallet, In and out: did nothing on screen
+  - PassAndroid, In only: opened another app or Android's own screen
+  - Apple Wallet passes, In and out: opened another app or Android's own screen
+  - Spreadsheet, In and out: opened another app or Android's own screen
+- `036.png` small-phone: Settings › Your data › Other apps and files › PDF or picture, In only (over the page)
+  - PDF or picture, In only: changed the page
+  - From a photo or screenshot: opened another app or Android's own screen
+- `037.png` small-phone: Settings › Your data › What's stored (over the page)
+  - What's stored: opened a dialog
+- `038.png` small-phone: Settings › Backups
+  - Backups: opened Backups
+  - Backup folder, Not chosen: opened another app or Android's own screen
+- `039.png` small-phone: Settings › Backups › How often, Off (over the page)
+  - How often, Off: opened a dialog
+- `040.png` small-phone: Settings › Backups › Keep, The newest 7 (over the page)
+  - Keep, The newest 7: opened a dialog
+- `041.png` small-phone: Settings › Backups › Password for backups (switched)
+  - Password for backups: switched on, then back
+- `042.png` small-phone: Settings › Backups › Cancel (over the page)
+  - Cancel: changed the page
+- `043.png` small-phone: Settings › Backups › Back up now, Never (over the page)
+  - Back up now, Never: changed the page
+- `044.png` small-phone: Settings › Recycle bin
+  - Recycle bin: opened Recycle bin
+- `045.png` small-phone: Settings › Recycle bin › Use the recycle bin (switched)
+  - Use the recycle bin: switched on, then back
+- `046.png` small-phone: Settings › Recycle bin › Cancel (over the page)
+  - Cancel: changed the page
+- `047.png` small-phone: Settings › Showing a card
+  - Showing a card: opened Showing a card
+- `048.png` small-phone: Settings › Showing a card › Full brightness (switched)
+  - Full brightness: switched on, then back
+- `049.png` small-phone: Settings › Showing a card › Keep the screen on (switched)
+  - Keep the screen on: switched on, then back
+- `050.png` small-phone: Settings › Showing a card › Look, Stacked like a wallet (over the page)
+  - Look, Stacked like a wallet: opened a dialog
+- `051.png` small-phone: Settings › Showing a card › Order, Most used first (over the page)
+  - Order, Most used first: opened a dialog
+- `052.png` small-phone: Settings › Groups
+  - Groups: opened Groups
+- `053.png` small-phone: Settings › Groups › Shopping, 2 cards (over the page)
+  - Shopping, 2 cards: changed the page
+- `054.png` small-phone: Settings › Groups › Rename (over the page)
+  - Rename: opened a dialog
+- `055.png` small-phone: Settings › Groups › Tickets, 1 card (over the page)
+  - Tickets, 1 card: changed the page
+- `056.png` small-phone: Settings › Groups › ID, 0 cards (over the page)
+  - ID, 0 cards: changed the page
+- `057.png` small-phone: Settings › Groups › Fuel, 0 cards (over the page)
+  - Fuel, 0 cards: changed the page
+- `058.png` small-phone: Settings › Groups › New group (over the page)
+  - New group: changed the page
+- `059.png` small-phone: Settings › Pass updates
+  - Pass updates: opened Pass updates
+- `060.png` small-phone: Settings › Pass updates › Pass updates, Any connection (over the page)
+  - Pass updates, Any connection: opened a dialog
+- `061.png` small-phone: Settings › Pass updates › Check now (over the page)
+  - Check now: changed the page
+- `062.png` small-phone: Settings › Notifications
+  - Notifications: opened Notifications
+- `063.png` small-phone: Settings › Notifications › On the day of a pass (switched)
+  - On the day of a pass: switched on, then back
+- `064.png` small-phone: Settings › Notifications › Before a flight, 3 hours before (over the page)
+  - Before a flight, 3 hours before: opened a dialog
+- `065.png` small-phone: Settings › Notifications › Before anything else, 2 hours before (over the page)
+  - Before anything else, 2 hours before: opened a dialog
+- `066.png` small-phone: Settings › Notifications › Before a card runs out, Two weeks before (over the page)
+  - Before a card runs out, Two weeks before: opened a dialog
+- `067.png` small-phone: Settings › Notifications › Gift card balance (switched)
+  - Gift card balance: switched on, then back
+  - Notification settings: opened another app or Android's own screen
+- `068.png` small-phone: Settings › Permissions
+  - Permissions: opened Permissions
+  - Camera, Not allowed. To scan a card's barcode, and to take photos of the front and back of a card.: opened another app or Android's own screen
+  - Notifications, Allowed. For reminders: a pass on the day, a card about to run out, and a gift card running low.: opened another app or Android's own screen
+  - App permissions: opened another app or Android's own screen
+- `069.png` small-phone: Settings › Make it yours
+  - Make it yours: opened Make it yours
+  - Add the widget: opened another app or Android's own screen
+  - Add the Quick Settings tile: did nothing on screen
+- `070.png` small-phone: Settings › Make it yours › Widget style, Match the app (over the page)
+  - Widget style, Match the app: opened a dialog
+  - Theme, Follow phone: did nothing on screen
+- `071.png` small-phone: Settings › Make it yours › App colour (a list of 10)
+  - App colour: opened a list of 10 choices
+- `072.png` small-phone: Settings › Make it yours › Accent (a list of 10)
+  - Accent: opened a list of 10 choices
+- `073.png` small-phone: Settings › Make it yours › Same colours in every Plenty app (switched)
+  - Same colours in every Plenty app: switched on, then back
+- `074.png` small-phone: Settings › Make it yours › Style, Plenty (over the page)
+  - Style, Plenty: opened a dialog
+- `075.png` small-phone: Settings › Make it yours › Corners, Round (over the page)
+  - Corners, Round: opened a dialog
+- `076.png` small-phone: Settings › Make it yours › Spacing, Normal (over the page)
+  - Spacing, Normal: opened a dialog
+- `077.png` small-phone: Settings › Accessibility
+  - Accessibility: opened Accessibility
+- `078.png` small-phone: Settings › Accessibility › Text size, Normal (over the page)
+  - Text size, Normal: opened a dialog
+- `079.png` small-phone: Settings › Accessibility › Bold text. Heavier letters everywhere, easier to read. (switched)
+  - Bold text. Heavier letters everywhere, easier to read.: switched on, then back
+- `080.png` small-phone: Settings › Accessibility › Bold text (switched)
+  - Bold text: switched on, then back
+- `081.png` small-phone: Settings › Accessibility › High contrast (switched)
+  - High contrast: switched on, then back
+- `082.png` small-phone: Settings › Accessibility › Easier reading spacing. More space between letters and lines. Can help with dyslexia. (switched)
+  - Easier reading spacing. More space between letters and lines. Can help with dyslexia.: switched on, then back
+- `083.png` small-phone: Settings › Accessibility › Easier reading spacing (switched)
+  - Easier reading spacing: switched on, then back
+- `084.png` small-phone: Settings › Accessibility › Show ticks on switches (switched)
+  - Show ticks on switches: switched on, then back
+- `085.png` small-phone: Settings › Accessibility › Bigger buttons. Every button, tab and row at least finger-sized. (switched)
+  - Bigger buttons. Every button, tab and row at least finger-sized.: switched on, then back
+- `086.png` small-phone: Settings › Accessibility › Bigger buttons (switched)
+  - Bigger buttons: switched on, then back
+- `087.png` small-phone: Settings › Accessibility › No swiping. Nothing happens by swiping; use the buttons instead. (switched)
+  - No swiping. Nothing happens by swiping; use the buttons instead.: switched on, then back
+- `088.png` small-phone: Settings › Accessibility › No swiping (switched)
+  - No swiping: switched on, then back
+- `089.png` small-phone: Settings › Accessibility › Less motion (switched)
+  - Less motion: switched on, then back
+- `090.png` small-phone: Settings › Accessibility › Messages stay longer. Short messages at the bottom of the screen stay longer. (switched)
+  - Messages stay longer. Short messages at the bottom of the screen stay longer.: switched on, then back
+- `091.png` small-phone: Settings › Accessibility › Messages stay longer (switched)
+  - Messages stay longer: switched on, then back
+  - Phone's accessibility settings: opened another app or Android's own screen
+- `092.png` small-phone: Settings › Language and region
+  - Language and region: opened Language and region
+- `093.png` small-phone: Settings › Language and region › Language, English (over the page)
+  - Language, English: opened a dialog
+- `094.png` small-phone: Settings › Language and region › Region, As the phone: Australia (over the page)
+  - Region, As the phone: Australia: opened a dialog
+- `095.png` small-phone: Settings › Language and region › Format
+  - Format: opened Format
+- `096.png` small-phone: Settings › Language and region › Format › Units, Region default: Metric (over the page)
+  - Units, Region default: Metric: opened a dialog
+- `097.png` small-phone: Settings › Language and region › Format › Temperature, Region default: Celsius (°C) (over the page)
+  - Temperature, Region default: Celsius (°C): opened a dialog
+- `098.png` small-phone: Settings › Language and region › Format › Currency, Region default: AUD (over the page)
+  - Currency, Region default: AUD: opened a dialog
+- `099.png` small-phone: Settings › Language and region › Format › Thousands marks, $1,234.00 (over the page)
+  - Thousands marks, $1,234.00: opened a dialog
+- `100.png` small-phone: Settings › Language and region › Format › Energy, Region default: Kilojoules (kJ) (over the page)
+  - Energy, Region default: Kilojoules (kJ): opened a dialog
+- `101.png` small-phone: Settings › Language and region › Format › Date format, Region default: 27/12/2026 (over the page)
+  - Date format, Region default: 27/12/2026: opened a dialog
+- `102.png` small-phone: Settings › Language and region › Format › Time format, Region default: 12-hour (over the page)
+  - Time format, Region default: 12-hour: opened a dialog
+- `103.png` small-phone: Settings › Language and region › Format › First day of the week, Region default: Monday (over the page)
+  - First day of the week, Region default: Monday: opened a dialog
+- `104.png` small-phone: Settings › Format
+  - Format: opened Format
+- `105.png` small-phone: Settings › Privacy and security
+  - Privacy and security: opened Privacy and security
+- `106.png` small-phone: Settings › Privacy and security › App lock, Off (a list of 16)
+  - App lock, Off: opened a list of 16 choices
+- `107.png` small-phone: Settings › Privacy and security › Hide from screenshots (switched)
+  - Hide from screenshots: switched on, then back
+- `108.png` small-phone: Settings › Privacy and security › Offline mode (switched)
+  - Offline mode: switched on, then back
+- `109.png` small-phone: Settings › Privacy and security › Use a proxy or Tor, Off (over the page)
+  - Use a proxy or Tor, Off: opened a dialog
+- `110.png` small-phone: Settings › Privacy and security › What this app sent. Nothing this month
+  - What this app sent. Nothing this month: opened What this app sent
+- `111.png` small-phone: Settings › Privacy and security › Lock ID cards (switched)
+  - Lock ID cards: switched on, then back
+- `112.png` small-phone: Settings › Privacy and security › Keep ID cards on this phone only (switched)
+  - Keep ID cards on this phone only: switched on, then back
+- `113.png` small-phone: Settings › Privacy and security › Cancel (over the page)
+  - Cancel: changed the page
+  - Help: did nothing on screen
+- `114.png` small-phone: Settings › About
+  - About: opened About
+- `115.png` small-phone: Settings › About › App version, 0.22.0 (over the page)
+  - App version, 0.22.0: changed the page
+- `116.png` small-phone: Settings › About › Core version, 0.33.0 (over the page)
+  - Core version, 0.33.0: changed the page
+  - Made by, Plenty Software: opened another app or Android's own screen
+  - What's new: opened another app or Android's own screen
+  - This copy isn't signed with Plenty Software's key. It may be a test copy, or it may have been changed. Get the app from the Plenty Apps repository in F-Droid to be sure.: did nothing on screen
+  - Privacy: opened another app or Android's own screen
+  - Plenty Software: opened another app or Android's own screen
